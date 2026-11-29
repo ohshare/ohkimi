@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# build-spa.sh —— 从原始 SPA 重新生成前端成品（幂等，可重复执行）
+#
+#   ./build-spa.sh <原始 page.html> <输出 page.html>
+#
+# 三步：
+#   1) patch-spa.mjs        基础改造：账号卡片、实时搜索、实时作者页
+#   2) fix-author-live.mjs  作者页状态条修复（innerHTML 覆盖导致状态条消失）
+#   3) fix-search-filter.mjs 实时结果不再被本地文本过滤二次筛掉
+set -euo pipefail
+
+SRC="${1:?用法: build-spa.sh <原始.html> <输出.html>}"
+OUT="${2:?用法: build-spa.sh <原始.html> <输出.html>}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+
+node "$HERE/patch-spa.mjs" "$SRC" "$OUT"
+node "$HERE/fix-author-live.mjs" "$OUT"
+node "$HERE/fix-search-filter.mjs" "$OUT"
+
+# 语法自检
+node -e '
+const fs=require("fs");
+const s=fs.readFileSync(process.argv[1],"utf8");
+const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+if(!m.length){console.error("✗ 未找到 script 块");process.exit(1);}
+fs.writeFileSync("/tmp/_spa_check.js",m[0][1]);
+' "$OUT"
+node --check /tmp/_spa_check.js
+echo "✓ 前端构建完成并通过语法检查：$OUT"

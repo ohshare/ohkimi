@@ -1,0 +1,608 @@
+// kimi-api —— Kimi 社区后端（作品广场，kimi.ohdep.us.ci/community）
+//
+// 三块能力：
+//   1) 社区账号：注册 / 登录 / 登出 / 账号信息。
+//      登录后可把本机的 Kimi refresh_token 加密存进账号，换手机登录社区账号即可恢复 Kimi 登录态。
+//   2) 实时数据：作者主页拉该作者作品、全站搜索（都走 Kimi 官方 apiv2 接口）。
+//   3) 桥接：GitHub Actions 抓取任务把站点自己的 Kimi 令牌推过来，
+//      这样匿名访客也能用实时搜索 / 作者主页（Worker 只做只读查询）。
+//
+// 存储：KV（账号 / 加密后的令牌 / 结果缓存）
+// 密钥：SESSION_SECRET（会话签名）、ENC_KEY（令牌加密）、SITE_UID（站点账号 userId）
+
+const KIMI_BASE = "https://www.kimi.com/apiv2";
+const KIMI_AUTH = "https://auth.kimi.com/api/account.gateway.v1.AuthService/RefreshToken";
+
+const KIMI_HEADERS = {
+  "Content-Type": "application/json",
+  "Accept": "application/json",
+  "x-msh-platform": "web",
+  "x-msh-version": "2.1.0",
+  "R-Timezone": "Asia/Shanghai",
+  "X-Language": "zh-CN",
+  "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36",
+};
+
+const PBKDF2_ITER = 100000;   // Workers 的 PBKDF2 上限是 100000
+const SESSION_TTL = 30 * 24 * 3600;   // 会话 30 天
+const CACHE_TTL_AUTHOR = 900;           // 作者作品缓存 15 分钟
+const CACHE_TTL_SEARCH = 300;           // 搜索结果缓存 5 分钟
+const AT_MAX_AGE = 20 * 60;             // access_token 最长使用 20 分钟
+const RT_MAX_AGE = 30 * 24 * 3600;      // refresh_token 兜底 30 天
+
+const CORS = {
+  "Access-Control-Allow-Origin": "https://kimi.ohdep.us.ci",
+  "Access-Control-Allow-Credentials": "true",
+  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
+};
+
+function json(obj, status, extraHeaders) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, CORS, extraHeaders || {}),
+  });
+}
+
+function b64e(buf) {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+
+function b64d(str) {
+  const bin = atob(String(str || ""));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function toB64(buf) {
+  return b64e(buf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromB64(str) {
+  let s = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  return b64d(s);
+}
+
+function hex(buf) {
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomHex(n) {
+  const a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return hex(a);
+}
+
+const enc = () => new TextEncoder();
+
+async function hmacHex(keyBytes, msg) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, enc().encode(msg)));
+}
+
+async function pwHash(pw, saltB64) {
+  const key = await crypto.subtle.importKey("raw", enc().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: fromB64(saltB64), iterations: PBKDF2_ITER, hash: "SHA-256" }, key, 256);
+  return toB64(bits);
+}
+
+async function aesKey(secret) {
+  const digest = await crypto.subtle.digest("SHA-256", enc().encode(String(secret || "")));
+  return crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+
+async function aesEncrypt(key, plain) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc().encode(plain));
+  return { iv: toB64(iv), ct: toB64(ct) };
+}
+
+async function aesDecrypt(key, ivB64, ctB64) {
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(ivB64) }, key, fromB64(ctB64));
+  return new TextDecoder().decode(pt);
+}
+
+function getCookie(req, name) {
+  const ck = req.headers.get("Cookie") || "";
+  for (const part of ck.split(";")) {
+    const i = part.indexOf("=");
+    if (i < 0) continue;
+    if (part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return "";
+}
+
+const SESSION_COOKIE = "kac_sess";
+
+function sessionCookie(uid, sig, maxAge) {
+  return SESSION_COOKIE + "=" + uid + "." + sig + "; HttpOnly; Path=/; Max-Age=" + maxAge + "; SameSite=Lax; Secure";
+}
+
+async function currentUser(env, req) {
+  const raw = getCookie(req, SESSION_COOKIE);
+  if (!raw) return null;
+  const dot = raw.indexOf(".");
+  if (dot < 0) return null;
+  const uid = raw.slice(0, dot);
+  const sig = raw.slice(dot + 1);
+  if (!uid || !sig) return null;
+  const name = await env.KV.get("ui:" + uid);   // uid -> 用户名
+  if (!name) return null;
+  const rec = await env.KV.get("u:" + name);    // 用户名 -> 账号记录
+  if (!rec) return null;
+  let u;
+  try { u = JSON.parse(rec); } catch (e) { return null; }
+  if (!u || !u.pw) return null;
+  const want = await hmacHex(enc().encode(env.SESSION_SECRET), uid + "|" + u.pw.slice(0, 12));
+  if (want !== sig) return null;
+  u.name = name;
+  return u;
+}
+
+// ---------------- Kimi 令牌（站点自己的） ----------------
+
+async function readSiteTokens(env) {
+  const raw = await env.KV.get("site:tok");
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+
+async function storeSiteTokens(env, at, rt) {
+  const key = await aesKey(env.ENC_KEY);
+  const rec = { at: at, atTs: Date.now() };
+  if (rt) {
+    const e = await aesEncrypt(key, rt);
+    rec.rt = e;
+    rec.rtTs = Date.now();
+  }
+  await env.KV.put("site:tok", JSON.stringify(rec), { expirationTtl: 35 * 24 * 3600 });
+  return rec;
+}
+
+async function kimiAuth(rt) {
+  const r = await fetch(KIMI_AUTH, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ refreshToken: rt }),
+  });
+  if (!r.ok) return null;
+  let j = null;
+  try { j = await r.json(); } catch (e) { return null; }
+  const at = j && (j.accessToken || (j.data && j.data.accessToken));
+  if (!at) return null;
+  const nrt = (j && (j.refreshToken || (j.data && j.data.refreshToken))) || rt;
+  return { at, rt: nrt };
+}
+
+// 取一个可用的 access_token：优先用缓存的，过期或 401 时用 refresh_token 换新的
+async function siteAccessToken(env) {
+  const rec = await readSiteTokens(env);
+  if (!rec) return null;
+  if (rec.at && Date.now() - (rec.atTs || 0) < AT_MAX_AGE * 1000) return rec.at;
+  if (!rec.rt) return null;
+  let rt;
+  try {
+    const key = await aesKey(env.ENC_KEY);
+    rt = await aesDecrypt(key, rec.rt.iv, rec.rt.ct);
+  } catch (e) { return null; }
+  if (Date.now() - (rec.rtTs || 0) > RT_MAX_AGE * 1000) return null;
+  const got = await kimiAuth(rt);
+  if (!got) return null;
+  await storeSiteTokens(env, got.at, got.rt);
+  return got.at;
+}
+
+async function kimiPost(env, path, body) {
+  const at = await siteAccessToken(env);
+  if (!at) return { ok: false, status: 503, err: "no_site_token" };
+  const r = await fetch(KIMI_BASE + "/" + path, {
+    method: "POST",
+    headers: Object.assign({}, KIMI_HEADERS, { Authorization: "Bearer " + at }),
+    body: JSON.stringify(body),
+  });
+  if (r.status === 401) {
+    // 令牌失效：丢掉缓存的 AT，下次用 refresh_token 换
+    const rec = await readSiteTokens(env);
+    if (rec) { rec.at = ""; await env.KV.put("site:tok", JSON.stringify(rec), { expirationTtl: 35 * 24 * 3600 }); }
+    return { ok: false, status: 401, err: "token_expired" };
+  }
+  let j = null;
+  try { j = await r.json(); } catch (e) { j = null; }
+  return { ok: r.ok, status: r.status, j: j };
+}
+
+// ---------------- 数据归一化 ----------------
+
+function nameVariants(name) {
+  const out = [];
+  const push = (s) => {
+    const t = String(s || "").trim();
+    if (t && out.indexOf(t) < 0) out.push(t);
+  };
+  push(name);
+  push(String(name || "").replace(/[（(【\[].*?[）)】\]]/g, "").trim());
+  push(String(name || "").replace(/[（(【\[].*?[）)】\]]/g, "").trim().split(/\s+/)[0]);
+  return out;
+}
+
+function normAuthor(raw) {
+  // GetUserProfile 返回 { userBase:{...}, userStat:{...} }，资料与统计要合并
+  const ub = (raw && (raw.userBase || raw)) || {};
+  const st = (raw && raw.userStat) || {};
+  const av = (ub.avatarImage && ub.avatarImage.url) || ub.avatar || "";
+  return {
+    id: String(ub.userId || ub.id || ""),
+    name: ub.name || "匿名",
+    avatar: av,
+    bio: ub.bio || "",
+    followers: st.followerNum || 0,
+    following: st.followingNum || 0,
+    likes: st.momentLikesNum || 0,
+    works: st.momentNum || 0,
+  };
+}
+
+function normWork(m) {
+  if (!m || typeof m !== "object") return null;
+  const c = m.content || {};
+  const card = m.chatShareCard || {};
+  const hf = card.htmlFile || {};
+  const cover = hf.coverImage || {};
+  let coverUrl = cover.originUrl || cover.thumbnailUrl || "";
+  if (coverUrl && coverUrl.indexOf("x-tos-process") >= 0) coverUrl = coverUrl.split("?")[0];
+  const st = m.stat || {};
+  const id = String(m.id || "");
+  if (!id) return null;
+  const images = [];
+  const media = c.media || {};
+  for (const im of media.images || []) {
+    const u = im.thumbnailUrl || im.originUrl || "";
+    if (u) images.push(u);
+  }
+  let title = c.title || "";
+  const segs = (c.chatInfo || {}).segments || [];
+  if (!title) {
+    for (const s of segs) {
+      if (s && s.role === "CHAT_ROLE_USER" && s.text) { title = String(s.text).slice(0, 80); break; }
+    }
+  }
+  const body = String(c.text || c.excerpt || "").slice(0, 600);
+  if (!title && body) title = body.split("\n")[0].slice(0, 60);   // 没有标题就用正文首行
+  return {
+    id: id,
+    title: title,
+    text: body,
+    images: images.slice(0, 9),
+    author: normAuthor(m.author),
+    create_time: m.createTime || m.publishTime || "",
+    likes: Number(st.likeNum) || 0,
+    comment_num: Number(st.commentNum) || 0,
+    html_url: hf.cdnUrl || "",
+    cover: coverUrl,
+    comments: [],
+  };
+}
+
+function pickWorks(list) {
+  const out = [];
+  const seen = {};
+  for (const x of list || []) {
+    const m = x && x.moment ? x.moment : x;
+    const w = normWork(m);
+    if (!w || seen[w.id]) continue;
+    seen[w.id] = 1;
+    out.push(w);
+  }
+  return out;
+}
+
+// 翻页参数是 pageToken（实测 nextPageToken 回传不生效，pageToken 才翻得动）
+async function searchWorks(env, query, maxPages, pageSize) {
+  const pages = maxPages || 4;
+  const ps = pageSize || 50;
+  let token = null;
+  const out = [];
+  const seen = {};
+  for (let i = 0; i < pages; i++) {
+    const body = { query: query, sessionId: "kc-" + Date.now() + "-" + i, pageSize: ps };
+    if (token) body.pageToken = token;
+    const r = await kimiPost(env, "moment.v1.SearchService/SearchMoments", body);
+    if (!r.ok || !r.j) break;
+    const arr = r.j.moments || r.j.relatedMoments || [];
+    if (!Array.isArray(arr) || !arr.length) break;
+    for (const x of arr) {
+      const m = x && x.moment ? x.moment : x;
+      const id = String((m && m.id) || "");
+      if (id && seen[id]) continue;
+      if (id) seen[id] = 1;
+      out.push(x);
+    }
+    token = r.j.nextPageToken || r.j._nextPageToken || null;
+    if (!token) break;
+  }
+  return out;
+}
+
+async function handleAuthor(env, url, req) {
+  const uid = (url.searchParams.get("uid") || "").trim();
+  if (!uid) return json({ ok: false, msg: "缺少 uid" }, 400);
+
+  const ip = reqIp(req);
+  const rl = await rateLimit(env, "rl:author:" + ip, 60, 60);
+  if (!rl.ok) return json({ ok: false, msg: "请求过于频繁，请稍后再试" }, 429);
+
+  const ck = "c:author:" + uid;
+  const mem = memGet(ck);
+  if (mem) return json(mem, 200, { "Cache-Control": "public, max-age=60" });
+  const cached = await env.KV.get(ck);
+  if (cached) {
+    try {
+      const v = JSON.parse(cached);
+      memSet(ck, v, CACHE_TTL_AUTHOR);
+      return json(v, 200, { "Cache-Control": "public, max-age=60" });
+    } catch (e) { /* ignore */ }
+  }
+
+  const prof = await kimiPost(env, "moment.v1.UserService/GetUserProfile", { userId: uid });
+  const author = prof.ok && prof.j ? normAuthor(prof.j) : null;
+  if (!author || !author.id) return json({ ok: false, msg: "获取作者资料失败" }, prof.status || 502);
+
+  // 该作者的作品：按作者名做多次搜索，再按作者 id 精确过滤
+  const raw = [];
+  for (const q of nameVariants(author.name)) {
+    const hits = await searchWorks(env, q, 4, 50);
+    for (const h of hits) raw.push(h);
+    if (raw.length > 400) break;
+  }
+  const works = pickWorks(raw.filter((x) => {
+    const m = x && x.moment ? x.moment : x;
+    const a = (m && m.author) || {};
+    const ub = a.userBase || a;
+    return String(ub.userId || ub.id || "") === uid;
+  }));
+  works.sort((a, b) => String(b.create_time || "").localeCompare(String(a.create_time || "")));
+
+  const payload = {
+    ok: true,
+    author: author,
+    works: works,
+    found: works.length,
+    total: author.works || works.length,
+    at: Date.now(),
+  };
+  await env.KV.put(ck, JSON.stringify(payload), { expirationTtl: CACHE_TTL_AUTHOR });
+  memSet(ck, payload, CACHE_TTL_AUTHOR);
+  return json(payload, 200, { "Cache-Control": "public, max-age=60" });
+}
+
+async function handleSearch(env, url, req) {
+  const q = (url.searchParams.get("q") || "").trim();
+  if (!q) return json({ ok: false, msg: "缺少关键词" }, 400);
+  if (q.length > 40) return json({ ok: false, msg: "关键词过长" }, 400);
+
+  const ip = reqIp(req);
+  const rl = await rateLimit(env, "rl:search:" + ip, 60, 60);
+  if (!rl.ok) return json({ ok: false, msg: "请求过于频繁，请稍后再试" }, 429);
+
+  const ck = "c:search:" + toB64(enc().encode(q));
+  const mem = memGet(ck);
+  if (mem) return json(mem, 200, { "Cache-Control": "public, max-age=60" });
+  const cached = await env.KV.get(ck);
+  if (cached) {
+    try {
+      const v = JSON.parse(cached);
+      memSet(ck, v, CACHE_TTL_SEARCH);
+      return json(v, 200, { "Cache-Control": "public, max-age=60" });
+    } catch (e) { /* ignore */ }
+  }
+
+  // Kimi 的搜索是短语匹配，多词组合常常搜不到东西：
+  // 先按原样搜一次，结果太少再拆成词分别搜并合并
+  let raw = await searchWorks(env, q, 4, 50);
+  let works = pickWorks(raw);
+  if (works.length < 10) {
+    const terms = q.split(/[\s,，、。;；]+/).filter((t) => t.length > 0);
+    if (terms.length > 1) {
+      for (const t of terms) {
+        const hit = await searchWorks(env, t, 2, 50);
+        for (const h of hit) raw.push(h);
+        if (raw.length > 400) break;
+      }
+      works = pickWorks(raw);
+    }
+  }
+  works.sort((a, b) => (b.likes + b.comment_num * 3) - (a.likes + a.comment_num * 3));
+  const payload = { ok: true, query: q, works: works, found: works.length, at: Date.now() };
+  await env.KV.put(ck, JSON.stringify(payload), { expirationTtl: CACHE_TTL_SEARCH });
+  memSet(ck, payload, CACHE_TTL_SEARCH);
+  return json(payload, 200, { "Cache-Control": "public, max-age=60" });
+}
+
+// 取访客 IP（限流用）
+function reqIp(req) {
+  return (req && req.headers && req.headers.get("CF-Connecting-IP")) || "anon";
+}
+
+// ---------------- 社区账号 ----------------
+
+async function handleRegister(env, req) {
+  const d = await req.json().catch(() => ({}));
+  const name = String(d.u || "").trim().toLowerCase();
+  const pw = String(d.p || "");
+  const nick = String(d.n || "").trim().slice(0, 20) || name;
+  if (!/^[a-z0-9_-]{3,16}$/.test(name)) return json({ ok: false, msg: "用户名需 3-16 位，仅支持字母、数字、下划线、连字符" }, 400);
+  if (pw.length < 6) return json({ ok: false, msg: "密码至少 6 位" }, 400);
+  if (await env.KV.get("u:" + name)) return json({ ok: false, msg: "用户名已被占用" }, 409);
+  const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await pwHash(pw, salt);
+  const id = randomHex(12);
+  await env.KV.put("u:" + name, JSON.stringify({ id, pw: hash, salt, nick, at: Date.now(), rt: null }));
+  await env.KV.put("ui:" + id, name);
+  const sig = await hmacHex(enc().encode(env.SESSION_SECRET), id + "|" + hash.slice(0, 12));
+  return json({ ok: true, user: { id, name, nick } }, 200, { "Set-Cookie": sessionCookie(id, sig, SESSION_TTL) });
+}
+
+async function handleLogin(env, req) {
+  const d = await req.json().catch(() => ({}));
+  const name = String(d.u || "").trim().toLowerCase();
+  const pw = String(d.p || "");
+  const rec = await env.KV.get("u:" + name);
+  if (!rec) return json({ ok: false, msg: "用户名或密码错误" }, 401);
+  let u;
+  try { u = JSON.parse(rec); } catch (e) { return json({ ok: false, msg: "用户名或密码错误" }, 401); }
+  const hash = await pwHash(pw, u.salt);
+  if (hash !== u.pw) return json({ ok: false, msg: "用户名或密码错误" }, 401);
+  const sig = await hmacHex(enc().encode(env.SESSION_SECRET), u.id + "|" + u.pw.slice(0, 12));
+  return json({ ok: true, user: { id: u.id, name: name, nick: u.nick || name }, hasToken: !!u.rt }, 200, { "Set-Cookie": sessionCookie(u.id, sig, SESSION_TTL) });
+}
+
+async function handleLogout(env, req) {
+  const raw = getCookie(req, SESSION_COOKIE);
+  if (raw) {
+    const uid = raw.split(".")[0];
+    await env.KV.delete("sess:" + uid + ":" + raw.slice(raw.indexOf(".") + 1));
+  }
+  return json({ ok: true }, 200, { "Set-Cookie": SESSION_COOKIE + "=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax; Secure" });
+}
+
+async function handleMe(env, req) {
+  const u = await currentUser(env, req);
+  // 「当前是否登录」是状态查询，用 200 + ok:false，避免浏览器控制台报 401
+  if (!u) return json({ ok: false, user: null });
+  const name = u.name || "";
+  return json({ ok: true, user: { id: u.id, name: name, nick: u.nick || name }, hasToken: !!u.rt });
+}
+
+// 把本机的 Kimi 令牌加密后存进账号（服务端只存密文）
+async function handleLink(env, req) {
+  const u = await currentUser(env, req);
+  if (!u) return json({ ok: false, msg: "未登录" }, 401);
+  const d = await req.json().catch(() => ({}));
+  const rt = String(d.rt || "").trim();
+  if (rt.length < 20) return json({ ok: false, msg: "令牌无效" }, 400);
+  const key = await aesKey(env.ENC_KEY);
+  const e = await aesEncrypt(key, rt);
+  const rec = JSON.parse((await env.KV.get("u:" + u.name)) || "{}");
+  rec.rt = e;
+  rec.rtAt = Date.now();
+  await env.KV.put("u:" + u.name, JSON.stringify(rec));
+  return json({ ok: true });
+}
+
+async function handleUnlink(env, req) {
+  const u = await currentUser(env, req);
+  if (!u) return json({ ok: false, msg: "未登录" }, 401);
+  const rec = JSON.parse((await env.KV.get("u:" + u.name)) || "{}");
+  rec.rt = null;
+  await env.KV.put("u:" + u.name, JSON.stringify(rec));
+  return json({ ok: true });
+}
+
+// 取回绑定的 Kimi 令牌（换设备同步登录态用）
+async function handlePullToken(env, req) {
+  const u = await currentUser(env, req);
+  if (!u) return json({ ok: false, msg: "未登录" }, 401);
+  if (!u.rt) return json({ ok: false, msg: "账号未绑定 Kimi 令牌" }, 404);
+  try {
+    const key = await aesKey(env.ENC_KEY);
+    const rt = await aesDecrypt(key, u.rt.iv, u.rt.ct);
+    return json({ ok: true, rt: rt });
+  } catch (e) {
+    return json({ ok: false, msg: "令牌解密失败" }, 500);
+  }
+}
+
+// ---------------- 桥接：Actions 把站点令牌推过来 ----------------
+// 鉴权：推送的 access_token 必须属于站点自己的 Kimi 账号（GetMe 校验 uid），
+//       别人的令牌一律拒绝；另外按 IP 限流，防止被刷。
+async function handleBridge(env, req) {
+  const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+  const rl = await rateLimit(env, "rl:bridge:" + ip, 30, 60);
+  if (!rl.ok) return json({ ok: false, msg: "too many requests" }, 429);
+
+  const d = await req.json().catch(() => ({}));
+  const at = String(d.at || "").trim();
+  const rt = String(d.rt || "").trim();
+  if (!at || at.length < 20) return json({ ok: false, msg: "缺少 at" }, 400);
+  if (!rt || rt.length < 20) return json({ ok: false, msg: "缺少 rt" }, 400);
+
+  // 校验这个 AT 属于站点自己的 Kimi 账号
+  let uid = "";
+  try {
+    const r = await fetch(KIMI_BASE + "/moment.v1.UserService/GetMe", {
+      method: "POST",
+      headers: Object.assign({}, KIMI_HEADERS, { Authorization: "Bearer " + at }),
+      body: "{}",
+    });
+    const j = await r.json();
+    const ub = (j && (j.userBase || (j.userInfo && j.userInfo.userBase))) || {};
+    uid = String(ub.userId || "");
+  } catch (e) { uid = ""; }
+  const expect = String(env.SITE_UID || "");
+  if (!uid) return json({ ok: false, msg: "at 无效" }, 401);
+  if (expect && uid !== expect) return json({ ok: false, msg: "uid 不匹配: " + uid }, 403);
+
+  await storeSiteTokens(env, at, rt);
+  return json({ ok: true, uid: uid });
+}
+
+// 固定窗口限流（KV 计数）
+async function rateLimit(env, key, limit, windowSec) {
+  const w = Math.floor(Date.now() / (windowSec * 1000));
+  const k = key + ":" + w;
+  const cur = Number((await env.KV.get(k)) || "0") + 1;
+  await env.KV.put(k, String(cur), { expirationTtl: windowSec * 2 });
+  return { ok: cur <= limit };
+}
+
+// 进程内缓存：同一 isolate 内重复请求直接命中，省一次 KV + 一次上游调用
+const MEM = new Map();
+const MEM_MAX = 200;
+
+function memGet(key) {
+  const hit = MEM.get(key);
+  if (!hit) return null;
+  if (Date.now() > hit.exp) { MEM.delete(key); return null; }
+  return hit.val;
+}
+
+function memSet(key, val, ttlSec) {
+  if (MEM.size >= MEM_MAX) MEM.clear();
+  MEM.set(key, { val: val, exp: Date.now() + ttlSec * 1000 });
+}
+
+// ---------------- 路由 ----------------
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+
+    try {
+      if (p === "/kapi/health") {
+        const at = await siteAccessToken(env);
+        return json({ ok: true, live: !!at });
+      }
+      if (p === "/kapi/auth/register" && req.method === "POST") return await handleRegister(env, req);
+      if (p === "/kapi/auth/login" && req.method === "POST") return await handleLogin(env, req);
+      if (p === "/kapi/auth/logout" && req.method === "POST") return await handleLogout(env, req);
+      if (p === "/kapi/auth/me" && req.method === "GET") return await handleMe(env, req);
+      if (p === "/kapi/auth/link" && req.method === "POST") return await handleLink(env, req);
+      if (p === "/kapi/auth/unlink" && req.method === "POST") return await handleUnlink(env, req);
+      if (p === "/kapi/auth/token" && req.method === "GET") return await handlePullToken(env, req);
+      if (p === "/kapi/bridge" && req.method === "POST") return await handleBridge(env, req);
+      if (p === "/kapi/author" && req.method === "GET") return await handleAuthor(env, url, req);
+      if (p === "/kapi/search" && req.method === "GET") return await handleSearch(env, url, req);
+      return json({ ok: false, msg: "not found" }, 404);
+    } catch (e) {
+      return json({ ok: false, msg: "server error: " + String((e && e.message) || e) }, 500);
+    }
+  },
+};
