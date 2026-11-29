@@ -80,6 +80,45 @@ def ensure_token():
     return AT
 
 
+# ── 把站点自己的 Kimi 令牌推给边缘 Worker（kimi-api）──
+# 用途：让 kimi.ohdep.us.ci 的实时搜索 / 作者主页在访客未登录时也能用。
+# 鉴权：Worker 侧会校验这个令牌属于站点自己的 Kimi 账号（uid 不符则拒绝），
+#       所以推送方无需（也无法）伪造别人的账号。
+BRIDGE = os.environ.get("KIMI_BRIDGE_URL", "https://kimi.ohdep.us.ci/kapi/bridge").strip()
+BRIDGE_SECRET = os.environ.get("KIMI_BRIDGE_SECRET", "").strip()
+# Cloudflare 会按 User-Agent 指纹拦截脚本（error 1010），这里用普通浏览器 UA
+BRIDGE_HEAD = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "User-Agent": HEAD["User-Agent"],
+    "Accept-Language": "zh-CN,zh;q=0.9",
+}
+
+
+def bridge_push():
+    """把 AT + RT 推给 Worker。失败不影响抓取本身。"""
+    at = ensure_token()
+    body = json.dumps({"at": at, "rt": RT}).encode()
+    headers = dict(BRIDGE_HEAD)
+    if BRIDGE_SECRET:
+        import hashlib
+        import hmac
+        mac = hmac.new(BRIDGE_SECRET.encode(), b"bridge", hashlib.sha256).hexdigest()
+        headers["x-bridge"] = mac
+    req = urllib.request.Request(BRIDGE, data=body, method="POST", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            print("✅ 令牌已推送到 Worker：" + r.read().decode()[:120])
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read().decode()[:200]
+        except Exception:
+            body = ""
+        print("⚠ 令牌推送失败 HTTP %s: %s（不影响抓取）" % (e.code, body))
+    except Exception as e:
+        print("⚠ 令牌推送失败：%s（不影响抓取）" % e)
+
+
 def call(path, payload):
     h = dict(HEAD, Authorization="Bearer " + ensure_token())
     req = urllib.request.Request(BASE + "/" + path, method="POST", headers=h,
@@ -254,6 +293,7 @@ def load_history():
 def main():
     global AT
     ensure_token()
+    bridge_push()
     rank_map = load_rank_map()
     hist = load_history()
     print("▶ 抓取社区动态…（粉丝榜索引 %d 人，历史收录 %d 条）" % (len(rank_map), len(hist)))
