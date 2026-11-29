@@ -7,7 +7,27 @@ Kimi 社区博主粉丝榜 · 服务端自动更新脚本
 
 import os, sys, json, time, base64, hashlib, urllib.request, urllib.error
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _find_root():
+    """定位仓库根目录。
+
+    update.py 有两份：仓库根的 update.py 和 scripts/update.py。
+    dirname(dirname(__file__)) 对前者会算到仓库的上一级，导致 data.json /
+    state.json / token.enc 写到仓库外面去，workflow 里的 git add -A 什么也看不到，
+    于是 main.yml 每次都是「success」但实际上什么都没更新。
+    这里改成：从脚本所在目录向上找第一个含 .git 或 data.json 的目录。
+    """
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(4):
+        if os.path.isdir(os.path.join(d, '.git')) or os.path.exists(os.path.join(d, 'data.json')):
+            return d
+        p = os.path.dirname(d)
+        if p == d:
+            break
+        d = p
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+ROOT = _find_root()
 BASE = "https://www.kimi.com/apiv2"
 AUTH = "https://auth.kimi.com/api/account.gateway.v1.AuthService/RefreshToken"
 TOKEN_ENC = os.path.join(ROOT, "token.enc")
@@ -237,7 +257,9 @@ def run():
         for _ in range(MAX_PAGES):
             body = {'query': q, 'sessionId': 'rank-' + str(int(time.time() * 1000))}
             if tok:
-                body['_nextPageToken'] = tok
+                # Kimi 搜索翻页参数是 pageToken；回传 _nextPageToken / nextPageToken
+                # 会被忽略，服务端每次都返回第 1 页，作者发现量因此长期不涨
+                body['pageToken'] = tok
             st, resp = api('moment.v1.SearchService/SearchMoments', body, at)
             if st == 401:
                 at, nrt = refresh_access_token(load_refresh_token())
@@ -256,7 +278,7 @@ def run():
                                        'followers': None, 'following': None, 'likes': None, 'bio': ''}
                 mm = m.get('moment', m) if isinstance(m, dict) else {}
                 harvest(mm, learned)
-            tok = resp.get('_nextPageToken') or resp.get('nextPageToken')
+            tok = resp.get('nextPageToken') or resp.get('_nextPageToken')
             if not tok or not ms:
                 break
             time.sleep(0.7 if risk else 0.18)
@@ -282,8 +304,20 @@ def run():
     all_a = list(author_map.values())
     new_a = [a for a in all_a if a.get('userId') not in existing]
     old_a = [a for a in all_a if a.get('userId') in existing]
-    todo = (new_a + old_a)[:MAX_REFRESH]
-    log(f'③ 读取 {len(todo)} 位博主资料（新增 {len(new_a)}）…')
+
+    # 轮转刷新：author_map 的顺序来自上一轮榜单（按粉丝数降序），
+    # 若每轮都取 old_a 的前 MAX_REFRESH 个，则永远是同一批头部作者被刷新，
+    # 排名 320 名以后的作者粉丝数会被永久冻结、排名永远不变。
+    # 这里用一个游标在老作者里轮转，保证每位作者每轮都轮得到。
+    old_a.sort(key=lambda a: str(a.get('userId') or ''))
+    n_old = len(old_a)
+    cur = int(state.get('refreshCursor') or 0) % n_old if n_old else 0
+    rotated = (old_a[cur:] + old_a[:cur]) if n_old else []
+    take_old = max(0, MAX_REFRESH - len(new_a))
+    todo = (new_a + rotated)[:MAX_REFRESH]
+    consumed = min(take_old, n_old)
+    state['refreshCursor'] = (cur + consumed) % n_old if n_old else 0
+    log(f'③ 读取 {len(todo)} 位博主资料（新增 {len(new_a)}，轮转 {consumed}/{n_old}）…')
 
     for i, a in enumerate(todo):
         st, resp = api('moment.v1.UserService/GetUserProfile', {'userId': a['userId']}, at)
