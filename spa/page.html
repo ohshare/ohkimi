@@ -502,6 +502,8 @@ var LIVE_API="moment.v1.SearchService/SearchMoments";
 var LIVE_MIN_GAP=500;           /* 两次接口请求最小间隔，避免限流 */
 var LIVE_MAX_FAIL=3;            /* 连续失败三次停止 */
 var LIVE_MAX_EMPTY=5;           /* 连续空页停止，防止无意义翻页 */
+var LIVE_MAX_STALL=3;            /* 连续若干轮「抓到了但一条都看不见」就彻底停 */
+var MAX_FEED_ITEMS=2000;         /* 信息流总条数上限 */
 var LIVE_AUTO_KEY="kc_live_auto";
 var liveLoading=false;
 var liveCursor="",liveQueryIdx=0,liveLastAt=0,liveFails=0,liveEmptyPages=0,liveStopped=false;
@@ -692,6 +694,7 @@ function mergeFreshMoments(raw,rowsBefore){
       return;
     }
     if(feedSeen(w.id))return;
+    if(state.feedItems.length>=MAX_FEED_ITEMS)return;   /* 列表总条数封顶 */
     state.feedItems.push(w);added++;
   });
   if(!DATA)DATA={works:[],total:0,html_count:0,updated_at:""};
@@ -703,8 +706,6 @@ function mergeFreshMoments(raw,rowsBefore){
   DATA.live_count=(Number(DATA.live_count)||0)+added;
   var sub=document.getElementById("sub");
   if(sub)sub.textContent=DATA.total+" 条作品 · "+DATA.html_count+" 个可玩 · 实时 "+DATA.live_count+" 条";
-  var after=filteredFeedRows().length;
-  if(added>0||after>rowsBefore)liveEmptyPages=0;else liveEmptyPages++;
   return added;
 }
 function liveWait(ms){return new Promise(function(res){setTimeout(res,Math.max(0,ms||0))})}
@@ -729,12 +730,24 @@ function loadLiveData(opts){
   updateFeedSentinel();
   if(!silent)toast("正在加载更多实时动态…",null);
   return liveGap().then(function(){return ensureAT()}).then(function(token){
-    /* 每次全新会话 + 轮换关键词，等价于抓取脚本的多会话枚举，可持续发现新动态 */
-    liveSession="live-"+Date.now()+"-"+Math.floor(Math.random()*1000000);
-    liveQuery=LIVE_QUERIES[liveQueryIdx%LIVE_QUERIES.length];
-    liveQueryIdx++;
-    var body={query:liveQuery,sessionId:liveSession};
-    if(liveCursor)body._nextPageToken=liveCursor;
+    var liveQ=(state.q||"").trim();
+    var body;
+    if(liveQ){
+      /* 搜索模式：就用自己的搜索词往下翻，保证取回来的内容真的匹配当前搜索词 */
+      if(liveQuery!==liveQ||!liveSession){
+        liveQuery=liveQ;
+        liveSession="live-"+Date.now()+"-"+Math.floor(Math.random()*1000000);
+        liveCursor="";
+      }
+      body={query:liveQuery,sessionId:liveSession};
+      if(liveCursor)body.pageToken=liveCursor;
+    }else{
+      /* 浏览模式：轮换关键词枚举（沿用原有行为） */
+      liveSession="live-"+Date.now()+"-"+Math.floor(Math.random()*1000000);
+      liveQuery=LIVE_QUERIES[liveQueryIdx%LIVE_QUERIES.length];
+      liveQueryIdx++;
+      body={query:liveQuery,sessionId:liveSession};
+    }
     liveLastAt=Date.now();
     return apiPost(LIVE_API,body,token).then(function(x){
       if(x.status===401){AT="";save(LS.at,"");save(LS.atExp,0);throw new Error("登录已过期")}
@@ -743,21 +756,35 @@ function loadLiveData(opts){
       if(!Array.isArray(arr))arr=[];
       var rowsBefore=filteredFeedRows().length;
       var added=mergeFreshMoments(arr,rowsBefore);
+      /* 关键：只看「可见条数有没有变多」。抓到但被当前搜索词滤掉的，不算进展。 */
+      var visibleAdded=filteredFeedRows().length-rowsBefore;
       liveFails=0;
       var tok=x.j.nextPageToken||"";
-      if(added>0)liveEmptyPages=0;
-      else liveEmptyPages++;
-      /* 有翻页 token 就继续翻本关键词下一页；无 token（到该词末尾）则清空游标换下一关键词 */
-      if(tok){liveCursor=tok;}
-      else {liveCursor="";}
-      /* 连续空页则从第一页重新开始枚举关键词，不轻易停止（换词能发现新内容） */
-      if(liveEmptyPages>=LIVE_MAX_EMPTY){liveEmptyPages=0;liveCursor="";liveQueryIdx++;}
+      /* 搜索模式：判据是「可见条数有没有变多」。抓到但被当前搜索词滤掉的，不算进展。
+         浏览模式：沿用原判据（抓到新 id 即算进展），只换关键词。 */
+      if(liveQ){
+        if(visibleAdded>0)liveEmptyPages=0;
+        else liveEmptyPages++;
+      }else{
+        if(added>0)liveEmptyPages=0;
+        else liveEmptyPages++;
+      }
+      liveCursor=tok||"";
+      /* 搜索模式：连续几轮都取不到新的匹配内容 → 认定到底，彻底停（不再刷新）。
+         浏览模式：换关键词继续枚举（原有行为）。 */
+      if(liveQ){
+        if(liveEmptyPages>=LIVE_MAX_STALL){
+          liveEmptyPages=0;liveStopped=true;liveCursor="";
+        }
+      }else if(liveEmptyPages>=LIVE_MAX_EMPTY){
+        liveEmptyPages=0;liveCursor="";liveQueryIdx++;
+      }
       renderRank();renderMine();renderSyncBar(false);
       var fbox=document.getElementById("filters");
       if(fbox)fbox.querySelectorAll(".f").forEach(function(el){el.classList.toggle("on",el.dataset.v===state.filter)});
       if(btn)btn.classList.add("live-on");
       updateFeedSentinel();
-      if(!silent)toast(liveStopped?"已到最新":(added?("已加载 "+added+" 条新动态"):"本页无新增，继续下滑加载更多"),!!added||liveStopped);
+      if(!silent)toast(liveStopped?"已到最新":(visibleAdded?("已加载 "+visibleAdded+" 条新动态"):"本页无新增，继续下滑加载更多"),!!visibleAdded||liveStopped);
       scheduleFeedCheck();
       return added;
     });
@@ -1296,7 +1323,7 @@ document.getElementById("acc-unbind").onclick=accUnbind;
 accRefresh();
 
 /* ═══ 实时搜索（走服务端，搜的是 Kimi 全量作品） ═══ */
-var searchState={q:"",items:[],busy:false,timer:null,reqId:0};
+var searchState={q:"",items:[],busy:false,timer:null,reqId:0,merged:[]};
 function searchLiveRender(){
   var el=document.getElementById("search-live");
   if(!el)return;
@@ -1317,11 +1344,7 @@ function searchLiveRun(q){
     if(j&&j.ok){
       searchState.items=j.works||[];
       /* 合并进本地数据集，让筛选/渲染逻辑照常工作 */
-      if(DATA){(j.works||[]).forEach(function(w){
-        var exist=DATA.works.filter(function(x){return x.id===w.id})[0];
-        if(exist){if(w.html_url&&!exist.html_url)exist.html_url=w.html_url;if(w.cover&&!exist.cover)exist.cover=w.cover;if(w.images&&w.images.length&&!exist.images.length)exist.images=w.images;if(w.likes>exist.likes)exist.likes=w.likes;if(w.comment_num>exist.comment_num)exist.comment_num=w.comment_num;exist.author=w.author||exist.author;}
-        else {w._live=1;DATA.works.push(w);}
-      });}
+      mergeServerWorks(j.works||[]);
     }else{
       searchState.items=[];
     }
@@ -1333,9 +1356,17 @@ function searchLiveRun(q){
   });
 }
 function searchLiveQueue(q){
+  var nq=(q||"").trim();
+  /* 换了搜索词：之前的实时取数状态作废重来，避免拿旧关键词的结果接着刷 */
+  if(nq!==searchState.q){
+    liveQuery="";liveCursor="";liveSession="";liveStopped=false;liveEmptyPages=0;liveQueryIdx=0;
+    /* 上一轮并进来的服务端结果一并撤掉，别让列表越搜越臃肿 */
+    dropServerWorks();
+    clearLiveMark();
+  }
   searchState.q=q;
   if(searchState.timer)clearTimeout(searchState.timer);
-  if(!q.trim()){searchState.items=[];searchLiveRender();clearLiveMark();return;}
+  if(!q.trim()){searchState.items=[];searchLiveRender();renderFeed(true);return;}
   searchState.busy=true;searchLiveRender();
   searchState.timer=setTimeout(function(){searchLiveRun(q)},450);
 }
@@ -1343,6 +1374,51 @@ function searchLiveQueue(q){
 function clearLiveMark(){
   if(!DATA||!DATA.works)return;
   DATA.works.forEach(function(w){if(w._live)delete w._live;});
+}
+/* 丢弃上一次搜索并入的服务端结果（换词/清空时调用），
+   否则这些条目会一直留在信息流里，把「N 条作品」的数量越撑越大 */
+function dropServerWorks(){
+  if(!searchState.merged||!searchState.merged.length)return;
+  var drop={};
+  searchState.merged.forEach(function(id){drop[id]=1;});
+  if(state.feedItems)state.feedItems=state.feedItems.filter(function(w){return !drop[String(w.id)];});
+  if(DATA){DATA.works=state.feedItems;DATA.total=state.feedItems.length;
+    DATA.html_count=state.feedItems.filter(function(w){return !!w.html_url}).length;}
+  searchState.merged=[];
+}
+/* 服务端搜索结果并入列表：统一走 state.feedItems，并登记 feedIds 防止重复 */
+function mergeServerWorks(list){
+  if(!list||!list.length)return 0;
+  if(!state.feedItems)state.feedItems=[];
+  if(!searchState.merged)searchState.merged=[];
+  var existing={};
+  state.feedItems.forEach(function(w){existing[String(w.id)]=w;});
+  var added=0;
+  list.forEach(function(w){
+    if(!w||!w.id)return;
+    w._live=1;
+    var k=String(w.id);
+    var old=existing[k];
+    if(old){
+      if(w.html_url&&!old.html_url)old.html_url=w.html_url;
+      if(w.cover&&!old.cover)old.cover=w.cover;
+      if(w.images&&w.images.length&&!old.images.length)old.images=w.images;
+      if(w.likes>old.likes)old.likes=w.likes;
+      if(w.comment_num>old.comment_num)old.comment_num=w.comment_num;
+      old.author=w.author||old.author;
+      old._live=1;
+      return;   /* 本来就在缓存里的条目不登记，撤换词时不该把它一起删掉 */
+    }
+    state.feedItems.push(w);
+    state.feedIds[k]=true;
+    existing[k]=w;
+    searchState.merged.push(k);
+    added++;
+  });
+  DATA.works=state.feedItems;
+  DATA.total=state.feedItems.length;
+  DATA.html_count=state.feedItems.filter(function(w){return !!w.html_url}).length;
+  return added;
 }
 /* ═══ 实时作者页 ═══ */
 function openAuthorLive(uid,name){
