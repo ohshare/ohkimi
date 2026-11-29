@@ -167,7 +167,7 @@ document.getElementById("acc-unbind").onclick=accUnbind;
 accRefresh();
 
 /* ═══ 实时搜索（走服务端，搜的是 Kimi 全量作品） ═══ */
-var searchState={q:"",items:[],busy:false,timer:null,reqId:0};
+var searchState={q:"",items:[],busy:false,timer:null,reqId:0,merged:[]};
 function searchLiveRender(){
   var el=document.getElementById("search-live");
   if(!el)return;

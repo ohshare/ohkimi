@@ -3,10 +3,12 @@
 #
 #   ./build-spa.sh <原始 page.html> <输出 page.html>
 #
-# 三步：
+# 五步：
 #   1) patch-spa.mjs        基础改造：账号卡片、实时搜索、实时作者页
 #   2) fix-author-live.mjs  作者页状态条修复（innerHTML 覆盖导致状态条消失）
 #   3) fix-search-filter.mjs 实时结果不再被本地文本过滤二次筛掉
+#   4) fix-live-loop.mjs     修「搜索时无限刷新资源」
+#   5) fix-author-rank.mjs   修「作者页粉丝数和粉丝榜排名更新不过来」
 set -euo pipefail
 
 SRC="${1:?用法: build-spa.sh <原始.html> <输出.html>}"
@@ -16,6 +18,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 node "$HERE/patch-spa.mjs" "$SRC" "$OUT"
 node "$HERE/fix-author-live.mjs" "$OUT"
 node "$HERE/fix-search-filter.mjs" "$OUT"
+node "$HERE/fix-live-loop.mjs" "$OUT"
+node "$HERE/fix-author-rank.mjs" "$OUT"
 
 # 语法自检
 node -e '
