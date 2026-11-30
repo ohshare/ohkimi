@@ -120,29 +120,78 @@ function getCookie(req, name) {
 
 const SESSION_COOKIE = "kac_sess";
 
-function sessionCookie(uid, sig, maxAge) {
-  return SESSION_COOKIE + "=" + uid + "." + sig + "; HttpOnly; Path=/; Max-Age=" + maxAge + "; SameSite=Lax; Secure";
+// 会话 cookie：<uid>.<用户名>.<签名>
+// 用户名放进 cookie 是为了「换设备登录」时只查一次 KV：
+// KV 是最终一致的，注册时写的 u:<name> 和 ui:<id> 两份记录到达各 PoP 的时间
+// 可能不同步，两次读任一次读不到就会误判为未登录。
+// 老格式 <uid>.<签名> 仍然兼容（没有用户名时回退查 ui:<id>）。
+function sessionCookie(uid, name, sig, maxAge) {
+  const v = uid + "." + (name || "") + "." + sig;
+  return SESSION_COOKIE + "=" + v + "; HttpOnly; Path=/; Max-Age=" + maxAge + "; SameSite=Lax; Secure";
+}
+
+// 计算会话签名（带用户名的新格式）
+async function signSession(env, uid, name, pwHashVal) {
+  return hmacHex(enc().encode(env.SESSION_SECRET), uid + "|" + name + "|" + pwHashVal.slice(0, 12));
+}
+
+// 老格式签名（不含用户名）
+async function signSessionLegacy(env, uid, pwHashVal) {
+  return hmacHex(enc().encode(env.SESSION_SECRET), uid + "|" + pwHashVal.slice(0, 12));
+}
+
+// 账号索引：uid -> 用户名。注册时同时写两份（KV 是最终一致的，
+// 两份一起写、一起读，任一份缺失都会导致登录态失效）。
+async function lookupName(env, uid) {
+  const v = await env.KV.get("ui:" + uid);
+  return v || "";
 }
 
 async function currentUser(env, req) {
   const raw = getCookie(req, SESSION_COOKIE);
   if (!raw) return null;
-  const dot = raw.indexOf(".");
-  if (dot < 0) return null;
-  const uid = raw.slice(0, dot);
-  const sig = raw.slice(dot + 1);
+  const parts = raw.split(".");
+  if (parts.length < 2) return null;
+  const uid = parts[0];
+  let name = "";
+  let sig = "";
+  if (parts.length >= 3) { name = parts[1]; sig = parts.slice(2).join("."); }
+  else { sig = parts[1]; }
   if (!uid || !sig) return null;
-  const name = await env.KV.get("ui:" + uid);   // uid -> 用户名
-  if (!name) return null;
-  const rec = await env.KV.get("u:" + name);    // 用户名 -> 账号记录
-  if (!rec) return null;
-  let u;
-  try { u = JSON.parse(rec); } catch (e) { return null; }
-  if (!u || !u.pw) return null;
-  const want = await hmacHex(enc().encode(env.SESSION_SECRET), uid + "|" + u.pw.slice(0, 12));
+  // 新格式自带用户名；老格式回退到 ui:<id> 反查表
+  if (!name) {
+    name = await lookupName(env, uid);
+    if (!name) return null;
+  }
+  const u = await readUser(env, name);
+  if (!u) return null;
+  const want = (parts.length >= 3)
+    ? await signSession(env, uid, name, u.pw)
+    : await signSessionLegacy(env, uid, u.pw);
   if (want !== sig) return null;
   u.name = name;
   return u;
+}
+
+// 读账号记录并解析；读不到或坏了返回 null（绝不凭空造一个空记录）
+async function readUser(env, name) {
+  const rec = await env.KV.get("u:" + name);
+  if (!rec) return null;
+  try {
+    const u = JSON.parse(rec);
+    return (u && u.id && u.pw) ? u : null;
+  } catch (e) { return null; }
+}
+
+// 写回账号记录：只允许改指定字段，且必须保留 id/pw/salt，
+// 否则一次误写就会让用户彻底登不上账号。
+async function updateUser(env, name, patch) {
+  const u = await readUser(env, name);
+  if (!u) return null;
+  const next = Object.assign({}, u, patch);
+  if (!next.id || !next.pw || !next.salt) return null;   // 关键字段缺一不可
+  await env.KV.put("u:" + name, JSON.stringify(next));
+  return next;
 }
 
 // ---------------- Kimi 令牌（站点自己的） ----------------
@@ -329,6 +378,68 @@ async function searchWorks(env, query, maxPages, pageSize) {
   return out;
 }
 
+// 拉粉丝榜分布（站点自己的 rank.json 端点 → GitHub data.json）
+// 用于结合「作者实时粉丝数」实时重算名次：榜上其余人的粉丝数变化慢，
+// 而作者本人的粉丝数是实时的，所以实时名次 = 1 + 榜上粉丝数比自己多的人数。
+// 粉丝榜数据源：GitHub 上的 data.json（粉丝榜榜单）。
+// 不能拉本站域名（Worker 回源到自己会 522），jsdelivr 镜像又有几小时延迟，
+// 所以直接读 GitHub contents API（带 token，匿名访问会被限流/403）。
+const RANK_URL = "https://api.github.com/repos/ohshare/ohkimi/contents/data.json";
+const CACHE_TTL_BOARD = 300;           // 榜单分布缓存 5 分钟
+
+async function loadBoard(env) {
+  const RANK_HDR = {
+    "Accept": "application/vnd.github.raw",
+    "User-Agent": "kimi-api",
+    "Authorization": "Bearer " + (env.GH_TOKEN || ""),
+  };
+  const ck = "c:board";
+  const mem = memGet(ck);
+  if (mem) return mem;
+  const cached = await env.KV.get(ck);
+  if (cached) {
+    try {
+      const v = JSON.parse(cached);
+      // KV 里的条目带抓取时间，超过 TTL 就不再用（否则榜单会比流水线还旧）
+      if (v && v.fetchedAt && Date.now() - v.fetchedAt < CACHE_TTL_BOARD * 1000) {
+        memSet(ck, v, CACHE_TTL_BOARD);
+        return v;
+      }
+    } catch (e) { /* ignore */ }
+  }
+  try {
+    const r = await fetch(RANK_URL, { headers: RANK_HDR, cf: { cacheTtl: 60 } });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!j || !Array.isArray(j.bloggers)) return null;
+    const list = j.bloggers.map((b) => ({
+      uid: String(b.userId || ""),
+      name: b.name || "",
+      followers: Number(b.followers) || 0,
+    }));
+    if (!list.length) return null;
+    const v = { at: j.updated_at || "", list, fetchedAt: Date.now() };
+    await env.KV.put(ck, JSON.stringify(v), { expirationTtl: 3600 });
+    memSet(ck, v, CACHE_TTL_BOARD);
+    return v;
+  } catch (e) {
+    return null;
+  }
+}
+
+// 用作者实时粉丝数，在榜单分布里实时重算名次
+function liveRank(board, uid, followers) {
+  if (!board || !board.list || !board.list.length) return null;
+  const f = Number(followers) || 0;
+  let higher = 0;
+  let listed = false;
+  for (const b of board.list) {
+    if (b.uid === uid) { listed = true; continue; }   // 自己用实时粉丝数，不看榜上旧值
+    if (b.followers > f) higher++;
+  }
+  return { rank: higher + 1, total: board.list.length, listed: listed, at: board.at };
+}
+
 async function handleAuthor(env, url, req) {
   const uid = (url.searchParams.get("uid") || "").trim();
   if (!uid) return json({ ok: false, msg: "缺少 uid" }, 400);
@@ -337,47 +448,57 @@ async function handleAuthor(env, url, req) {
   const rl = await rateLimit(env, "rl:author:" + ip, 60, 60);
   if (!rl.ok) return json({ ok: false, msg: "请求过于频繁，请稍后再试" }, 429);
 
-  const ck = "c:author:" + uid;
-  const mem = memGet(ck);
-  if (mem) return json(mem, 200, { "Cache-Control": "public, max-age=60" });
-  const cached = await env.KV.get(ck);
-  if (cached) {
-    try {
-      const v = JSON.parse(cached);
-      memSet(ck, v, CACHE_TTL_AUTHOR);
-      return json(v, 200, { "Cache-Control": "public, max-age=60" });
-    } catch (e) { /* ignore */ }
+  // 作品列表较稳定、且抓取代价高（多次搜索），单独缓存 15 分钟；
+  // 粉丝数与粉丝榜排名则每次实时取，否则作者页会一直显示旧数据。
+  const ck = "c:aw:" + uid;
+  let works = memGet(ck);
+  if (!works) {
+    const raw = await env.KV.get(ck);
+    if (raw) {
+      try { works = JSON.parse(raw); memSet(ck, works, CACHE_TTL_AUTHOR); } catch (e) { works = null; }
+    }
+  }
+  if (!works) {
+    const prof0 = await kimiPost(env, "moment.v1.UserService/GetUserProfile", { userId: uid });
+    const a0 = prof0.ok && prof0.j ? normAuthor(prof0.j) : null;
+    if (!a0 || !a0.id) return json({ ok: false, msg: "获取作者资料失败" }, prof0.status || 502);
+    // 该作者的作品：按作者名做多次搜索，再按作者 id 精确过滤
+    const raw = [];
+    for (const q of nameVariants(a0.name)) {
+      const hits = await searchWorks(env, q, 4, 50);
+      for (const h of hits) raw.push(h);
+      if (raw.length > 400) break;
+    }
+    works = pickWorks(raw.filter((x) => {
+      const m = x && x.moment ? x.moment : x;
+      const a = (m && m.author) || {};
+      const ub = a.userBase || a;
+      return String(ub.userId || ub.id || "") === uid;
+    }));
+    works.sort((a, b) => String(b.create_time || "").localeCompare(String(a.create_time || "")));
+    await env.KV.put(ck, JSON.stringify(works), { expirationTtl: CACHE_TTL_AUTHOR });
+    memSet(ck, works, CACHE_TTL_AUTHOR);
   }
 
   const prof = await kimiPost(env, "moment.v1.UserService/GetUserProfile", { userId: uid });
   const author = prof.ok && prof.j ? normAuthor(prof.j) : null;
   if (!author || !author.id) return json({ ok: false, msg: "获取作者资料失败" }, prof.status || 502);
 
-  // 该作者的作品：按作者名做多次搜索，再按作者 id 精确过滤
-  const raw = [];
-  for (const q of nameVariants(author.name)) {
-    const hits = await searchWorks(env, q, 4, 50);
-    for (const h of hits) raw.push(h);
-    if (raw.length > 400) break;
-  }
-  const works = pickWorks(raw.filter((x) => {
-    const m = x && x.moment ? x.moment : x;
-    const a = (m && m.author) || {};
-    const ub = a.userBase || a;
-    return String(ub.userId || ub.id || "") === uid;
-  }));
-  works.sort((a, b) => String(b.create_time || "").localeCompare(String(a.create_time || "")));
+  const board = await loadBoard(env);
+  const rk = liveRank(board, uid, author.followers);
 
   const payload = {
     ok: true,
     author: author,
+    rank: rk ? rk.rank : null,          // 实时名次（结合作者实时粉丝数重算）
+    rankTotal: rk ? rk.total : null,     // 榜单总人数
+    rankListed: rk ? rk.listed : null,   // 该作者是否在榜单内
+    rankAt: rk ? rk.at : "",             // 榜单快照时间
     works: works,
     found: works.length,
     total: author.works || works.length,
     at: Date.now(),
   };
-  await env.KV.put(ck, JSON.stringify(payload), { expirationTtl: CACHE_TTL_AUTHOR });
-  memSet(ck, payload, CACHE_TTL_AUTHOR);
   return json(payload, 200, { "Cache-Control": "public, max-age=60" });
 }
 
@@ -438,28 +559,26 @@ async function handleRegister(env, req) {
   const nick = String(d.n || "").trim().slice(0, 20) || name;
   if (!/^[a-z0-9_-]{3,16}$/.test(name)) return json({ ok: false, msg: "用户名需 3-16 位，仅支持字母、数字、下划线、连字符" }, 400);
   if (pw.length < 6) return json({ ok: false, msg: "密码至少 6 位" }, 400);
-  if (await env.KV.get("u:" + name)) return json({ ok: false, msg: "用户名已被占用" }, 409);
+  if (await env.KV.get("u:" + name)) return json({ ok: false, msg: "该用户名已被占用，换一个或直接登录", code: "taken" }, 409);
   const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
   const hash = await pwHash(pw, salt);
   const id = randomHex(12);
   await env.KV.put("u:" + name, JSON.stringify({ id, pw: hash, salt, nick, at: Date.now(), rt: null }));
   await env.KV.put("ui:" + id, name);
-  const sig = await hmacHex(enc().encode(env.SESSION_SECRET), id + "|" + hash.slice(0, 12));
-  return json({ ok: true, user: { id, name, nick } }, 200, { "Set-Cookie": sessionCookie(id, sig, SESSION_TTL) });
+  const sig = await signSession(env, id, name, hash);
+  return json({ ok: true, user: { id, name, nick } }, 200, { "Set-Cookie": sessionCookie(id, name, sig, SESSION_TTL) });
 }
 
 async function handleLogin(env, req) {
   const d = await req.json().catch(() => ({}));
   const name = String(d.u || "").trim().toLowerCase();
   const pw = String(d.p || "");
-  const rec = await env.KV.get("u:" + name);
-  if (!rec) return json({ ok: false, msg: "用户名或密码错误" }, 401);
-  let u;
-  try { u = JSON.parse(rec); } catch (e) { return json({ ok: false, msg: "用户名或密码错误" }, 401); }
+  const u = await readUser(env, name);
+  if (!u) return json({ ok: false, msg: "该用户名不存在，请先注册", code: "no_user" }, 401);
   const hash = await pwHash(pw, u.salt);
-  if (hash !== u.pw) return json({ ok: false, msg: "用户名或密码错误" }, 401);
-  const sig = await hmacHex(enc().encode(env.SESSION_SECRET), u.id + "|" + u.pw.slice(0, 12));
-  return json({ ok: true, user: { id: u.id, name: name, nick: u.nick || name }, hasToken: !!u.rt }, 200, { "Set-Cookie": sessionCookie(u.id, sig, SESSION_TTL) });
+  if (hash !== u.pw) return json({ ok: false, msg: "密码不正确", code: "bad_pw" }, 401);
+  const sig = await signSession(env, u.id, name, u.pw);
+  return json({ ok: true, user: { id: u.id, name: name, nick: u.nick || name }, hasToken: !!u.rt }, 200, { "Set-Cookie": sessionCookie(u.id, name, sig, SESSION_TTL) });
 }
 
 async function handleLogout(env, req) {
@@ -488,20 +607,41 @@ async function handleLink(env, req) {
   if (rt.length < 20) return json({ ok: false, msg: "令牌无效" }, 400);
   const key = await aesKey(env.ENC_KEY);
   const e = await aesEncrypt(key, rt);
-  const rec = JSON.parse((await env.KV.get("u:" + u.name)) || "{}");
-  rec.rt = e;
-  rec.rtAt = Date.now();
-  await env.KV.put("u:" + u.name, JSON.stringify(rec));
+  // 只在读到了完整记录时才改写：读不到就报错，
+  // 否则会把 pw/salt 一起写没，账号从此再也登不上。
+  const ok = await updateUser(env, u.name, { rt: e, rtAt: Date.now() });
+  if (!ok) return json({ ok: false, msg: "账号记录读取失败，请稍后重试" }, 500);
   return json({ ok: true });
 }
 
 async function handleUnlink(env, req) {
   const u = await currentUser(env, req);
   if (!u) return json({ ok: false, msg: "未登录" }, 401);
-  const rec = JSON.parse((await env.KV.get("u:" + u.name)) || "{}");
-  rec.rt = null;
-  await env.KV.put("u:" + u.name, JSON.stringify(rec));
+  const ok = await updateUser(env, u.name, { rt: null });
+  if (!ok) return json({ ok: false, msg: "账号记录读取失败，请稍后重试" }, 500);
   return json({ ok: true });
+}
+
+// 修改密码：校验旧密码 → 换新 salt/hash → 旧会话失效（签名里含 pw）
+async function handlePassword(env, req) {
+  const u = await currentUser(env, req);
+  if (!u) return json({ ok: false, msg: "未登录" }, 401);
+  const d = await req.json().catch(() => ({}));
+  const oldPw = String(d.old || "");
+  const newPw = String(d.p || "");
+  if (!oldPw || !newPw) return json({ ok: false, msg: "请填写原密码和新密码" }, 400);
+  if (newPw.length < 6) return json({ ok: false, msg: "新密码至少 6 位" }, 400);
+  if (newPw.length > 128) return json({ ok: false, msg: "新密码太长" }, 400);
+  if (oldPw === newPw) return json({ ok: false, msg: "新密码不能与原密码相同" }, 400);
+  const oldHash = await pwHash(oldPw, u.salt);
+  if (oldHash !== u.pw) return json({ ok: false, msg: "原密码不正确" }, 401);
+  const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await pwHash(newPw, salt);
+  const ok = await updateUser(env, u.name, { pw: hash, salt: salt, pwAt: Date.now() });
+  if (!ok) return json({ ok: false, msg: "账号记录读取失败，请稍后重试" }, 500);
+  // 密码变了 → 旧 cookie 的签名不再匹配，这里下发新 cookie 让本机继续登录
+  const sig = await signSession(env, u.id, u.name, hash);
+  return json({ ok: true, user: { id: u.id, name: u.name, nick: u.nick || u.name }, hasToken: !!u.rt }, 200, { "Set-Cookie": sessionCookie(u.id, u.name, sig, SESSION_TTL) });
 }
 
 // 取回绑定的 Kimi 令牌（换设备同步登录态用）
@@ -593,6 +733,7 @@ export default {
       if (p === "/kapi/auth/register" && req.method === "POST") return await handleRegister(env, req);
       if (p === "/kapi/auth/login" && req.method === "POST") return await handleLogin(env, req);
       if (p === "/kapi/auth/logout" && req.method === "POST") return await handleLogout(env, req);
+      if (p === "/kapi/auth/password" && req.method === "POST") return await handlePassword(env, req);
       if (p === "/kapi/auth/me" && req.method === "GET") return await handleMe(env, req);
       if (p === "/kapi/auth/link" && req.method === "POST") return await handleLink(env, req);
       if (p === "/kapi/auth/unlink" && req.method === "POST") return await handleUnlink(env, req);

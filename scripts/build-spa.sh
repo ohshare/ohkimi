@@ -9,6 +9,7 @@
 #   3) fix-search-filter.mjs 实时结果不再被本地文本过滤二次筛掉
 #   4) fix-live-loop.mjs     修「搜索时无限刷新资源」
 #   5) fix-author-rank.mjs   修「作者页粉丝数和粉丝榜排名更新不过来」
+#   6) fix-account.mjs       修「注册后无法登录 / 换手机登录报错 / 不能改密码」
 set -euo pipefail
 
 SRC="${1:?用法: build-spa.sh <原始.html> <输出.html>}"
@@ -20,6 +21,7 @@ node "$HERE/fix-author-live.mjs" "$OUT"
 node "$HERE/fix-search-filter.mjs" "$OUT"
 node "$HERE/fix-live-loop.mjs" "$OUT"
 node "$HERE/fix-author-rank.mjs" "$OUT"
+node "$HERE/fix-account.mjs" "$OUT"
 
 # 语法自检
 node -e '
