@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T19:06",
+  "updated_at": "2026-12-01T19:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -18851,6 +18851,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d4gksp1toomfgmf36pr0/1763790511895595.png",
       "url": "",
       "userId": "d4gksp1toomfgmf36pr0"
+    },
+    {
+      "name": "匿名",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/outdoor_head.png",
+      "url": "",
+      "userId": "crqc5vifnd49tkcd9qqg"
     }
   ]
 }
