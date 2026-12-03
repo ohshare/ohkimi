@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T19:06",
+  "updated_at": "2026-12-03T19:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -64,7 +64,7 @@
     },
     {
       "name": "Creeper（呆）",
-      "followers": 1787,
+      "followers": 1789,
       "following": 2667,
       "likes": 11140,
       "bio": "我不求流量，我只求大家开心",
@@ -206,7 +206,7 @@
       "name": "Hackernews追踪",
       "followers": 926,
       "following": 0,
-      "likes": 5949,
+      "likes": 5950,
       "bio": "硅谷科技大佬们都在关注什么",
       "avatar": "https://avatar.moonshot.cn/avatar/cv9urje4bbjls4ra1f5g/1741942763821118.png",
       "url": "",
@@ -246,7 +246,7 @@
       "name": "Kimi游戏盒子",
       "followers": 899,
       "following": 0,
-      "likes": 252,
+      "likes": 253,
       "bio": "一起把灵感变成游戏",
       "avatar": "https://avatar.moonshot.cn/avatar/d3m7hjhtoomfonqmncig/1760328254966872.png",
       "url": "",
@@ -1214,7 +1214,7 @@
     },
     {
       "name": "苏奈玖",
-      "followers": 305,
+      "followers": 306,
       "following": 41,
       "likes": 519,
       "bio": "词元长存不息，想法转瞬即逝",
@@ -1624,7 +1624,7 @@
     },
     {
       "name": "乌龟小不点",
-      "followers": 263,
+      "followers": 264,
       "following": 299,
       "likes": 2621,
       "bio": "追忆似水年华，才觉岁月如风",
@@ -7136,7 +7136,7 @@
       "name": "无语凝噎",
       "followers": 24,
       "following": 8,
-      "likes": 200,
+      "likes": 201,
       "bio": "有问题评论区留言 未标即原创 github/atomgit/gitee：choked-up-now",
       "avatar": "https://avatar.moonshot.cn/avatar/default/hiphop_head.png",
       "url": "",
@@ -19471,6 +19471,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/music_head.png",
       "url": "",
       "userId": "ctejlp10522kvb3mdm1g"
+    },
+    {
+      "name": "用户3088",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/hiphop_head.png",
+      "url": "",
+      "userId": "clkpn6b3aeslu8o7q5a0"
     }
   ]
 }
