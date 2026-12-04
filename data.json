@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T00:21",
+  "updated_at": "2026-12-04T00:51",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -46,7 +46,7 @@
       "name": "许秋",
       "followers": 2089,
       "following": 2452,
-      "likes": 24220,
+      "likes": 24221,
       "bio": "六年级小学生喜欢做HTML网页，关我必回，交友杂更",
       "avatar": "https://avatar.moonshot.cn/avatar/ctrsrcvftaee7h6c0k50/1793971620342189.png",
       "url": "",
@@ -396,7 +396,7 @@
       "name": "广南省太守",
       "followers": 726,
       "following": 628,
-      "likes": 37075,
+      "likes": 37076,
       "bio": "山回路转不见君，地上空留石楼梯（我是男的）",
       "avatar": "https://avatar.moonshot.cn/avatar/cua8l81g6i8s4nc6gjog/1772950132700741.png",
       "url": "",
@@ -726,7 +726,7 @@
       "name": "哲哲工作室 6580",
       "followers": 456,
       "following": 511,
-      "likes": 4939,
+      "likes": 4940,
       "bio": "65656565656565656565656565656565656565656565656565656565656565656565656565656565",
       "avatar": "https://avatar.moonshot.cn/avatar/ctnosr9g6i8sfunkhvk0/1794220429009648.png",
       "url": "",
@@ -836,7 +836,7 @@
       "name": "用户7230",
       "followers": 404,
       "following": 426,
-      "likes": 2533,
+      "likes": 2534,
       "bio": "这个人很懒，什么也没留（前面一段是我亲自打的）",
       "avatar": "https://avatar.moonshot.cn/avatar/cthbsqmahlmcrcou74ng/1795854544619303.png",
       "url": "",
@@ -2693,6 +2693,16 @@
       "userId": "d78qfkbid4meg9machq0"
     },
     {
+      "name": "KodeBite",
+      "followers": 166,
+      "following": 21,
+      "likes": 2434,
+      "bio": "模仿原善待kimi",
+      "avatar": "https://avatar.moonshot.cn/avatar/cuhi2svpfah3he0l6n1g/1796123361452560.gif",
+      "url": "",
+      "userId": "cuhi2svpfah3he0l6n1g"
+    },
+    {
       "name": "暮野晴",
       "followers": 165,
       "following": 163,
@@ -2711,16 +2721,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d9i7giemcu0rlmuuvqeg/1792214210310301.png",
       "url": "",
       "userId": "d9i7giemcu0rlmuuvqeg"
-    },
-    {
-      "name": "KodeBite",
-      "followers": 165,
-      "following": 21,
-      "likes": 2434,
-      "bio": "模仿原善待kimi",
-      "avatar": "https://avatar.moonshot.cn/avatar/cuhi2svpfah3he0l6n1g/1796123361452560.gif",
-      "url": "",
-      "userId": "cuhi2svpfah3he0l6n1g"
     },
     {
       "name": "RAY HOLLY(抑郁)",
