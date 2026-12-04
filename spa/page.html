@@ -224,6 +224,21 @@ a.appdl:active{transform:scale(.985)}
 .accbox .note{font-size:10.5px;color:var(--sub);margin-top:8px;line-height:1.6}
 .accbox .mini{font-size:11px;color:var(--sub);margin-top:6px}
 .searchlive{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--sub);margin-top:6px}
+/* 搜索栏的「作品 / 用户」切换 */
+.searchbar .s-tabs{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.searchbar .s-tabs button{border:0;background:transparent;color:var(--sub);font-size:11px;padding:3px 9px;border-radius:6px;cursor:pointer;line-height:1.4}
+.searchbar .s-tabs button.on{background:var(--a1);color:#fff}
+.searchbar input{padding-right:104px}
+/* 搜到的用户列表 */
+.searchlive.u-mode{flex-direction:column;align-items:stretch;gap:7px}
+.u-list{display:flex;flex-direction:column;gap:6px;margin-top:2px;max-height:320px;overflow:auto}
+.u-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}
+.u-item:hover{border-color:var(--a1)}
+.u-item .av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--line)}
+.u-item .av-none{display:inline-block}
+.u-info{min-width:0;flex:1}
+.u-name{font-size:12.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-sub{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .authorlive{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--sub);margin-bottom:8px}
 .tokenbox .row{display:flex;gap:8px;margin-top:8px}
 .tokenbox button{flex:1;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12px;cursor:pointer}
@@ -286,7 +301,8 @@ nav.bot .ic .ico{width:20px;height:20px;vertical-align:0}
     <button class="on" data-tab="feed"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> 作品</button>
     <button data-tab="rank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.6 0-2.5-1.3-4.3-3-6.1-.6 1.3-1.6 2-2.6 2.3.4-2.6-.7-5.3-3-7.6 0 3-1.6 4.6-3.1 6.6C6.5 11.8 5 13.5 5 15.4 5 19.2 8 22 12 22z"/><path d="M12 22c1.8 0 3-1.3 3-3.1 0-1.5-.9-2.4-1.8-3.4-.3.8-.8 1.2-1.4 1.4.2-1.5-.4-2.9-1.6-4.1 0 1.8-.9 2.8-1.7 4-.4.6-.6 1.2-.6 2 0 1.8 1.2 3.2 3.1 3.2z"/></svg> 热度榜</button>
   </div>
-  <div class="searchbar"><span class="mag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></svg></span><input id="q" placeholder="搜作品、作者、关键词…" autocomplete="off"></div>
+  <div class="searchbar"><span class="mag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></svg></span><input id="q" placeholder="搜作品、作者、关键词…" autocomplete="off">
+    <span class="s-tabs"><button class="on" id="st-work">作品</button><button id="st-user">用户</button></span></div>
     <div class="searchlive" id="search-live" style="display:none"></div>
   <div class="filters" id="filters"></div>
 </header>
@@ -1370,13 +1386,30 @@ document.getElementById("acc-unbind").onclick=accUnbind;
 accRefresh();
 
 /* ═══ 实时搜索（走服务端，搜的是 Kimi 全量作品） ═══ */
-var searchState={q:"",items:[],busy:false,timer:null,reqId:0,merged:[]};
+var searchState={q:"",items:[],busy:false,timer:null,reqId:0,merged:[],type:"work",users:[],uReqId:0};
 function searchLiveRender(){
   var el=document.getElementById("search-live");
   if(!el)return;
   var q=searchState.q.trim();
   if(!q){el.style.display="none";el.innerHTML="";return;}
   el.style.display="flex";
+  /* 用户搜索：结果直接列出来，点名字进作者页 */
+  if(searchState.type==="user"){
+    if(searchState.uBusy){el.innerHTML=ICON.clock+" 正在搜用户「"+esc(q)+"」…";return;}
+    if(!searchState.users.length){el.innerHTML=ICON.info+" 没有搜到用户「"+esc(q)+"」";return;}
+    var h=ICON.check+" 搜到 "+searchState.users.length+" 位用户「"+esc(q)+"」";
+    el.innerHTML=h+'<div class="u-list">';
+    searchState.users.slice(0,40).forEach(function(u){
+      var av=u.avatar?'<img class="av" src="'+esc(u.avatar)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="av av-none"></span>';
+      el.innerHTML+=('<div class="u-item" data-uid="'+esc(u.id)+'">'+av+'<div class="u-info"><div class="u-name">'+esc(u.nick||u.name)+'</div>'+
+        '<div class="u-sub">'+esc(u.name)+' · '+fmtN(u.followers)+' 粉丝</div></div></div>');
+    });
+    el.innerHTML+='</div>';
+    el.querySelectorAll(".u-item").forEach(function(n){
+      n.onclick=function(){ openAuthor(n.dataset.uid, ""); };
+    });
+    return;
+  }
   if(searchState.busy){el.innerHTML=ICON.clock+" 正在搜索「"+esc(q)+"」…";return;}
   if(!searchState.items.length){el.innerHTML=ICON.info+" 没有搜到「"+esc(q)+"」";return;}
   el.innerHTML=ICON.check+" 实时搜索到 "+searchState.items.length+" 条「"+esc(q)+"」";
@@ -1402,6 +1435,20 @@ function searchLiveRun(q){
     searchState.busy=false;searchState.items=[];searchLiveRender();
   });
 }
+/* 搜用户：走 /api/search/users */
+function searchUsersRun(q){
+  var rid=++searchState.uReqId;
+  searchState.uBusy=true;searchLiveRender();
+  apiCall("/search/users?q="+encodeURIComponent(q)).then(function(j){
+    if(rid!==searchState.uReqId)return;
+    searchState.uBusy=false;
+    searchState.users=(j&&j.ok)?(j.users||[]):[];
+    searchLiveRender();
+  }).catch(function(e){
+    if(rid!==searchState.uReqId)return;
+    searchState.uBusy=false;searchState.users=[];searchLiveRender();
+  });
+}
 function searchLiveQueue(q){
   var nq=(q||"").trim();
   /* 换了搜索词：之前的实时取数状态作废重来，避免拿旧关键词的结果接着刷 */
@@ -1413,7 +1460,14 @@ function searchLiveQueue(q){
   }
   searchState.q=q;
   if(searchState.timer)clearTimeout(searchState.timer);
-  if(!q.trim()){searchState.items=[];searchLiveRender();renderFeed(true);return;}
+  if(!q.trim()){searchState.items=[];searchState.users=[];searchLiveRender();renderFeed(true);return;}
+  if(searchState.type==="user"){
+    searchState.items=[];searchState.busy=false;
+    searchState.timer=setTimeout(function(){searchUsersRun(q)},450);
+    searchLiveRender();
+    return;
+  }
+  searchState.users=[];
   searchState.busy=true;searchLiveRender();
   searchState.timer=setTimeout(function(){searchLiveRun(q)},450);
 }
@@ -1544,6 +1598,17 @@ window.addEventListener("scroll",function(){
 },{passive:true});
 var qi=document.getElementById("q");qi.addEventListener("input",function(){state.q=qi.value;renderFeed(true);searchLiveQueue(qi.value)});
 document.getElementById("rank-q").addEventListener("input",function(){if(RANK_DATA)renderRankBoard()});
+  /* 搜索栏：作品 / 用户 切换 */
+  document.getElementById("st-work").onclick=function(){searchTypeSet("work");};
+  document.getElementById("st-user").onclick=function(){searchTypeSet("user");};
+  function searchTypeSet(t){
+    if(searchState.type===t)return;
+    searchState.type=t;
+    document.getElementById("st-work").classList.toggle("on",t==="work");
+    document.getElementById("st-user").classList.toggle("on",t==="user");
+    searchState.items=[];searchState.users=[];
+    searchLiveQueue(searchState.q);
+  }
 function pushState(){history.pushState({s:1},"")}
 history.pushState({s:1},"");
 window.addEventListener("popstate",function(){if(document.getElementById("player").classList.contains("open")){document.getElementById("pclose").onclick();pushState();return}if(sheet.classList.contains("open")){closeSheet();pushState();return}if(infoSheet.classList.contains("open")){infoSheet.classList.remove("open");pushState();return}if(document.getElementById("syncSheet").classList.contains("open")){document.getElementById("syncSheet").classList.remove("open");pushState();return}if(postSheet.classList.contains("open")){closePost();pushState();return}});

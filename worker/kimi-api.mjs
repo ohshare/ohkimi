@@ -512,7 +512,9 @@ async function handleAuthor(env, url, req) {
         return String(ub.userId || ub.id || "") === uid;
       }));
     }
-    works = list;
+    // list 来自 listAuthorWorks（原始 moment）或 pickWorks（已归一化），
+    // 这里统一再过一次 pickWorks，保证 title/text 等字段都归一化过。
+    works = pickWorks(list);
     works.sort((a, b) => String(b.create_time || "").localeCompare(String(a.create_time || "")));
     await env.KV.put(ck, JSON.stringify(works), { expirationTtl: CACHE_TTL_AUTHOR });
     memSet(ck, works, CACHE_TTL_AUTHOR);
@@ -537,6 +539,74 @@ async function handleAuthor(env, url, req) {
     total: author.works || works.length,
     at: Date.now(),
   };
+  return json(payload, 200, { "Cache-Control": "public, max-age=60" });
+}
+
+// 搜用户：SearchUsers。返回的形状是 { userInfo: { userBase, userStat } }，
+// 正好和 normAuthor 期望的一致，直接复用。
+async function searchUsers(env, query, maxPages) {
+  const pages = maxPages || 2;
+  const out = [];
+  const seen = {};
+  let token = "";
+  for (let i = 0; i < pages; i++) {
+    const body = { query: query, pageSize: 20 };
+    if (token) body.pageToken = token;
+    const r = await kimiPost(env, "moment.v1.SearchService/SearchUsers", body);
+    if (!r.ok || !r.j) break;
+    const rows = Array.isArray(r.j.users) ? r.j.users : [];
+    for (const u of rows) {
+      const info = u.userInfo || u;
+      const a = normAuthor(info);
+      if (!a || !a.id || seen[a.id]) continue;
+      seen[a.id] = 1;
+      out.push(a);
+    }
+    const next = String(r.j.nextPageToken || "");
+    if (!next || next === token) break;
+    token = next;
+  }
+  return out;
+}
+
+async function handleSearchUsers(env, url, req) {
+  const q = (url.searchParams.get("q") || "").trim();
+  if (!q) return json({ ok: false, msg: "缺少关键词" }, 400);
+  if (q.length > 40) return json({ ok: false, msg: "关键词过长" }, 400);
+
+  const ip = reqIp(req);
+  const rl = await rateLimit(env, "rl:su:" + ip, 60, 60);
+  if (!rl.ok) return json({ ok: false, msg: "请求过于频繁，请稍后再试" }, 429);
+
+  const ck = "c:su:" + toB64(enc().encode(q));
+  const mem = memGet(ck);
+  if (mem) return json(mem, 200, { "Cache-Control": "public, max-age=60" });
+  const cached = await env.KV.get(ck);
+  if (cached) {
+    try {
+      const v = JSON.parse(cached);
+      memSet(ck, v, CACHE_TTL_SEARCH);
+      return json(v, 200, { "Cache-Control": "public, max-age=60" });
+    } catch (e) { /* ignore */ }
+  }
+
+  let list = await searchUsers(env, q, 2);
+  // 结果太少时按拆词再搜一遍（搜用户时关键词往往是作品名）
+  if (list.length < 8) {
+    const terms = q.split(/[\s,，、。;；]+/).filter((t) => t.length > 0);
+    if (terms.length > 1) {
+      for (const t of terms) {
+        const hit = await searchUsers(env, t, 1);
+        for (const u of hit) {
+          if (!list.some((x) => x.id === u.id)) list.push(u);
+        }
+        if (list.length > 60) break;
+      }
+    }
+  }
+  const payload = { ok: true, query: q, users: list, found: list.length, at: Date.now() };
+  await env.KV.put(ck, JSON.stringify(payload), { expirationTtl: CACHE_TTL_SEARCH });
+  memSet(ck, payload, CACHE_TTL_SEARCH);
   return json(payload, 200, { "Cache-Control": "public, max-age=60" });
 }
 
@@ -779,6 +849,7 @@ export default {
       if (p === "/kapi/bridge" && req.method === "POST") return await handleBridge(env, req);
       if (p === "/kapi/author" && req.method === "GET") return await handleAuthor(env, url, req);
       if (p === "/kapi/search" && req.method === "GET") return await handleSearch(env, url, req);
+      if (p === "/kapi/search/users" && req.method === "GET") return await handleSearchUsers(env, url, req);
       return json({ ok: false, msg: "not found" }, 404);
     } catch (e) {
       return json({ ok: false, msg: "server error: " + String((e && e.message) || e) }, 500);

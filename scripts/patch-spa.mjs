@@ -34,6 +34,21 @@ must(
 .accbox .note{font-size:10.5px;color:var(--sub);margin-top:8px;line-height:1.6}
 .accbox .mini{font-size:11px;color:var(--sub);margin-top:6px}
 .searchlive{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--sub);margin-top:6px}
+/* 搜索栏的「作品 / 用户」切换 */
+.searchbar .s-tabs{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.searchbar .s-tabs button{border:0;background:transparent;color:var(--sub);font-size:11px;padding:3px 9px;border-radius:6px;cursor:pointer;line-height:1.4}
+.searchbar .s-tabs button.on{background:var(--a1);color:#fff}
+.searchbar input{padding-right:104px}
+/* 搜到的用户列表 */
+.searchlive.u-mode{flex-direction:column;align-items:stretch;gap:7px}
+.u-list{display:flex;flex-direction:column;gap:6px;margin-top:2px;max-height:320px;overflow:auto}
+.u-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}
+.u-item:hover{border-color:var(--a1)}
+.u-item .av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--line)}
+.u-item .av-none{display:inline-block}
+.u-info{min-width:0;flex:1}
+.u-name{font-size:12.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-sub{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .authorlive{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--sub);margin-bottom:8px}`,
   "CSS：账号卡片 + 实时状态"
 );
@@ -260,6 +275,24 @@ must(
   `var qi=document.getElementById("q");qi.addEventListener("input",function(){state.q=qi.value;renderFeed(true)});`,
   `var qi=document.getElementById("q");qi.addEventListener("input",function(){state.q=qi.value;renderFeed(true);searchLiveQueue(qi.value)});`,
   "搜索输入：接实时搜索"
+);
+
+// ── 5b) 搜索栏的「作品 / 用户」切换 ───────────────────────────────
+must(
+  `document.getElementById("rank-q").addEventListener("input",function(){if(RANK_DATA)renderRankBoard()});`,
+  `document.getElementById("rank-q").addEventListener("input",function(){if(RANK_DATA)renderRankBoard()});
+  /* 搜索栏：作品 / 用户 切换 */
+  document.getElementById("st-work").onclick=function(){searchTypeSet("work");};
+  document.getElementById("st-user").onclick=function(){searchTypeSet("user");};
+  function searchTypeSet(t){
+    if(searchState.type===t)return;
+    searchState.type=t;
+    document.getElementById("st-work").classList.toggle("on",t==="work");
+    document.getElementById("st-user").classList.toggle("on",t==="user");
+    searchState.items=[];searchState.users=[];
+    searchLiveQueue(searchState.q);
+  }`,
+  "搜索栏：加「作品 / 用户」切换"
 );
 
 // ── 6) 作者页：改为实时拉取 ──────────────────────────────────────

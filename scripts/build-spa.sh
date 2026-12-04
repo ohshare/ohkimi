@@ -11,6 +11,7 @@
 #   5) fix-author-rank.mjs   修「作者页粉丝数和粉丝榜排名更新不过来」
 #   6) fix-account.mjs       修「注册后无法登录 / 换手机登录报错 / 不能改密码」
 #   7) fix-kimi-native.mjs   HTML 作品改为托管到 Kimi 自己的 CDN
+#   8) fix-search-users.mjs  搜索框支持搜用户
 set -euo pipefail
 
 SRC="${1:?用法: build-spa.sh <原始.html> <输出.html>}"
@@ -24,6 +25,7 @@ node "$HERE/fix-live-loop.mjs" "$OUT"
 node "$HERE/fix-author-rank.mjs" "$OUT"
 node "$HERE/fix-account.mjs" "$OUT"
 node "$HERE/fix-kimi-native.mjs" "$OUT"
+node "$HERE/fix-search-users.mjs" "$OUT"
 
 # 语法自检
 node -e '
