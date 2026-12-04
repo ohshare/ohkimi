@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:05",
+  "updated_at": "2026-12-04T08:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -116,7 +116,7 @@
       "name": "🌈一起发现",
       "followers": 1245,
       "following": 4086,
-      "likes": 3934,
+      "likes": 3935,
       "bio": "潮玩世界🏃🏃🏃永不停歇",
       "avatar": "https://avatar.moonshot.cn/avatar/d9f2akl22qd2lamsmqu0/1788844815062138.png",
       "url": "",
@@ -235,7 +235,7 @@
     {
       "name": "吴小白",
       "followers": 901,
-      "following": 1854,
+      "following": 1856,
       "likes": 4522,
       "bio": "(收徒弟中)",
       "avatar": "https://avatar.moonshot.cn/avatar/db276so7dlc3615sqei0/1794816263027924.png",
@@ -416,7 +416,7 @@
       "name": "昂",
       "followers": 720,
       "following": 295,
-      "likes": 21523,
+      "likes": 21526,
       "bio": "爱你……",
       "avatar": "https://avatar.moonshot.cn/avatar/d8mk2k767m2uipk9bkk0/1794633965614223.png",
       "url": "",
@@ -556,7 +556,7 @@
       "name": "极光工作室",
       "followers": 592,
       "following": 604,
-      "likes": 7102,
+      "likes": 7103,
       "bio": "黑夜无论怎样悠长，白昼总会到来。男互关",
       "avatar": "https://avatar.moonshot.cn/avatar/d9bmnuq4k4b1b4bnbvsg/1786938560174801.gif",
       "url": "",
@@ -564,9 +564,9 @@
     },
     {
       "name": "玖玖༒",
-      "followers": 569,
+      "followers": 570,
       "following": 893,
-      "likes": 9313,
+      "likes": 9315,
       "bio": "陪伴",
       "avatar": "https://avatar.moonshot.cn/avatar/da5tcskjc3faiu7oi25g/1795612682827668.png",
       "url": "",
@@ -746,7 +746,7 @@
       "name": "^满丶笺ᴺᴮ ᐝ",
       "followers": 453,
       "following": 155,
-      "likes": 21659,
+      "likes": 21661,
       "bio": "也许是时间不对 也许是人不对          称冉冉、13岁",
       "avatar": "https://avatar.moonshot.cn/avatar/d802icdqip68iku1ltjg/1796220816815192.png",
       "url": "",
@@ -1196,7 +1196,7 @@
       "name": "轶事anecdote",
       "followers": 310,
       "following": 55,
-      "likes": 3193,
+      "likes": 3194,
       "bio": "蒸发态工作室室长｜向死而在  Being-towards-death",
       "avatar": "https://avatar.moonshot.cn/avatar/d9ilhabmrb73tdaqh13g/1794318030747006.png",
       "url": "",
@@ -1344,9 +1344,9 @@
     },
     {
       "name": "𝓫𝓪𝓭𝓬𝓪𝓽",
-      "followers": 289,
+      "followers": 288,
       "following": 19,
-      "likes": 1733,
+      "likes": 1734,
       "bio": "O-o",
       "avatar": "https://avatar.moonshot.cn/avatar/dasvmm33kdlureknepg0/1790573632345200.png",
       "url": "",
@@ -1743,6 +1743,16 @@
       "userId": "csfldk4rmee4f8tvlnmg"
     },
     {
+      "name": "忘机琴上雪",
+      "followers": 244,
+      "following": 250,
+      "likes": 4760,
+      "bio": "主页挂阿墨 或者C.MY    暂退，时上时不上",
+      "avatar": "https://avatar.moonshot.cn/avatar/d8pta3trnuiphh8br7q0/1795222433508689.png",
+      "url": "",
+      "userId": "d8pta3trnuiphh8br7q0"
+    },
+    {
       "name": "～",
       "followers": 243,
       "following": 1127,
@@ -1761,16 +1771,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctk155fpfah08k16nn0g/1792912830618866.png",
       "url": "",
       "userId": "ctk155fpfah08k16nn0g"
-    },
-    {
-      "name": "忘机琴上雪",
-      "followers": 242,
-      "following": 250,
-      "likes": 4760,
-      "bio": "主页挂阿墨 或者C.MY    暂退，时上时不上",
-      "avatar": "https://avatar.moonshot.cn/avatar/d8pta3trnuiphh8br7q0/1795222433508689.png",
-      "url": "",
-      "userId": "d8pta3trnuiphh8br7q0"
     },
     {
       "name": "焰行客 Yan_SYNko",
@@ -1976,7 +1976,7 @@
       "name": "執盞清.",
       "followers": 222,
       "following": 186,
-      "likes": 5935,
+      "likes": 5936,
       "bio": "𝓨𝓸𝓾 𝓪𝓻𝓮 𝓶𝔂 𝓻𝓮𝓰𝓻𝓮𝓽  琦琦是唯一😈",
       "avatar": "https://avatar.moonshot.cn/avatar/dashbs3of8jn0brhi7ag/1796098849538258.png",
       "url": "",
@@ -2433,6 +2433,16 @@
       "userId": "ctr6b73duqb3es43tqvg"
     },
     {
+      "name": "银狼LV2048",
+      "followers": 184,
+      "following": 100,
+      "likes": 1732,
+      "bio": "原：登月者2048",
+      "avatar": "https://avatar.moonshot.cn/avatar/d7mu67pg6i8qbdhatu3g/1792769525561297.png",
+      "url": "",
+      "userId": "d7mu67pg6i8qbdhatu3g"
+    },
+    {
       "name": "祈依.",
       "followers": 183,
       "following": 68,
@@ -2441,16 +2451,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctd1ja90522kvb5j07cg/1784446513785425.png",
       "url": "",
       "userId": "ctd1ja90522kvb5j07cg"
-    },
-    {
-      "name": "银狼LV2048",
-      "followers": 183,
-      "following": 100,
-      "likes": 1732,
-      "bio": "原：登月者2048",
-      "avatar": "https://avatar.moonshot.cn/avatar/d7mu67pg6i8qbdhatu3g/1792769525561297.png",
-      "url": "",
-      "userId": "d7mu67pg6i8qbdhatu3g"
     },
     {
       "name": "蓝鸡蛋",
@@ -2596,7 +2596,7 @@
       "name": "Necr❅lys!s",
       "followers": 173,
       "following": 61,
-      "likes": 1383,
+      "likes": 1384,
       "bio": "⸝⸝⸝ᗜ ˰ ᗜ⸝⸝⸝ =小亡。 56 Seconds Later",
       "avatar": "https://avatar.moonshot.cn/avatar/d8ta16n67m2uipgf5vh0/1792399137782132.jpg",
       "url": "",
@@ -3566,7 +3566,7 @@
       "name": "月",
       "followers": 114,
       "following": 229,
-      "likes": 176,
+      "likes": 177,
       "bio": "师:恒心 夜行观星 师爷:雪芙椰奶 友: Taotαo 忘机琴上雪  互关",
       "avatar": "https://avatar.moonshot.cn/avatar/dbvetq3of8jqes0hp9d0/1796212480093245.png",
       "url": "",
@@ -3693,6 +3693,16 @@
       "userId": "d7q8i89g6i8qbdi73d30"
     },
     {
+      "name": "小西瓜",
+      "followers": 110,
+      "following": 123,
+      "likes": 657,
+      "bio": "我是小西瓜，混天豹工作室主理人🅥，凹凸圈新人。",
+      "avatar": "https://avatar.moonshot.cn/avatar/daui73o7dlc3612a02a0/1795103459444088.png",
+      "url": "",
+      "userId": "daui73o7dlc3612a02a0"
+    },
+    {
       "name": "只进油盐",
       "followers": 109,
       "following": 108,
@@ -3761,16 +3771,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cskb9l234pe87tf6l3jg/1784253575005078.png",
       "url": "",
       "userId": "cskb9l234pe87tf6l3jg"
-    },
-    {
-      "name": "小西瓜",
-      "followers": 108,
-      "following": 122,
-      "likes": 657,
-      "bio": "我是小西瓜，混天豹工作室主理人🅥，凹凸圈新人。",
-      "avatar": "https://avatar.moonshot.cn/avatar/daui73o7dlc3612a02a0/1795103459444088.png",
-      "url": "",
-      "userId": "daui73o7dlc3612a02a0"
     },
     {
       "name": "潦草诗 穗湦",
@@ -5893,6 +5893,16 @@
       "userId": "d5bq452n7541vtfbi900"
     },
     {
+      "name": "𝒻𝒾𝓃ℯ",
+      "followers": 44,
+      "following": 70,
+      "likes": 147,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/dbve3v3of8jqes0b3ks0/1795088966550888.png",
+      "url": "",
+      "userId": "dbve3v3of8jqes0b3ks0"
+    },
+    {
       "name": "天使用户.菱芝",
       "followers": 43,
       "following": 62,
@@ -5921,16 +5931,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d9unfmvaa0v22f92mjrg/1786608134766118.png",
       "url": "",
       "userId": "d9unfmvaa0v22f92mjrg"
-    },
-    {
-      "name": "𝒻𝒾𝓃ℯ",
-      "followers": 43,
-      "following": 70,
-      "likes": 147,
-      "bio": "",
-      "avatar": "https://avatar.moonshot.cn/avatar/dbve3v3of8jqes0b3ks0/1795088966550888.png",
-      "url": "",
-      "userId": "dbve3v3of8jqes0b3ks0"
     },
     {
       "name": "Super Max",
@@ -6906,7 +6906,7 @@
       "name": "小珩的琪～",
       "followers": 26,
       "following": 28,
-      "likes": 1074,
+      "likes": 1075,
       "bio": "师傅吴小白弟弟玄天真君独宠『𝒄𝒉_凛尘.』",
       "avatar": "https://avatar.moonshot.cn/avatar/dbur6033kdlo6dlshqn0/1796089105020077.png",
       "url": "",
@@ -9466,7 +9466,7 @@
       "name": "Zz",
       "followers": 6,
       "following": 0,
-      "likes": 126,
+      "likes": 127,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/d8rr9slrnuiphhc2ab7g/1782035721096294.png",
       "url": "",
