@@ -27,7 +27,9 @@ const PBKDF2_ITER = 100000;   // Workers 的 PBKDF2 上限是 100000
 const SESSION_TTL = 30 * 24 * 3600;   // 会话 30 天
 const CACHE_TTL_AUTHOR = 900;           // 作者作品缓存 15 分钟
 const CACHE_TTL_SEARCH = 300;           // 搜索结果缓存 5 分钟
-const AT_MAX_AGE = 20 * 60;             // access_token 最长使用 20 分钟
+// Kimi 的 access_token 实际只有 15 分钟有效期（exp-iat=900s），
+// 这里必须留出余量，否则会把已过期的 AT 当成可用，导致 401。
+const AT_MAX_AGE = 10 * 60;             // access_token 最多缓存 10 分钟（实际有效期 15 分钟）
 const RT_MAX_AGE = 30 * 24 * 3600;      // refresh_token 兜底 30 天
 
 const CORS = {
@@ -351,6 +353,37 @@ function pickWorks(list) {
   return out;
 }
 
+// 拉某作者发布的全部作品：ListFeeds + FEED_CATEGORY_USER_PUBLISH + userId。
+// 之前只能「按作者名去搜索、再按 userId 过滤」，同名/别名/改名都会漏，
+// 而且搜索是短语匹配，命不全（实测一个作者 278 条只搜到 135 条）。
+// 这个接口直接按作者维度给全量，是唯一能拿全的办法。
+async function listAuthorWorks(env, uid, maxPages) {
+  const cap = maxPages || 40;
+  const out = [];
+  const seen = {};
+  let token = "";
+  for (let i = 0; i < cap; i++) {
+    const body = { category: "FEED_CATEGORY_USER_PUBLISH", userId: String(uid), pageSize: 50 };
+    if (token) body.pageToken = token;
+    const r = await kimiPost(env, "moment.v1.FeedService/ListFeeds", body);
+    if (!r.ok || !r.j) break;
+    const feeds = Array.isArray(r.j.feeds) ? r.j.feeds : [];
+    if (!feeds.length && !r.j.nextPageToken) break;
+    for (const f of feeds) {
+      const m = f && f.moment ? f.moment : f;
+      const id = String((m && m.id) || "");
+      if (!id || seen[id]) continue;
+      seen[id] = 1;
+      out.push(m);
+    }
+    const next = String(r.j.nextPageToken || "");
+    if (!next || next === token || r.j.isLastPage === true) break;
+    token = next;
+    if (out.length > 2000) break;
+  }
+  return out;
+}
+
 // 翻页参数是 pageToken（实测 nextPageToken 回传不生效，pageToken 才翻得动）
 async function searchWorks(env, query, maxPages, pageSize) {
   const pages = maxPages || 4;
@@ -459,22 +492,27 @@ async function handleAuthor(env, url, req) {
     }
   }
   if (!works) {
-    const prof0 = await kimiPost(env, "moment.v1.UserService/GetUserProfile", { userId: uid });
-    const a0 = prof0.ok && prof0.j ? normAuthor(prof0.j) : null;
-    if (!a0 || !a0.id) return json({ ok: false, msg: "获取作者资料失败" }, prof0.status || 502);
-    // 该作者的作品：按作者名做多次搜索，再按作者 id 精确过滤
-    const raw = [];
-    for (const q of nameVariants(a0.name)) {
-      const hits = await searchWorks(env, q, 4, 50);
-      for (const h of hits) raw.push(h);
-      if (raw.length > 400) break;
+    // 优先用 ListFeeds 直接按作者维度取全量；
+    // 该接口不可用时（比如站点令牌只允许匿名读）再退回「按作者名搜索 + 按 id 过滤」。
+    let list = await listAuthorWorks(env, uid);
+    if (!list.length) {
+      const prof0 = await kimiPost(env, "moment.v1.UserService/GetUserProfile", { userId: uid });
+      const a0 = prof0.ok && prof0.j ? normAuthor(prof0.j) : null;
+      if (!a0 || !a0.id) return json({ ok: false, msg: "获取作者资料失败" }, prof0.status || 502);
+      const raw = [];
+      for (const q of nameVariants(a0.name)) {
+        const hits = await searchWorks(env, q, 4, 50);
+        for (const h of hits) raw.push(h);
+        if (raw.length > 400) break;
+      }
+      list = pickWorks(raw.filter((x) => {
+        const m = x && x.moment ? x.moment : x;
+        const a = (m && m.author) || {};
+        const ub = a.userBase || a;
+        return String(ub.userId || ub.id || "") === uid;
+      }));
     }
-    works = pickWorks(raw.filter((x) => {
-      const m = x && x.moment ? x.moment : x;
-      const a = (m && m.author) || {};
-      const ub = a.userBase || a;
-      return String(ub.userId || ub.id || "") === uid;
-    }));
+    works = list;
     works.sort((a, b) => String(b.create_time || "").localeCompare(String(a.create_time || "")));
     await env.KV.put(ck, JSON.stringify(works), { expirationTtl: CACHE_TTL_AUTHOR });
     memSet(ck, works, CACHE_TTL_AUTHOR);
