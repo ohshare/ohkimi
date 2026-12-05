@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T20:06",
+  "updated_at": "2026-12-05T20:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -336,7 +336,7 @@
       "name": "小坤坤",
       "followers": 766,
       "following": 60,
-      "likes": 8730,
+      "likes": 8731,
       "bio": "那是一段燃烧的记忆, 现在让我遥不可及.",
       "avatar": "https://avatar.moonshot.cn/avatar/cumqqjf6o68jmta4njj0/1789339319001214.gif",
       "url": "",
@@ -436,7 +436,7 @@
       "name": "9876",
       "followers": 700,
       "following": 734,
-      "likes": 1637,
+      "likes": 1638,
       "bio": "宇宙之大，无奇不有",
       "avatar": "https://avatar.moonshot.cn/avatar/cusp6q737oq7ooahi0u0/1784178108923539.png",
       "url": "",
@@ -516,7 +516,7 @@
       "name": "六六大顺（备考）",
       "followers": 620,
       "following": 720,
-      "likes": 6146,
+      "likes": 6147,
       "bio": "全网唯一大运，雌雄同体，一徒九宠，师父白夜、夜行观星",
       "avatar": "https://avatar.moonshot.cn/avatar/cuna5btkfv3u188o0kmg/1796397882324355.png",
       "url": "",
@@ -1266,7 +1266,7 @@
       "name": "苏奈玖",
       "followers": 306,
       "following": 41,
-      "likes": 521,
+      "likes": 522,
       "bio": "词元长存不息，想法转瞬即逝",
       "avatar": "https://avatar.moonshot.cn/avatar/d1g9rdtf8r30qa51ifdg/1794982520765508.jpg",
       "url": "",
@@ -7506,7 +7506,7 @@
       "name": "爔",
       "followers": 22,
       "following": 4,
-      "likes": 337,
+      "likes": 338,
       "bio": "（｡ӧ◡ӧ｡）hi～～",
       "avatar": "https://avatar.moonshot.cn/avatar/d0rfb3mqvl7be5l5ob8g/1759654314976998.png",
       "url": "",
@@ -20341,6 +20341,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctik4tqj4egu1turrj7g/1754010774723437.png",
       "url": "",
       "userId": "ctik4tqj4egu1turrj7g"
+    },
+    {
+      "name": "用户已注销",
+      "followers": 0,
+      "following": 0,
+      "likes": 0,
+      "bio": "",
+      "avatar": "",
+      "url": "",
+      "userId": "d99190f67m2rhjuvsi3g"
     }
   ]
 }
