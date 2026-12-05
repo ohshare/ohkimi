@@ -147,6 +147,17 @@ rep(
   `.atip{text-align:center;font-size:11px`
 );
 
+// ══ E) 网格不再把卡片拉成等高，消除卡内大片空档 ═══════════════════
+// .grid 默认 align-items:stretch，同一行里最高的卡决定行高，
+// 内容少的卡被拉到同样高，而 .cmeta{margin-top:auto} 又把元信息顶到底部，
+// 中间就空出一大片（实测行高 176px，内容只有 ~60px → 116px 空档）。
+// 改成 align-items:start：每张卡按内容自然高度，空白留在卡外而不是卡内。
+rep(
+  `.grid{margin-top:13px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}`,
+  `.grid{margin-top:13px;display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}`,
+  "E1) 网格 align-items:start，卡片不再被拉成等高（消除卡内空档）"
+);
+
 // 作者页头像和名字：截图上头像偏小、名字下面的介绍挤在一起
 rep(
   `.ahero .av{width:72px;height:72px;margin:0 auto 10px}
