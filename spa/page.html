@@ -82,12 +82,13 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .tag{position:absolute;left:7px;top:7px;background:rgba(0,0,0,.68);color:#7df0b8;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700}
 .rank{position:absolute;right:7px;top:7px;background:rgba(0,0,0,.68);color:var(--gold);font-size:10px;padding:2px 7px;border-radius:8px;font-weight:800}
 .cbody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:7px;flex:1}
-.ctitle{font-size:12.5px;line-height:1.45;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.cbio{font-size:10.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ctitle{font-size:13px;line-height:1.5;font-weight:650;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ctext{font-size:11.5px;line-height:1.6;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cbio{font-size:11.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmeta{display:flex;align-items:center;gap:5px;margin-top:auto}
 .av{width:19px;height:19px;border-radius:50%;object-fit:cover;background:#2a3444;flex:0 0 auto}
-.an{font-size:10.5px;color:var(--sub);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stat{font-size:10px;color:var(--sub);display:flex;gap:7px}
+.an{font-size:11.5px;color:var(--sub);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{font-size:11px;color:var(--sub);display:flex;gap:8px}
 .sec-title{font-size:14px;font-weight:750;margin:16px 0 4px;display:flex;align-items:center;gap:7px}
 .sec-title .sub{font-size:10.5px;color:var(--sub);font-weight:400}
 .empty{text-align:center;padding:60px 20px;color:var(--sub)}
@@ -196,13 +197,14 @@ a.appdl:active{transform:scale(.985)}
 
 /* ── 作者页 ── */
 .ahero{text-align:center;padding:12px 0 18px}
-.ahero .av{width:72px;height:72px;margin:0 auto 10px}
-.ahero .nm{font-size:17px;font-weight:800}
+.ahero .av{width:84px;height:84px;margin:0 auto 12px}
+.ahero .nm{font-size:18px;font-weight:800}
 .ahero .bio{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.6}
-.astat{display:flex;justify-content:center;gap:24px;margin-top:14px}
-.astat div{text-align:center}
-.astat b{display:block;font-size:17px;color:var(--a1)}
-.astat span{font-size:10.5px;color:var(--sub)}
+.atip{text-align:center;font-size:11px;color:var(--sub);margin-top:7px}
+.astat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px auto 0;max-width:420px;text-align:center}
+.astat div{text-align:center;min-width:0}
+.astat b{display:block;font-size:18px;color:var(--a1);font-variant-numeric:tabular-nums}
+.astat span{font-size:11px;color:var(--sub);display:block;line-height:1.5}
 
 /* ── 我的 ── */
 .mine{padding-top:14px}
@@ -880,14 +882,22 @@ function match(w){
 function cardHTML(w,i,showRank){
   var fav=ls(LS.fav,[]).indexOf(w.id)>=0, like=ls(LS.like,[]).indexOf(w.id)>=0;
   var h='<div class="card" data-id="'+w.id+'">';
-  h+='<div class="cw">';
   var img=(w.images&&w.images[0])||w.cover;
-  if(img) h+='<img src="'+esc(img)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
-  else h+='<div class="ph">'+lg(ICON.gamepad)+'</div>';
-  if(w.html_url)h+='<span class="tag">'+ICON.play+' 可试玩</span>';
-  if(showRank&&i<10)h+='<span class="rank">#'+(i+1)+'</span>';
-  h+='</div><div class="cbody">';
+  /* 只有真拿到封面才渲染封面块。之前没图也照样渲染一个
+     aspect-ratio:16/10 的渐变空块，作者页一半卡片是空白黑砖。 */
+  if(img){
+    h+='<div class="cw">';
+    h+='<img src="'+esc(img)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+    if(w.html_url)h+='<span class="tag">'+ICON.play+' 可试玩</span>';
+    if(showRank&&i<10)h+='<span class="rank">#'+(i+1)+'</span>';
+    h+='</div>';
+  }else if(w.html_url){
+    h+='<div class="cw"><div class="ph">'+lg(ICON.gamepad)+'</div><span class="tag">'+ICON.play+' 可试玩</span></div>';
+  }
+  h+='<div class="cbody">';
   h+='<div class="ctitle">'+esc(w.title||"无标题")+'</div>';
+  /* 没有封面时用正文摘要当卡片主体，避免整张卡只剩两行标题 */
+  if(!img&&w.text)h+='<div class="ctext">'+esc(w.text.replace(/\s+/g," ").slice(0,110))+'</div>';
   if(w.author.bio)h+='<div class="cbio">'+esc(w.author.bio)+'</div>';
   h+='<div class="cmeta"><img class="av" src="'+esc(w.author.avatar)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="an">'+esc(w.author.name)+(w.author.rank?' · #'+w.author.rank:'')+'</span>';
   h+='<span class="stat"><span>'+ICON.heart+fmtN((w.likes||0)+(like?1:0))+'</span><span>'+ICON.message+fmtN(w.comment_num)+'</span>'+(like?'<span style="color:var(--gold)">'+ICON.heart+'</span>':'')+(fav?'<span style="color:var(--gold)">'+ICON.star+'</span>':'')+'</span></div></div></div>';
@@ -1014,7 +1024,7 @@ function openAuthor(uid,nameHint){
   document.getElementById("stitle").textContent=a.name;
   /* 先渲染本地缓存，再异步换成实时全量 */
   var h='<div class="ahero"><img class="av" src="'+esc(a.avatar)+'" onerror="this.style.visibility=\'hidden\'"><div class="nm">'+esc(a.name)+(a.rank?'<span class="badge"># '+a.rank+'</span>':'')+'</div><div class="bio">'+esc(a.bio||"这位作者很神秘")+'</div></div>';
-  h+='<div class="astat"><div><b>'+(a.followers?fmtN(a.followers):"—")+'</b><span>粉丝</span></div><div><b>'+(a.rank?'#'+a.rank:'—')+'</b><span>粉丝榜排名</span></div><div><b>'+cached.length+'</b><span>收录作品</span></div></div>';
+  h+='<div class="astat"><div><b>'+(a.followers?fmtN(a.followers):"—")+'</b><span>粉丝</span></div><div><b>'+(a.rank?'#'+a.rank:'—')+'</b><span>粉丝榜排名</span></div><div><b>'+(a.likes?fmtN(a.likes):"—")+'</b><span>获赞</span></div><div><b>'+cached.length+'</b><span>收录作品</span></div></div>';
   h+='<div class="sec">TA 的作品 <span class="n">'+cached.length+'</span></div><div class="grid">';
   cached.forEach(function(w,i){h+=cardHTML(w,i,false)});
   h+='</div>';
@@ -1553,10 +1563,12 @@ function openAuthorLive(uid,name){
     /* 实时名次：后端用「作者实时粉丝数」在榜单分布里重算，比榜单快照准 */
     var rk=j.rank||0;
     var rankTxt=rk?("#"+rk):"—";
-    var rankSub=rk?(j.rankTotal?"共 "+(j.rankTotal||0)+" 位创作者":"粉丝榜排名"):"未上榜";
+    var rankSub=rk?"粉丝榜排名":"未上榜";
+    var rankTotalTip=rk&&j.rankTotal?("粉丝榜共 "+(j.rankTotal||0)+" 位创作者"):"";
     var badge=rk?('<span class="badge"># '+rk+'</span>'):"";
     h+='<div class="ahero"><img class="av" src="'+esc(a.avatar||"")+'" onerror="this.style.visibility=\'hidden\'"><div><div class="nm">'+esc(a.name||name||"作者")+badge+'</div><div class="bio">'+esc(a.bio||"这位作者很神秘")+'</div></div></div>';
     h+='<div class="astat"><div><b>'+fmtN(a.followers||0)+'</b><span>粉丝</span></div><div><b>'+rankTxt+'</b><span>'+rankSub+'</span></div><div><b>'+fmtN(a.likes||0)+'</b><span>获赞</span></div><div><b>'+(j.total||rows.length)+'</b><span>作品总数</span></div></div>';
+    if(rankTotalTip)h+='<div class="atip">'+rankTotalTip+'</div>';
     h+='<div class="sec">TA 的作品 <span class="n">'+rows.length+'</span></div><div class="grid">';
     rows.forEach(function(w,i){h+=cardHTML(w,i,false)});
     h+='</div>';
