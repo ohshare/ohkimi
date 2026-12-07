@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T07:20",
+  "updated_at": "2026-12-07T07:51",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -26,7 +26,7 @@
       "name": "iubspqf  iiiiii",
       "followers": 2463,
       "following": 4781,
-      "likes": 11455,
+      "likes": 11457,
       "bio": "关注我，我是一个使用AI创作html的用户，点击我的头像可以看到很多作品，有质量比较好的作品",
       "avatar": "https://avatar.moonshot.cn/avatar/cpjbplj3aesuhoaoflmg/1786612552916242.gif",
       "url": "",
@@ -186,7 +186,7 @@
       "name": "银色子弹-Silver",
       "followers": 1016,
       "following": 190,
-      "likes": 5674,
+      "likes": 5675,
       "bio": "当前主要项目kimi-game-rank和tvbox前端影视中心，Kimi免费画师",
       "avatar": "https://avatar.moonshot.cn/avatar/cqgrjao04rj5plplu68g/1786593423727747.png",
       "url": "",
@@ -2126,7 +2126,7 @@
       "name": "睿屿",
       "followers": 214,
       "following": 7,
-      "likes": 1455,
+      "likes": 1456,
       "bio": "介绍一下自己？",
       "avatar": "https://avatar.moonshot.cn/avatar/coi9pu1kqq4hau1b11j0/1769906896293400.png",
       "url": "",
@@ -2226,7 +2226,7 @@
       "name": "Fiona࿔（࿓QF工作室࿓）(互关）",
       "followers": 207,
       "following": 36,
-      "likes": 1004,
+      "likes": 1005,
       "bio": "PIAY MC、有点淡网，现在回温了一点😊",
       "avatar": "https://avatar.moonshot.cn/avatar/cpe3lupp2k122r0kb5g0/1796310373285860.jpg",
       "url": "",
@@ -2926,7 +2926,7 @@
       "name": "橘莓零小分队",
       "followers": 159,
       "following": 93,
-      "likes": 3757,
+      "likes": 3758,
       "bio": "看喜灰，地花，药屋，间过，魔卡少女樱(´∀｀)σ",
       "avatar": "https://avatar.moonshot.cn/avatar/cpoiv3u768j5a4n2ni6g/1777086257709755.png",
       "url": "",
@@ -3845,8 +3845,8 @@
     {
       "name": "月上 ✧‧𝓜𝓸𝓸𝓷‧✧",
       "followers": 111,
-      "following": 102,
-      "likes": 1001,
+      "following": 103,
+      "likes": 1005,
       "bio": "*哇，真是一场噩梦呢… 人类，止步于此 社区原创创作者，横屏开发优先级稍高",
       "avatar": "https://avatar.moonshot.cn/avatar/co58ljalnl96ejr0k1ng/1796102906156648.jpg",
       "url": "",
@@ -20701,6 +20701,26 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/sociology_head.png",
       "url": "",
       "userId": "dbq0tdsnvj4uq3vfqmv0"
+    },
+    {
+      "name": "十点睡",
+      "followers": 0,
+      "following": 0,
+      "likes": 80,
+      "bio": "可以早起，不能晚睡",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/philosophy_head.png",
+      "url": "",
+      "userId": "d5jraqtf8r3db27k8ecg"
+    },
+    {
+      "name": "用户1230",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
+      "url": "",
+      "userId": "ctal94makqcp3gulqk9g"
     }
   ]
 }
