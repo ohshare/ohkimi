@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T02:51",
+  "updated_at": "2026-12-07T03:21",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -224,7 +224,7 @@
     },
     {
       "name": "Hackernews追踪",
-      "followers": 926,
+      "followers": 927,
       "following": 0,
       "likes": 5951,
       "bio": "硅谷科技大佬们都在关注什么",
@@ -1176,7 +1176,7 @@
       "name": "simple.",
       "followers": 317,
       "following": 316,
-      "likes": 2386,
+      "likes": 2387,
       "bio": "\"𝒍𝒆𝒔𝒔 𝒊𝒔 𝒎𝒐𝒓𝒆.\"",
       "avatar": "https://avatar.moonshot.cn/avatar/d062fq4bcdrr2fpqvolg/1796377339604790.png",
       "url": "",
@@ -1565,7 +1565,7 @@
     {
       "name": "MLST_ZIRAN",
       "followers": 277,
-      "following": 325,
+      "following": 328,
       "likes": 2944,
       "bio": "神经",
       "avatar": "https://avatar.moonshot.cn/avatar/cvt5atg5jtdqt230u0mg/1786696795856942.gif",
@@ -4036,7 +4036,7 @@
       "name": "∞雷霆工作室3691",
       "followers": 105,
       "following": 121,
-      "likes": 339,
+      "likes": 340,
       "bio": "粉丝突破三位数直接每天更新四期。如有相同头像的话请认名字。",
       "avatar": "https://avatar.moonshot.cn/avatar/cuj1q2kriicdpflos4m0/1796535007600807.jpg",
       "url": "",
@@ -4946,7 +4946,7 @@
       "name": "^雨漫恒星岸-",
       "followers": 72,
       "following": 66,
-      "likes": 3560,
+      "likes": 3564,
       "bio": "韩娱妹🔝雨琦，咖妹（无雷 ）陈奕恒甜唯+梦女,雷王烁然lmp",
       "avatar": "https://avatar.moonshot.cn/avatar/cutv3shrqpm43a31vtl0/1796133403412498.png",
       "url": "",
@@ -7856,7 +7856,7 @@
       "name": "生气的一宝🅥",
       "followers": 20,
       "following": 33,
-      "likes": 396,
+      "likes": 400,
       "bio": "喜：超级飞侠&PvZ 2，各平台同名，必回",
       "avatar": "https://avatar.moonshot.cn/avatar/cuinea4riicdpfmhuop0/1795777791315219.png",
       "url": "",
@@ -20671,6 +20671,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/philosophy_head.png",
       "url": "",
       "userId": "crrug3tvbf6uk3qjjjvg"
+    },
+    {
+      "name": "宋波",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/coej201kqq4ttrjmsj40",
+      "url": "",
+      "userId": "coej201kqq4ttrjmsj5g"
     }
   ]
 }
