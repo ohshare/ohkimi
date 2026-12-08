@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:36",
+  "updated_at": "2026-12-08T04:06",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -2456,7 +2456,7 @@
       "name": "张丽丽",
       "followers": 191,
       "following": 3,
-      "likes": 932,
+      "likes": 933,
       "bio": "我是人机(假的)某B ID:顾达顾，原神:bili-gubagu。",
       "avatar": "https://avatar.moonshot.cn/avatar/ctr6b73duqb3es43tqvg/1787908477077396.png",
       "url": "",
@@ -5526,7 +5526,7 @@
       "name": "大狗叫",
       "followers": 58,
       "following": 26,
-      "likes": 239,
+      "likes": 240,
       "bio": "香脆可口的Kimi！",
       "avatar": "https://avatar.moonshot.cn/avatar/csrus87c1ectd30v40o0/1787453390595927.gif",
       "url": "",
@@ -5776,7 +5776,7 @@
       "name": "Hazeless化学\nHazeles",
       "followers": 53,
       "following": 0,
-      "likes": 329,
+      "likes": 330,
       "bio": "我是intj人格",
       "avatar": "https://avatar.moonshot.cn/avatar/cta3t4p5b5qcov8388h0/1794039727179612.png",
       "url": "",
@@ -13563,6 +13563,16 @@
       "userId": "cu3gi10l3dc7n7bguul0"
     },
     {
+      "name": "云中君",
+      "followers": 1,
+      "following": 0,
+      "likes": 5,
+      "bio": "沐璀璨光若云天象化烟雨行持雷霆杖",
+      "avatar": "https://avatar.moonshot.cn/avatar/cng4qd1kqq4h7p6a729g/1791010491755076.png",
+      "url": "",
+      "userId": "cng4qd1kqq4h7p6a729g"
+    },
+    {
       "name": "琳酱",
       "followers": 0,
       "following": 1,
@@ -20891,6 +20901,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/meditate_head.png",
       "url": "",
       "userId": "d4r4e2qn7541vtd095ug"
+    },
+    {
+      "name": "匿名",
+      "followers": 0,
+      "following": 0,
+      "likes": 3,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/philosophy_head.png",
+      "url": "",
+      "userId": "crb76oaj2gp6kbinuui0"
     }
   ]
 }
