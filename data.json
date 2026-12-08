@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:06",
+  "updated_at": "2026-12-08T03:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -205,7 +205,7 @@
     {
       "name": "天琦的文艺复兴",
       "followers": 947,
-      "following": 819,
+      "following": 820,
       "likes": 11619,
       "bio": "最近学科拟人故事可能会不定期更新，但剧情还在思考中",
       "avatar": "https://avatar.moonshot.cn/avatar/cr9gdkebi7sbge4fgnug/1759121518703896.png",
@@ -1525,7 +1525,7 @@
     {
       "name": "大型讨伐85367728",
       "followers": 279,
-      "following": 93,
+      "following": 92,
       "likes": 1867,
       "bio": "做出人人都可以游玩并且从中获取乐趣的游戏吧！",
       "avatar": "https://avatar.moonshot.cn/avatar/cr46hhmbi7s3kc1e1cs0/1767685101591378.png",
@@ -3006,7 +3006,7 @@
       "name": "雨男",
       "followers": 156,
       "following": 63,
-      "likes": 19111,
+      "likes": 19129,
       "bio": "为每一位个人主权崛起而服务",
       "avatar": "https://avatar.moonshot.cn/avatar/cs78vbgjdo7pfes2njt0/1731378383.jpeg",
       "url": "",
@@ -20881,6 +20881,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d3a4akhtoom27rj994ag/1758741843.png",
       "url": "",
       "userId": "d3a4akptoom27rj995bg"
+    },
+    {
+      "name": "登月者3140",
+      "followers": 0,
+      "following": 0,
+      "likes": 5,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/meditate_head.png",
+      "url": "",
+      "userId": "d4r4e2qn7541vtd095ug"
     }
   ]
 }
