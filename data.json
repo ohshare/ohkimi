@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:51",
+  "updated_at": "2026-12-10T03:21",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -156,7 +156,7 @@
       "name": "灼尽其华",
       "followers": 1102,
       "following": 2928,
-      "likes": 7372,
+      "likes": 7373,
       "bio": "\"二十余年如一梦，此身虽在堪惊\"",
       "avatar": "https://avatar.moonshot.cn/avatar/d6ud5lme8aihl9k92pi0/1794655597734799.jpg",
       "url": "",
@@ -306,7 +306,7 @@
       "name": "Glint Studios",
       "followers": 810,
       "following": 196,
-      "likes": 10851,
+      "likes": 10852,
       "bio": "(原名Megees)\r\n",
       "avatar": "https://avatar.moonshot.cn/avatar/d8e4278pe77ro3c0t790/1794114121330757.png",
       "url": "",
@@ -766,7 +766,7 @@
       "name": "眼尾釘✟",
       "followers": 455,
       "following": 157,
-      "likes": 22276,
+      "likes": 22277,
       "bio": "也许是时间不对 也许是人不对          称冉冉、13岁",
       "avatar": "https://avatar.moonshot.cn/avatar/d802icdqip68iku1ltjg/1796220816815192.png",
       "url": "",
@@ -1393,6 +1393,16 @@
       "userId": "da7e9gvaa0v16mk7e0gg"
     },
     {
+      "name": "Goose",
+      "followers": 293,
+      "following": 99,
+      "likes": 1785,
+      "bio": "Minecraft Goose",
+      "avatar": "https://avatar.moonshot.cn/avatar/d5srcdmmu6s2bfb7qbt0/1786607768794218.gif",
+      "url": "",
+      "userId": "d5srcdmmu6s2bfb7qbt0"
+    },
+    {
       "name": "时",
       "followers": 292,
       "following": 293,
@@ -1401,16 +1411,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cueagh1g6i8s4n82ml20/1786339790038798.png",
       "url": "",
       "userId": "cueagh1g6i8s4n82ml20"
-    },
-    {
-      "name": "Goose",
-      "followers": 292,
-      "following": 99,
-      "likes": 1785,
-      "bio": "Minecraft Goose",
-      "avatar": "https://avatar.moonshot.cn/avatar/d5srcdmmu6s2bfb7qbt0/1786607768794218.gif",
-      "url": "",
-      "userId": "d5srcdmmu6s2bfb7qbt0"
     },
     {
       "name": "G.T.I",
@@ -2076,7 +2076,7 @@
       "name": "灶门  祢豆子",
       "followers": 221,
       "following": 276,
-      "likes": 1588,
+      "likes": 1589,
       "bio": "不间断下线，ooc致歉（必回关）",
       "avatar": "https://avatar.moonshot.cn/avatar/d63gtu864o3junnc5vbg/1786955367406143.png",
       "url": "",
@@ -2356,7 +2356,7 @@
       "name": "Necr❅lys!s",
       "followers": 201,
       "following": 62,
-      "likes": 1599,
+      "likes": 1601,
       "bio": "⸝⸝⸝ᗜ ˰ ᗜ⸝⸝⸝ =小亡。 56 Seconds Later",
       "avatar": "https://avatar.moonshot.cn/avatar/d8ta16n67m2uipgf5vh0/1792399137782132.jpg",
       "url": "",
@@ -3766,7 +3766,7 @@
       "name": "「死心塌地^.」",
       "followers": 114,
       "following": 153,
-      "likes": 2026,
+      "likes": 2027,
       "bio": "不互…丨混Pepoyo丨最爱高山流水xw丨Yande厨+pyy厨。！",
       "avatar": "https://avatar.moonshot.cn/avatar/d5sp1lm00qr11ins37r0/1793495166488279.png",
       "url": "",
@@ -4096,7 +4096,7 @@
       "name": "D.J.",
       "followers": 105,
       "following": 44,
-      "likes": 794,
+      "likes": 795,
       "bio": "神秘之人，简称神人。处理厉鬼复苏，不定期上线。",
       "avatar": "https://avatar.moonshot.cn/avatar/default/music_head.png",
       "url": "",
@@ -5614,7 +5614,7 @@
     },
     {
       "name": "暮影残忆",
-      "followers": 56,
+      "followers": 57,
       "following": 50,
       "likes": 342,
       "bio": "无限接近幸福的时候最幸福𖥦",
