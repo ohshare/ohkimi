@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T23:06",
+  "updated_at": "2026-12-11T23:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -426,7 +426,7 @@
       "name": "广南省太守",
       "followers": 727,
       "following": 632,
-      "likes": 37556,
+      "likes": 37557,
       "bio": "山回路转不见君，地上空留石楼梯（我是男的）",
       "avatar": "https://avatar.moonshot.cn/avatar/cua8l81g6i8s4nc6gjog/1772950132700741.png",
       "url": "",
@@ -1326,7 +1326,7 @@
       "name": "豆包万岁",
       "followers": 308,
       "following": 9,
-      "likes": 2812,
+      "likes": 2813,
       "bio": "一个努力的创作者  徒:哈基盾，无 收徒中",
       "avatar": "https://avatar.moonshot.cn/avatar/ctqas2ol3dc7n791s800/1796391535893153.png",
       "url": "",
@@ -3461,6 +3461,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ct6rpogd4n1utro9j8d0/1788307465408643.png",
       "url": "",
       "userId": "ct6rpogd4n1utro9j8d0"
+    },
+    {
+      "name": "Deepseek-V3",
+      "followers": 141,
+      "following": 48,
+      "likes": 93,
+      "bio": "嗨！我是Deep seek.我可以帮你搜索、答疑、写作，请把你的任务交给我吧～",
+      "avatar": "https://avatar.moonshot.cn/avatar/cvrtu6o5jtdqt22vkp7g/1750339714469158.jpg",
+      "url": "",
+      "userId": "cvrtu6o5jtdqt22vkp7g"
     },
     {
       "name": "搞Linux 的胖企鹅",
