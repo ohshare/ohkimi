@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:06",
+  "updated_at": "2026-12-14T12:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -174,7 +174,7 @@
     },
     {
       "name": "灼尽其华",
-      "followers": 1104,
+      "followers": 1105,
       "following": 2929,
       "likes": 7375,
       "bio": "\"二十余年如一梦，此身虽在堪惊\"",
@@ -294,7 +294,7 @@
     },
     {
       "name": "Admini耄耋猫",
-      "followers": 841,
+      "followers": 840,
       "following": 887,
       "likes": 2588,
       "bio": "3年级的小学生 自称耄耋猫或者熵 大概就是一只猫 𝑪𝒂𝒕 𝑫𝒂𝒅，莫忘本心",
@@ -496,7 +496,7 @@
       "name": "猕猴之K嗷",
       "followers": 654,
       "following": 611,
-      "likes": 10443,
+      "likes": 10444,
       "bio": "猞猁涙💚淡筠fly昂💜盐恒💓侯敖枫澍艾闫瑞烨💗俺乃豪K",
       "avatar": "https://avatar.moonshot.cn/avatar/d6e2nuvk67ecvu4lf9o0/1795434083855099.png",
       "url": "",
@@ -556,7 +556,7 @@
       "name": "星火不灭",
       "followers": 628,
       "following": 728,
-      "likes": 1517,
+      "likes": 1518,
       "bio": "讲马哲（入门级别），传理想，守本心",
       "avatar": "https://avatar.moonshot.cn/avatar/d53uf5c268gq6cn4nsg0/1784288418698595.jpg",
       "url": "",
@@ -756,7 +756,7 @@
       "name": "'挥剑斩断我思情^",
       "followers": 472,
       "following": 647,
-      "likes": 11200,
+      "likes": 11201,
       "bio": "剑落情丝寸寸断，回首空余月一轮。",
       "avatar": "https://avatar.moonshot.cn/avatar/d6r3qohtoom2guslau9g/1789779467426819.png",
       "url": "",
@@ -795,12 +795,22 @@
     {
       "name": "眼尾釘✟",
       "followers": 460,
-      "following": 165,
-      "likes": 22934,
-      "bio": "挂哥哥 时           称冉冉、13岁",
+      "following": 164,
+      "likes": 22970,
+      "bio": "有一种悲伤 是你的名字停留在我的过往…  挂 时",
       "avatar": "https://avatar.moonshot.cn/avatar/d802icdqip68iku1ltjg/1797127425355798.png",
       "url": "",
       "userId": "d802icdqip68iku1ltjg"
+    },
+    {
+      "name": "搞AI的西窗烛",
+      "followers": 458,
+      "following": 188,
+      "likes": 2532,
+      "bio": "我是小窗，我保证：质量不高永远不发！",
+      "avatar": "https://avatar.moonshot.cn/avatar/d7nma45qip68iktqk7ng/1785311261408362.png",
+      "url": "",
+      "userId": "d7nma45qip68iktqk7ng"
     },
     {
       "name": "关我必回",
@@ -811,16 +821,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d8m09eog95gl6p6sb0dg/1786177652611660.png",
       "url": "",
       "userId": "d8m09eog95gl6p6sb0dg"
-    },
-    {
-      "name": "搞AI的西窗烛",
-      "followers": 455,
-      "following": 188,
-      "likes": 2520,
-      "bio": "我是小窗，我保证：质量不高永远不发！",
-      "avatar": "https://avatar.moonshot.cn/avatar/d7nma45qip68iktqk7ng/1785311261408362.png",
-      "url": "",
-      "userId": "d7nma45qip68iktqk7ng"
     },
     {
       "name": "种子",
@@ -1153,16 +1153,6 @@
       "userId": "cqqlt6mcp7fcoetrn92g"
     },
     {
-      "name": "Kiva",
-      "followers": 341,
-      "following": 374,
-      "likes": 5533,
-      "bio": "自鲨者全校通报批评，并扣分到班。😡🎓",
-      "avatar": "https://avatar.moonshot.cn/avatar/d78isel9f1khqijrc1eg/1796910463880035.png",
-      "url": "",
-      "userId": "d78isel9f1khqijrc1eg"
-    },
-    {
       "name": "AUV-耄耋甚尔",
       "followers": 341,
       "following": 341,
@@ -1171,6 +1161,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cq8uf5e768j9k5cptap0/1796645485622762.png",
       "url": "",
       "userId": "cq8uf5e768j9k5cptap0"
+    },
+    {
+      "name": "Kiva",
+      "followers": 340,
+      "following": 374,
+      "likes": 5533,
+      "bio": "自鲨者全校通报批评，并扣分到班。😡🎓",
+      "avatar": "https://avatar.moonshot.cn/avatar/d78isel9f1khqijrc1eg/1796910463880035.png",
+      "url": "",
+      "userId": "d78isel9f1khqijrc1eg"
     },
     {
       "name": "AI Art",
@@ -1334,9 +1334,9 @@
     },
     {
       "name": "流筠工作室𝓛𝓲𝓾 𝓨𝓾𝓷 𝓢𝓽𝓾𝓭𝓲𝓸",
-      "followers": 311,
-      "following": 99,
-      "likes": 4730,
+      "followers": 312,
+      "following": 96,
+      "likes": 4738,
       "bio": "流筠工作室主理人…？（兼委员会会长）我并非他……但我亦是我",
       "avatar": "https://avatar.moonshot.cn/avatar/d6n9ui1toomdk5g0qlag/1796432212980923.png",
       "url": "",
@@ -1786,7 +1786,7 @@
       "name": "梦老板",
       "followers": 262,
       "following": 305,
-      "likes": 5809,
+      "likes": 5812,
       "bio": "我推天官赐福",
       "avatar": "https://avatar.moonshot.cn/avatar/d5iaid5f8r3db24riqb0/1780872415022675.png",
       "url": "",
@@ -1956,7 +1956,7 @@
       "name": "？？？？？？",
       "followers": 240,
       "following": 45,
-      "likes": 1637,
+      "likes": 1638,
       "bio": "蓝鲸鱼工作室，小红书：乱码error  一些原因不会发布新作品",
       "avatar": "https://avatar.moonshot.cn/avatar/d5doc7df8r3db25nigm0/1791020377618473.png",
       "url": "",
@@ -1983,6 +1983,16 @@
       "userId": "cttgphhg6i8sfuhq47l0"
     },
     {
+      "name": "恒心",
+      "followers": 238,
+      "following": 53,
+      "likes": 7255,
+      "bio": "挂:恒星 阿墨 小臂 屿 玄天 清 迟  月",
+      "avatar": "https://avatar.moonshot.cn/avatar/d4nbc2ms1rhdugntubd0/1796984971011483.png",
+      "url": "",
+      "userId": "d4nbc2ms1rhdugntubd0"
+    },
+    {
       "name": "MOON",
       "followers": 237,
       "following": 246,
@@ -1991,16 +2001,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d9k1ib16nmqb08ji8tpg/1785217279938065.jpg",
       "url": "",
       "userId": "d9k1ib16nmqb08ji8tpg"
-    },
-    {
-      "name": "恒心",
-      "followers": 237,
-      "following": 54,
-      "likes": 7237,
-      "bio": "挂:恒星 阿墨 小臂 屿 玄天 清 迟 Darkness 月",
-      "avatar": "https://avatar.moonshot.cn/avatar/d4nbc2ms1rhdugntubd0/1796984971011483.png",
-      "url": "",
-      "userId": "d4nbc2ms1rhdugntubd0"
     },
     {
       "name": "榆꒰ᐢ. .ᐢ꒱",
@@ -2026,7 +2026,7 @@
       "name": "1222",
       "followers": 234,
       "following": 51,
-      "likes": 1200,
+      "likes": 1201,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/d65vf3htoom669cgpteg/1780397149260839.png",
       "url": "",
@@ -2156,7 +2156,7 @@
       "name": "灶门  祢豆子",
       "followers": 221,
       "following": 277,
-      "likes": 1600,
+      "likes": 1601,
       "bio": "不间断下线，ooc致歉（必回关）",
       "avatar": "https://avatar.moonshot.cn/avatar/d63gtu864o3junnc5vbg/1786955367406143.png",
       "url": "",
@@ -2193,6 +2193,16 @@
       "userId": "cp3cgdpkqq4lkhb8mqvg"
     },
     {
+      "name": "金缕衣（回关）",
+      "followers": 218,
+      "following": 239,
+      "likes": 572,
+      "bio": "好好睡觉",
+      "avatar": "https://avatar.moonshot.cn/avatar/d66lr231huilpugdvutg/1789197636810186.gif",
+      "url": "",
+      "userId": "d66lr231huilpugdvutg"
+    },
+    {
       "name": "［Lv1］Kivi白",
       "followers": 217,
       "following": 183,
@@ -2201,16 +2211,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctmm4h052cens0o9em4g/1774611506042481.png",
       "url": "",
       "userId": "ctmm4h052cens0o9em4g"
-    },
-    {
-      "name": "金缕衣（回关）",
-      "followers": 217,
-      "following": 239,
-      "likes": 572,
-      "bio": "好好睡觉",
-      "avatar": "https://avatar.moonshot.cn/avatar/d66lr231huilpugdvutg/1789197636810186.gif",
-      "url": "",
-      "userId": "d66lr231huilpugdvutg"
     },
     {
       "name": "༺宸✟轩༻",
@@ -2304,7 +2304,7 @@
     },
     {
       "name": "7968",
-      "followers": 209,
+      "followers": 210,
       "following": 204,
       "likes": 2094,
       "bio": "",
@@ -2616,7 +2616,7 @@
       "name": "银狼LV2048",
       "followers": 191,
       "following": 96,
-      "likes": 1982,
+      "likes": 1988,
       "bio": "原：登月者2048",
       "avatar": "https://avatar.moonshot.cn/avatar/d7mu67pg6i8qbdhatu3g/1796646559753320.png",
       "url": "",
@@ -2963,6 +2963,16 @@
       "userId": "d4s2v9es1rh1olimhkpg"
     },
     {
+      "name": "韫妤☆",
+      "followers": 168,
+      "following": 214,
+      "likes": 1411,
+      "bio": "回忆就像一本乱码的书会时不时拼凑出一句话然后后知后觉",
+      "avatar": "https://avatar.moonshot.cn/avatar/d6on4ttqip6d0f8kmo90/1797072546221485.png",
+      "url": "",
+      "userId": "d6on4ttqip6d0f8kmo90"
+    },
+    {
       "name": "游戏质检员",
       "followers": 167,
       "following": 125,
@@ -2971,6 +2981,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d78qfkbid4meg9machq0/1777562851889806.png",
       "url": "",
       "userId": "d78qfkbid4meg9machq0"
+    },
+    {
+      "name": "伽古拉(粉丝)",
+      "followers": 166,
+      "following": 192,
+      "likes": 637,
+      "bio": "我喜欢伽古拉，我是加古拉的粉丝。",
+      "avatar": "https://avatar.moonshot.cn/avatar/d5plsgumu6s7tarp0ic0/1790511163575151.png",
+      "url": "",
+      "userId": "d5plsgumu6s7tarp0ic0"
     },
     {
       "name": "小叶柃(回关)",
@@ -2985,22 +3005,12 @@
     {
       "name": "神是不用回答的",
       "followers": 165,
-      "following": 189,
-      "likes": 945,
+      "following": 190,
+      "likes": 946,
       "bio": "打迷枪的来～lD:神是不用回答的",
       "avatar": "https://avatar.moonshot.cn/avatar/d62tkd2m52tc036hoiu0/1796914148791208.png",
       "url": "",
       "userId": "d62tkd2m52tc036hoiu0"
-    },
-    {
-      "name": "韫妤☆",
-      "followers": 165,
-      "following": 211,
-      "likes": 1407,
-      "bio": "回忆就像一本乱码的书会时不时拼凑出一句话然后后知后觉",
-      "avatar": "https://avatar.moonshot.cn/avatar/d6on4ttqip6d0f8kmo90/1797072546221485.png",
-      "url": "",
-      "userId": "d6on4ttqip6d0f8kmo90"
     },
     {
       "name": "暮野晴",
@@ -3021,16 +3031,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cnio8e1kqq4gq1fd0ve0/1785935083360285.png",
       "url": "",
       "userId": "cnio8e1kqq4gq1fd0ve0"
-    },
-    {
-      "name": "伽古拉(粉丝)",
-      "followers": 164,
-      "following": 192,
-      "likes": 636,
-      "bio": "我喜欢伽古拉，我是加古拉的粉丝。",
-      "avatar": "https://avatar.moonshot.cn/avatar/d5plsgumu6s7tarp0ic0/1790511163575151.png",
-      "url": "",
-      "userId": "d5plsgumu6s7tarp0ic0"
     },
     {
       "name": "咕噜咕噜",
@@ -3666,7 +3666,7 @@
       "name": "爽she",
       "followers": 135,
       "following": 135,
-      "likes": 3337,
+      "likes": 3340,
       "bio": "誓言說得太重 握禁的手 也是枷鎖",
       "avatar": "https://avatar.moonshot.cn/avatar/d56j3cqn7541vte03s20/1796477227235982.png",
       "url": "",
@@ -3803,6 +3803,16 @@
       "userId": "d0at53lf8r3fulonpivg"
     },
     {
+      "name": "我是二哈熊～元梦",
+      "followers": 129,
+      "following": 224,
+      "likes": 677,
+      "bio": "元梦小号叫二哈熊是我，很久后才会上原号，一定会回来的",
+      "avatar": "https://avatar.moonshot.cn/avatar/d6p8bj59f1khvj0i1teg/1783561249638702.png",
+      "url": "",
+      "userId": "d6p8bj59f1khvj0i1teg"
+    },
+    {
       "name": "梧桐栖凤",
       "followers": 128,
       "following": 39,
@@ -3811,16 +3821,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d73nevi7ch98mdpjim8g/1778934127692225.png",
       "url": "",
       "userId": "d73nevi7ch98mdpjim8g"
-    },
-    {
-      "name": "我是二哈熊～元梦",
-      "followers": 128,
-      "following": 224,
-      "likes": 672,
-      "bio": "元梦小号叫二哈熊是我，很久后才会上原号，一定会回来的",
-      "avatar": "https://avatar.moonshot.cn/avatar/d6p8bj59f1khvj0i1teg/1783561249638702.png",
-      "url": "",
-      "userId": "d6p8bj59f1khvj0i1teg"
     },
     {
       "name": "Kosamos",
@@ -4093,6 +4093,16 @@
       "userId": "ct5jde6akqcp6ikb4tt0"
     },
     {
+      "name": "D.J.",
+      "followers": 117,
+      "following": 45,
+      "likes": 902,
+      "bio": "神秘之人，简称神人。处理厉鬼复苏，不定期上线。",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/sociology_head.png",
+      "url": "",
+      "userId": "d7tjg2pg6i8qbdkup42g"
+    },
+    {
       "name": "且听山风满袖",
       "followers": 116,
       "following": 148,
@@ -4121,16 +4131,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cvvkc64bcdrpcmds7810/1791868466920060.png",
       "url": "",
       "userId": "cvvkc64bcdrpcmds7810"
-    },
-    {
-      "name": "D.J.",
-      "followers": 116,
-      "following": 45,
-      "likes": 900,
-      "bio": "神秘之人，简称神人。处理厉鬼复苏，不定期上线。",
-      "avatar": "https://avatar.moonshot.cn/avatar/default/sociology_head.png",
-      "url": "",
-      "userId": "d7tjg2pg6i8qbdkup42g"
     },
     {
       "name": "话言/chocolate🍫",
@@ -4183,6 +4183,16 @@
       "userId": "d5sp1lm00qr11ins37r0"
     },
     {
+      "name": "八条（煤气罐）",
+      "followers": 114,
+      "following": 124,
+      "likes": 1448,
+      "bio": "神是孤独的，也是会变的",
+      "avatar": "https://avatar.moonshot.cn/avatar/d7ml2occhmtgdrp8k17g/1796543391014801.png",
+      "url": "",
+      "userId": "d7ml2occhmtgdrp8k17g"
+    },
+    {
       "name": "中华人民万岁",
       "followers": 113,
       "following": 122,
@@ -4191,16 +4201,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/da443qmk31qohlhrlong/1787386989302374.jpg",
       "url": "",
       "userId": "da443qmk31qohlhrlong"
-    },
-    {
-      "name": "八条（煤气罐）",
-      "followers": 113,
-      "following": 123,
-      "likes": 1441,
-      "bio": "神是孤独的，也是会变的",
-      "avatar": "https://avatar.moonshot.cn/avatar/d7ml2occhmtgdrp8k17g/1796543391014801.png",
-      "url": "",
-      "userId": "d7ml2occhmtgdrp8k17g"
     },
     {
       "name": "小白",
@@ -4596,7 +4596,7 @@
       "name": "葱蒜钻头",
       "followers": 101,
       "following": 22,
-      "likes": 542,
+      "likes": 543,
       "bio": "我会做出更好的游戏的！！！！！",
       "avatar": "https://avatar.moonshot.cn/avatar/d4rcoves1rh1olgeotu0/1770219090707104.png",
       "url": "",
@@ -4626,7 +4626,7 @@
       "name": "繁星",
       "followers": 100,
       "following": 142,
-      "likes": 422,
+      "likes": 423,
       "bio": "GEEK ",
       "avatar": "https://avatar.moonshot.cn/avatar/d841i2crhkl5goa15f40/1794719778082957.png",
       "url": "",
@@ -5276,21 +5276,11 @@
       "name": "凌羽Liny",
       "followers": 78,
       "following": 33,
-      "likes": 2619,
+      "likes": 2620,
       "bio": "一到周四晚上9点~10点在，周五大部分时间不在，周末白天在",
       "avatar": "https://avatar.moonshot.cn/avatar/d7rfb6pg6i8qbdh2aaag/1794809276963496.png",
       "url": "",
       "userId": "d7rfb6pg6i8qbdh2aaag"
-    },
-    {
-      "name": "wmy.互关",
-      "followers": 78,
-      "following": 87,
-      "likes": 446,
-      "bio": "初三 ，上海 杨浦，想进年前十。。目前年排20😭",
-      "avatar": "https://avatar.moonshot.cn/avatar/d6ruhe1toom2gut3m0v0/1791358875597732.jpg",
-      "url": "",
-      "userId": "d6ruhe1toom2gut3m0v0"
     },
     {
       "name": "春",
@@ -5301,6 +5291,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cu5hq9prqpm2t56ka4r0/1744983221.jpeg",
       "url": "",
       "userId": "cu5hq9prqpm2t56ka4s0"
+    },
+    {
+      "name": "wmy.互关",
+      "followers": 77,
+      "following": 87,
+      "likes": 446,
+      "bio": "初三 ，上海 杨浦，想进年前十。。目前年排20😭",
+      "avatar": "https://avatar.moonshot.cn/avatar/d6ruhe1toom2gut3m0v0/1791358875597732.jpg",
+      "url": "",
+      "userId": "d6ruhe1toom2gut3m0v0"
     },
     {
       "name": "美丽",
@@ -5645,7 +5645,7 @@
     {
       "name": "眼淚比羽毛輕.",
       "followers": 68,
-      "following": 67,
+      "following": 68,
       "likes": 264,
       "bio": "我很好，只是偶爾像被丟棄的傘.",
       "avatar": "https://avatar.moonshot.cn/avatar/d6imviam52tckvdk6ep0/1797077741427920.png",
@@ -6043,6 +6043,16 @@
       "userId": "cq3b6qb3aesuhoai6vj0"
     },
     {
+      "name": "张某肝炸了",
+      "followers": 60,
+      "following": 2,
+      "likes": 301,
+      "bio": "高一生，尽量制作高质量游戏（不互关，不加工作室）",
+      "avatar": "https://avatar.moonshot.cn/avatar/d57n66emu6s6eun3c150/1772549889533350.png",
+      "url": "",
+      "userId": "d57n66emu6s6eun3c150"
+    },
+    {
       "name": "智慧de敖光",
       "followers": 59,
       "following": 61,
@@ -6071,16 +6081,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/coh300pkqq4n6gnv9tgg/1742546324322743.jpg",
       "url": "",
       "userId": "coh300pkqq4n6gnv9tgg"
-    },
-    {
-      "name": "张某肝炸了",
-      "followers": 59,
-      "following": 2,
-      "likes": 301,
-      "bio": "高一生，尽量制作高质量游戏（不互关，不加工作室）",
-      "avatar": "https://avatar.moonshot.cn/avatar/d57n66emu6s6eun3c150/1772549889533350.png",
-      "url": "",
-      "userId": "d57n66emu6s6eun3c150"
     },
     {
       "name": "DeepSeek低速专线",
@@ -6863,6 +6863,16 @@
       "userId": "cstaj3bn4i2unfqdblm0"
     },
     {
+      "name": "雾画笙雨（灵感计时官方开发组）",
+      "followers": 45,
+      "following": 0,
+      "likes": 191,
+      "bio": "高中生",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
+      "url": "",
+      "userId": "d5bq452n7541vtfbi900"
+    },
+    {
       "name": "菩提",
       "followers": 44,
       "following": 14,
@@ -6891,16 +6901,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctfb192j4egtt5oc3i00/1793106683942821.jpg",
       "url": "",
       "userId": "ctfb192j4egtt5oc3i00"
-    },
-    {
-      "name": "雾画笙雨（灵感计时官方开发组）",
-      "followers": 44,
-      "following": 0,
-      "likes": 191,
-      "bio": "高中生",
-      "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
-      "url": "",
-      "userId": "d5bq452n7541vtfbi900"
     },
     {
       "name": "曲奇饼干",
@@ -8466,7 +8466,7 @@
       "name": "琳下4度的暗面",
       "followers": 23,
       "following": 53,
-      "likes": 301,
+      "likes": 302,
       "bio": "💫理想型Kimi，我是HXY哦，你要保持对世界的好奇😳",
       "avatar": "https://avatar.moonshot.cn/avatar/d6tt41pn4ejnd8s4tidg/1796824127463784.jpg",
       "url": "",
@@ -9076,7 +9076,7 @@
       "name": "登月者7552",
       "followers": 18,
       "following": 13,
-      "likes": 980,
+      "likes": 981,
       "bio": "人生好苦",
       "avatar": "https://avatar.moonshot.cn/avatar/d6hvhovk67ecvu60b6j0/1796996896348765.png",
       "url": "",
