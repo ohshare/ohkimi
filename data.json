@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:06",
+  "updated_at": "2026-12-15T21:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -224,7 +224,7 @@
     },
     {
       "name": "吴小白",
-      "followers": 974,
+      "followers": 975,
       "following": 2014,
       "likes": 5047,
       "bio": "师：六六大顺 ",
@@ -23251,6 +23251,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/philosophy_head.png",
       "url": "",
       "userId": "csn9onugi3ptm6vev40g"
+    },
+    {
+      "name": "OG Trilochan",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/d73pdrcjc3f8gv64nkdg/1774687982.jpeg",
+      "url": "",
+      "userId": "d73pdrkjc3f8gv64o76g"
     }
   ]
 }
