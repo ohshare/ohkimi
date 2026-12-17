@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:21",
+  "updated_at": "2026-12-17T16:51",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -104,7 +104,7 @@
     },
     {
       "name": "影箜.",
-      "followers": 1498,
+      "followers": 1499,
       "following": 2189,
       "likes": 6235,
       "bio": "还有谁玩kards吗",
@@ -143,16 +143,6 @@
       "userId": "d9f2akl22qd2lamsmqu0"
     },
     {
-      "name": "𝕾𝖊𝖗𝖊𝖎𝖓",
-      "followers": 1206,
-      "following": 1102,
-      "likes": 15457,
-      "bio": "𝓓𝓪𝓷𝓼 𝓵'𝓲𝓶𝓶𝓮𝓷𝓼𝓲𝓽é 𝓭𝓮 𝓵'𝓮𝓼𝓹𝓪𝓬𝓮 𝓮𝓽 𝓵'𝓲𝓷𝓯𝓲𝓷𝓲𝓽é 𝓭𝓾 𝓽𝓮𝓶𝓹𝓼, 𝓬'𝓮𝓼𝓽 𝓾𝓷 𝓲𝓶𝓶𝓮𝓷𝓼𝓮 𝓱𝓸𝓷𝓷𝓮𝓾𝓻 𝓭𝓮 𝓹𝓪𝓻𝓽𝓪𝓰𝓮𝓻 𝓵𝓪 𝓶ê𝓶𝓮 𝓹𝓵𝓪𝓷è𝓽𝓮 𝓮𝓽 𝓵𝓮 𝓶ê𝓶𝓮 𝓶𝓸𝓶𝓮𝓷𝓽 𝓪𝓿𝓮𝓬 𝓽𝓸𝓲.",
-      "avatar": "https://avatar.moonshot.cn/avatar/crjp89r5cfuju57h8r2g/1785230642487449.png",
-      "url": "",
-      "userId": "crjp89r5cfuju57h8r2g"
-    },
-    {
       "name": "怼怼Ki冷萃",
       "followers": 1206,
       "following": 6,
@@ -161,6 +151,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d2k0smknvj4rj58i4lag/1758003528012640.png",
       "url": "",
       "userId": "d2k0smknvj4rj58i4lag"
+    },
+    {
+      "name": "𝕾𝖊𝖗𝖊𝖎𝖓",
+      "followers": 1205,
+      "following": 1102,
+      "likes": 15463,
+      "bio": "𝓓𝓪𝓷𝓼 𝓵'𝓲𝓶𝓶𝓮𝓷𝓼𝓲𝓽é 𝓭𝓮 𝓵'𝓮𝓼𝓹𝓪𝓬𝓮 𝓮𝓽 𝓵'𝓲𝓷𝓯𝓲𝓷𝓲𝓽é 𝓭𝓾 𝓽𝓮𝓶𝓹𝓼, 𝓬'𝓮𝓼𝓽 𝓾𝓷 𝓲𝓶𝓶𝓮𝓷𝓼𝓮 𝓱𝓸𝓷𝓷𝓮𝓾𝓻 𝓭𝓮 𝓹𝓪𝓻𝓽𝓪𝓰𝓮𝓻 𝓵𝓪 𝓶ê𝓶𝓮 𝓹𝓵𝓪𝓷è𝓽𝓮 𝓮𝓽 𝓵𝓮 𝓶ê𝓶𝓮 𝓶𝓸𝓶𝓮𝓷𝓽 𝓪𝓿𝓮𝓬 𝓽𝓸𝓲.",
+      "avatar": "https://avatar.moonshot.cn/avatar/crjp89r5cfuju57h8r2g/1785230642487449.png",
+      "url": "",
+      "userId": "crjp89r5cfuju57h8r2g"
     },
     {
       "name": "嘴甜小蓝球",
@@ -214,9 +214,9 @@
     },
     {
       "name": "银色子弹-Silver",
-      "followers": 1039,
+      "followers": 1040,
       "following": 212,
-      "likes": 5915,
+      "likes": 5918,
       "bio": "当前主要项目kimi-game-rank和tvbox前端影视中心，Kimi免费画师",
       "avatar": "https://avatar.moonshot.cn/avatar/cqgrjao04rj5plplu68g/1786593423727747.png",
       "url": "",
@@ -246,7 +246,7 @@
       "name": "天琦的文艺复兴",
       "followers": 951,
       "following": 829,
-      "likes": 11865,
+      "likes": 11871,
       "bio": "最近学科拟人故事可能会不定期更新，但剧情还在思考中",
       "avatar": "https://avatar.moonshot.cn/avatar/cr9gdkebi7sbge4fgnug/1759121518703896.png",
       "url": "",
@@ -666,7 +666,7 @@
       "name": "好饿的毛毛虫",
       "followers": 536,
       "following": 609,
-      "likes": 3099,
+      "likes": 3100,
       "bio": "阅读爱好者 关我必回 原用户8930 坤坤，流筠工作室←副助理",
       "avatar": "https://avatar.moonshot.cn/avatar/crinhs2lnl98f4fgs4ug/1786577957432052.gif",
       "url": "",
@@ -756,7 +756,7 @@
       "name": "二爷动画",
       "followers": 476,
       "following": 176,
-      "likes": 4092,
+      "likes": 4094,
       "bio": "二爷动画工作室。pvz同人动画创作者。努力。",
       "avatar": "https://avatar.moonshot.cn/avatar/cr5ajn4udu6e4dspao0g/1796361045124428.png",
       "url": "",
@@ -1064,9 +1064,9 @@
     },
     {
       "name": "星汐（薪夕）",
-      "followers": 369,
+      "followers": 368,
       "following": 488,
-      "likes": 1599,
+      "likes": 1600,
       "bio": "淡网，王国战争离子马和被作者削弱的超级建筑流创始人",
       "avatar": "https://avatar.moonshot.cn/avatar/cr3jmpcudu6e4dpgdg6g/1789195088378216.png",
       "url": "",
@@ -1154,7 +1154,7 @@
     },
     {
       "name": "AUV-耄耋甚尔",
-      "followers": 342,
+      "followers": 343,
       "following": 341,
       "likes": 2844,
       "bio": "我喜欢:Unicode，版图绘制，我的世界，赛博论战",
@@ -1186,7 +1186,7 @@
       "name": "兰",
       "followers": 334,
       "following": 538,
-      "likes": 6098,
+      "likes": 6099,
       "bio": "回关互赞^一^姐妹:想想 妄星 妹:无",
       "avatar": "https://avatar.moonshot.cn/avatar/cqqj9vcudu67jjvhedu0/1797123548074426.png",
       "url": "",
@@ -1404,9 +1404,9 @@
     },
     {
       "name": "疏影",
-      "followers": 304,
+      "followers": 306,
       "following": 28,
-      "likes": 4995,
+      "likes": 5021,
       "bio": "备考，偶更小说，要抱抱  恋：阿哲 闺：许你一诺 姐：栀子 ",
       "avatar": "https://avatar.moonshot.cn/avatar/crgrk04imlnf3ie1mhgg/1797440479214739.png",
       "url": "",
@@ -1786,7 +1786,7 @@
       "name": "East",
       "followers": 265,
       "following": 251,
-      "likes": 1310,
+      "likes": 1311,
       "bio": "原东DOM",
       "avatar": "https://avatar.moonshot.cn/avatar/cqqvea3jfih4q5g0fffg/1779711394693168.png",
       "url": "",
@@ -2096,7 +2096,7 @@
       "name": "灵光",
       "followers": 227,
       "following": 244,
-      "likes": 1180,
+      "likes": 1181,
       "bio": "盗版灵光🙄",
       "avatar": "https://avatar.moonshot.cn/avatar/cq6ci1tvbf6tp4nc2apg/1795242577834798.png",
       "url": "",
@@ -2886,7 +2886,7 @@
       "name": "7号工作室 （超标）",
       "followers": 178,
       "following": 223,
-      "likes": 1340,
+      "likes": 1341,
       "bio": "我很拿手3D  想把SJB大关了 已经有好几个成员了",
       "avatar": "https://avatar.moonshot.cn/avatar/cq73c1pp2k122r0cag4g/1792143409253126.jpg",
       "url": "",
@@ -3944,7 +3944,7 @@
     },
     {
       "name": "归（求扩，找闺）",
-      "followers": 125,
+      "followers": 126,
       "following": 144,
       "likes": 345,
       "bio": "女，11岁，巨蟹座♋️，关我必回关哦",
@@ -4286,7 +4286,7 @@
       "name": "自然醒",
       "followers": 111,
       "following": 83,
-      "likes": 3216,
+      "likes": 3218,
       "bio": "終究還是我錯付 cn阿瑾",
       "avatar": "https://avatar.moonshot.cn/avatar/crcs1gmgi3pps78ke4j0/1797088673797318.jpg",
       "url": "",
@@ -12066,7 +12066,7 @@
       "name": "游客1117",
       "followers": 4,
       "following": 4,
-      "likes": 4,
+      "likes": 5,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/cru1jaij2gp7its2c330/1777864680083159.png",
       "url": "",
@@ -23471,6 +23471,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/hiphop_head.png",
       "url": "",
       "userId": "d59l0tgc86sb71vk8jm0"
+    },
+    {
+      "name": "登月者2745",
+      "followers": 0,
+      "following": 0,
+      "likes": 1,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/music_head.png",
+      "url": "",
+      "userId": "dchvckinae7fqofq667g"
     }
   ]
 }
