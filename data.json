@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:21",
+  "updated_at": "2026-12-17T19:51",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -2426,7 +2426,7 @@
       "name": "玄天真君",
       "followers": 204,
       "following": 121,
-      "likes": 3329,
+      "likes": 3335,
       "bio": "挂昂,观星,小蝶,恒心,萌,想 C.MY,叙,晨曦,梧,殘,安, ",
       "avatar": "https://avatar.moonshot.cn/avatar/dbo3leq7ch94pq2c2tjg/1797432099340541.png",
       "url": "",
@@ -2506,7 +2506,7 @@
       "name": "社交小太阳",
       "followers": 201,
       "following": 202,
-      "likes": 1935,
+      "likes": 1936,
       "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
       "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1797347520842011.jpg",
       "url": "",
@@ -3786,7 +3786,7 @@
       "name": "月上 𝓜𝓸𝓸𝓷",
       "followers": 131,
       "following": 125,
-      "likes": 1181,
+      "likes": 1182,
       "bio": "寿               回",
       "avatar": "https://avatar.moonshot.cn/avatar/co58ljalnl96ejr0k1ng/1797483640374178.jpg",
       "url": "",
@@ -8103,6 +8103,16 @@
       "userId": "d9a4u4mu06mus6pgujpg"
     },
     {
+      "name": "Kimi 创意造物",
+      "followers": 28,
+      "following": 0,
+      "likes": 113,
+      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pe0"
+    },
+    {
       "name": "姜波",
       "followers": 27,
       "following": 16,
@@ -8171,16 +8181,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/music_head.png",
       "url": "",
       "userId": "cs6b8h9m9skfev3n2250"
-    },
-    {
-      "name": "Kimi 创意造物",
-      "followers": 27,
-      "following": 0,
-      "likes": 113,
-      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pe0"
     },
     {
       "name": "用户8819",
@@ -9533,6 +9533,16 @@
       "userId": "dc616d1a9tphtttd1kpg"
     },
     {
+      "name": "Kimi 办公搭子",
+      "followers": 15,
+      "following": 0,
+      "likes": 136,
+      "bio": "文档、表格、PPT、深度研究实操分享。整理资料、写报告、做演示，让 Kimi 帮你分担日常工作。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/4a087fb688b13a1885798eb6c71904c77c8d82d7262412d80bbcfb6cf2ef5622?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pdg"
+    },
+    {
       "name": "🐧鹅厂动态追踪",
       "followers": 14,
       "following": 0,
@@ -9661,6 +9671,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cumsq76g0jbfvtv098gg/1750158595682129.png",
       "url": "",
       "userId": "cumsq76g0jbfvtv098gg"
+    },
+    {
+      "name": "Kimi Agent 实验室",
+      "followers": 14,
+      "following": 0,
+      "likes": 66,
+      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6peg"
     },
     {
       "name": "倾昕",
@@ -9901,26 +9921,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/co174mecp7f01qr80lo0",
       "url": "",
       "userId": "co174mecp7f01qr80lp0"
-    },
-    {
-      "name": "Kimi Agent 实验室",
-      "followers": 13,
-      "following": 0,
-      "likes": 66,
-      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6peg"
-    },
-    {
-      "name": "Kimi 办公搭子",
-      "followers": 13,
-      "following": 0,
-      "likes": 136,
-      "bio": "文档、表格、PPT、深度研究实操分享。整理资料、写报告、做演示，让 Kimi 帮你分担日常工作。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/4a087fb688b13a1885798eb6c71904c77c8d82d7262412d80bbcfb6cf2ef5622?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pdg"
     },
     {
       "name": "洋葱鳞片内表皮",
@@ -10271,6 +10271,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d063c85bf302m2d3dppg/1797057637072531.png",
       "url": "",
       "userId": "d063c85bf302m2d3dppg"
+    },
+    {
+      "name": "Kimi 企业伙伴",
+      "followers": 11,
+      "following": 0,
+      "likes": 9,
+      "bio": "做企业可信赖的 AI 伙伴。分享行业解决方案、标杆客户实践与商业洞察。团队部署与坐席咨询请联系销售（kimi.com/contact-sales）。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/99281718448c1a835d67c1bc60f8e056749a21fab85ede791cfcf55cca2d00ed?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pf0"
     },
     {
       "name": "LordRabbit_3",
@@ -10701,16 +10711,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cshdvm234pe2thovvfc0/1750233507118832.jpg",
       "url": "",
       "userId": "cshdvm234pe2thovvfc0"
-    },
-    {
-      "name": "Kimi 企业伙伴",
-      "followers": 9,
-      "following": 0,
-      "likes": 9,
-      "bio": "做企业可信赖的 AI 伙伴。分享行业解决方案、标杆客户实践与商业洞察。团队部署与坐席咨询请联系销售（kimi.com/contact-sales）。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/99281718448c1a835d67c1bc60f8e056749a21fab85ede791cfcf55cca2d00ed?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pf0"
     },
     {
       "name": "神秘人",
