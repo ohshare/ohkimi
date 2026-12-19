@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T23:43",
+  "updated_at": "2026-12-19T00:06",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -1276,7 +1276,7 @@
       "name": "用户不存在",
       "followers": 321,
       "following": 168,
-      "likes": 1833,
+      "likes": 1834,
       "bio": "用户不存在",
       "avatar": "https://avatar.moonshot.cn/avatar/cnubutecp7f4smssgmug/1789188662431376.gif",
       "url": "",
@@ -2356,7 +2356,7 @@
       "name": "玄天真君",
       "followers": 209,
       "following": 123,
-      "likes": 3470,
+      "likes": 3476,
       "bio": "挂昂,观星,小蝶,恒心,萌,想 C.MY,叙,晨曦,梧,殘,安, ",
       "avatar": "https://avatar.moonshot.cn/avatar/dbo3leq7ch94pq2c2tjg/1797432099340541.png",
       "url": "",
@@ -2393,6 +2393,16 @@
       "userId": "d2ndqutpa8fvds8c6d7g"
     },
     {
+      "name": "社交小太阳",
+      "followers": 207,
+      "following": 207,
+      "likes": 1995,
+      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
+      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1797347520842011.jpg",
+      "url": "",
+      "userId": "cm71fiqlnl9906nmf7rg"
+    },
+    {
       "name": "狸双",
       "followers": 206,
       "following": 7,
@@ -2411,16 +2421,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ctds0d10522kvb19qncg/1796802567095500.jpg",
       "url": "",
       "userId": "ctds0d10522kvb19qncg"
-    },
-    {
-      "name": "社交小太阳",
-      "followers": 206,
-      "following": 207,
-      "likes": 1993,
-      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
-      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1797347520842011.jpg",
-      "url": "",
-      "userId": "cm71fiqlnl9906nmf7rg"
     },
     {
       "name": "登月者",
@@ -3025,8 +3025,8 @@
     {
       "name": "龙小天",
       "followers": 167,
-      "following": 224,
-      "likes": 627,
+      "following": 225,
+      "likes": 628,
       "bio": "师傅：夜行观星  好友：C.MY Darkness 玄天真君（收徒）",
       "avatar": "https://avatar.moonshot.cn/avatar/davkhscjc3feba88s9sg/1790944721451564.png",
       "url": "",
@@ -5133,6 +5133,16 @@
       "userId": "ctt2sdn6o68rd8tpkti0"
     },
     {
+      "name": "轶事𝕒𝕟ecdote",
+      "followers": 84,
+      "following": 106,
+      "likes": 610,
+      "bio": "Vapor State Studio(蒸发态工作室)主理人，新主号‖Being-toward-death",
+      "avatar": "https://avatar.moonshot.cn/avatar/dba918sjc3febaa4vsag/1797592555821404.png",
+      "url": "",
+      "userId": "dba918sjc3febaa4vsag"
+    },
+    {
       "name": "魂器回收",
       "followers": 83,
       "following": 101,
@@ -5161,16 +5171,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/ct2ns6uakqcpv7po20q0/1794493233187355.png",
       "url": "",
       "userId": "ct2ns6uakqcpv7po20q0"
-    },
-    {
-      "name": "轶事𝕒𝕟ecdote",
-      "followers": 83,
-      "following": 106,
-      "likes": 610,
-      "bio": "Vapor State Studio(蒸发态工作室)主理人，新主号‖Being-toward-death",
-      "avatar": "https://avatar.moonshot.cn/avatar/dba918sjc3febaa4vsag/1797592555821404.png",
-      "url": "",
-      "userId": "dba918sjc3febaa4vsag"
     },
     {
       "name": "ᔦ ° ꒳ ° ᔨ ̖́-",
@@ -5986,7 +5986,7 @@
       "name": "本二窝窝",
       "followers": 63,
       "following": 90,
-      "likes": 684,
+      "likes": 685,
       "bio": "学习机锁了有事联系这个号 大号@窝窝",
       "avatar": "https://avatar.moonshot.cn/avatar/db9f8bg8obd5d5mq3400/1796323538807070.jpg",
       "url": "",
@@ -7225,7 +7225,7 @@
     {
       "name": "搏搏",
       "followers": 40,
-      "following": 51,
+      "following": 52,
       "likes": 235,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/cof3o0hkqq4ttrmnbdag",
@@ -7623,6 +7623,16 @@
       "userId": "cvk1nmcbcdro2n44itdg"
     },
     {
+      "name": "Kimi 创意造物",
+      "followers": 35,
+      "following": 0,
+      "likes": 132,
+      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pe0"
+    },
+    {
       "name": "墨情",
       "followers": 34,
       "following": 33,
@@ -7711,16 +7721,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/dboq6b6rtqp6dl0o72p0/1796515488309747.png",
       "url": "",
       "userId": "dboq6b6rtqp6dl0o72p0"
-    },
-    {
-      "name": "Kimi 创意造物",
-      "followers": 34,
-      "following": 0,
-      "likes": 132,
-      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pe0"
     },
     {
       "name": "Apple Inc.最新信息",
@@ -9463,6 +9463,16 @@
       "userId": "dch3okr1eicc73ad6pdg"
     },
     {
+      "name": "Kimi Agent 实验室",
+      "followers": 16,
+      "following": 0,
+      "likes": 69,
+      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6peg"
+    },
+    {
       "name": "z.^",
       "followers": 15,
       "following": 9,
@@ -9591,16 +9601,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/dc616d1a9tphtttd1kpg/1796199337004762.png",
       "url": "",
       "userId": "dc616d1a9tphtttd1kpg"
-    },
-    {
-      "name": "Kimi Agent 实验室",
-      "followers": 15,
-      "following": 0,
-      "likes": 69,
-      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6peg"
     },
     {
       "name": "🐧鹅厂动态追踪",
@@ -11573,6 +11573,16 @@
       "userId": "cr8rpc2lnl90rthlt0ig"
     },
     {
+      "name": "Kimi Alpha",
+      "followers": 6,
+      "following": 0,
+      "likes": 8,
+      "bio": "聚焦金融行业 AI 落地与投研提效。分享机构实践、财报分析与估值建模方法。机构合作请联系销售；内容仅供研究参考，不构成投资建议。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/feb2f499659a008cd31c4a4066f14c06e50c3274b003b43f767ba706a8f9415e?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pfg"
+    },
+    {
       "name": "代码姬",
       "followers": 5,
       "following": 0,
@@ -11791,16 +11801,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d00g5pgc86s17fsladn0/1753339175487958.png",
       "url": "",
       "userId": "d00g5pgc86s17fsladn0"
-    },
-    {
-      "name": "Kimi Alpha",
-      "followers": 5,
-      "following": 0,
-      "likes": 8,
-      "bio": "聚焦金融行业 AI 落地与投研提效。分享机构实践、财报分析与估值建模方法。机构合作请联系销售；内容仅供研究参考，不构成投资建议。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/feb2f499659a008cd31c4a4066f14c06e50c3274b003b43f767ba706a8f9415e?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pfg"
     },
     {
       "name": "用户0626",
@@ -22196,7 +22196,7 @@
       "name": "登月者0131",
       "followers": 0,
       "following": 5,
-      "likes": 59,
+      "likes": 58,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/default/hiphop_head.png",
       "url": "",
