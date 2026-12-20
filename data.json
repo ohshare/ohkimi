@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T16:36",
+  "updated_at": "2026-12-20T17:05",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -216,7 +216,7 @@
       "name": "银色子弹-Silver",
       "followers": 1048,
       "following": 217,
-      "likes": 6024,
+      "likes": 6032,
       "bio": "当前主要项目kimi-game-rank和tvbox前端影视中心，Kimi免费画师",
       "avatar": "https://avatar.moonshot.cn/avatar/cqgrjao04rj5plplu68g/1786593423727747.png",
       "url": "",
@@ -245,8 +245,8 @@
     {
       "name": "天琦的文艺复兴",
       "followers": 950,
-      "following": 829,
-      "likes": 11969,
+      "following": 828,
+      "likes": 11973,
       "bio": "最近学科拟人故事可能会不定期更新，但剧情还在思考中",
       "avatar": "https://avatar.moonshot.cn/avatar/cr9gdkebi7sbge4fgnug/1759121518703896.png",
       "url": "",
@@ -304,7 +304,7 @@
     },
     {
       "name": "TXY工作室",
-      "followers": 825,
+      "followers": 824,
       "following": 33,
       "likes": 3529,
       "bio": "想涨粉，各位能支持一下吗？谢谢",
@@ -434,7 +434,7 @@
     },
     {
       "name": "中国人能飞",
-      "followers": 736,
+      "followers": 735,
       "following": 1209,
       "likes": 3843,
       "bio": "五年级，男，师傅是严肃之猫，PCK工作室成员",
@@ -644,9 +644,9 @@
     },
     {
       "name": "X",
-      "followers": 555,
+      "followers": 556,
       "following": 82,
-      "likes": 6672,
+      "likes": 6674,
       "bio": "创建简介失败",
       "avatar": "https://avatar.moonshot.cn/avatar/cr7ilsmbi7sbge7fk97g/1788614142697457.png",
       "url": "",
@@ -664,8 +664,8 @@
     },
     {
       "name": "好饿的毛毛虫",
-      "followers": 537,
-      "following": 609,
+      "followers": 538,
+      "following": 610,
       "likes": 3129,
       "bio": "阅读爱好者 关我必回 原用户8930 坤坤，流筠工作室←副助理",
       "avatar": "https://avatar.moonshot.cn/avatar/crinhs2lnl98f4fgs4ug/1786577957432052.gif",
@@ -1116,7 +1116,7 @@
       "name": "杰座-𝓳𝓳𝓩𝓩",
       "followers": 356,
       "following": 396,
-      "likes": 1734,
+      "likes": 1735,
       "bio": "六年级，男",
       "avatar": "https://avatar.moonshot.cn/avatar/cs4a8m9a5845iosqpqh0/1792919801508933.png",
       "url": "",
@@ -1143,6 +1143,16 @@
       "userId": "cs4houin6vukmgpca0b0"
     },
     {
+      "name": "兰",
+      "followers": 344,
+      "following": 559,
+      "likes": 6638,
+      "bio": "回关互赞^一^姐妹:想想 妄星 妹:无    本人女  姐就是女王  ～",
+      "avatar": "https://avatar.moonshot.cn/avatar/cqqj9vcudu67jjvhedu0/1797740717535604.png",
+      "url": "",
+      "userId": "cqqj9vcudu67jjvhedu0"
+    },
+    {
       "name": "AUV-耄耋甚尔",
       "followers": 343,
       "following": 343,
@@ -1151,16 +1161,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cq8uf5e768j9k5cptap0/1796645485622762.png",
       "url": "",
       "userId": "cq8uf5e768j9k5cptap0"
-    },
-    {
-      "name": "兰",
-      "followers": 343,
-      "following": 559,
-      "likes": 6631,
-      "bio": "回关互赞^一^姐妹:想想 妄星 妹:无    本人女  姐就是女王  ～",
-      "avatar": "https://avatar.moonshot.cn/avatar/cqqj9vcudu67jjvhedu0/1797740717535604.png",
-      "url": "",
-      "userId": "cqqj9vcudu67jjvhedu0"
     },
     {
       "name": "Eric（关我必回）",
@@ -1334,11 +1334,11 @@
     },
     {
       "name": "疏影",
-      "followers": 315,
+      "followers": 316,
       "following": 29,
-      "likes": 5133,
-      "bio": "不知我相思苦，不知我可否配上你，不知我是否还等得起你 ",
-      "avatar": "https://avatar.moonshot.cn/avatar/crgrk04imlnf3ie1mhgg/1797706542257705.png",
+      "likes": 5149,
+      "bio": "我的真心给了你，所以给我接好了",
+      "avatar": "https://avatar.moonshot.cn/avatar/crgrk04imlnf3ie1mhgg/1797783793410864.png",
       "url": "",
       "userId": "crgrk04imlnf3ie1mhgg"
     },
@@ -1786,7 +1786,7 @@
       "name": "East",
       "followers": 266,
       "following": 251,
-      "likes": 1312,
+      "likes": 1313,
       "bio": "原东DOM",
       "avatar": "https://avatar.moonshot.cn/avatar/cqqvea3jfih4q5g0fffg/1779711394693168.png",
       "url": "",
@@ -2343,6 +2343,16 @@
       "userId": "cpe3lupp2k122r0kb5g0"
     },
     {
+      "name": "快乐星人",
+      "followers": 213,
+      "following": 266,
+      "likes": 492,
+      "bio": "畜（初）中牲    关我必回",
+      "avatar": "https://avatar.moonshot.cn/avatar/cql5ema34pe91alr7ho0/1787127392777040.png",
+      "url": "",
+      "userId": "cql5ema34pe91alr7ho0"
+    },
+    {
       "name": "登月者-snowy",
       "followers": 212,
       "following": 509,
@@ -2351,16 +2361,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
       "url": "",
       "userId": "d52ganf01qmag35949a0"
-    },
-    {
-      "name": "快乐星人",
-      "followers": 212,
-      "following": 266,
-      "likes": 492,
-      "bio": "畜（初）中牲    关我必回",
-      "avatar": "https://avatar.moonshot.cn/avatar/cql5ema34pe91alr7ho0/1787127392777040.png",
-      "url": "",
-      "userId": "cql5ema34pe91alr7ho0"
     },
     {
       "name": "for Être𖦤˖*⚝",
@@ -2645,8 +2645,8 @@
     {
       "name": "Seven office （super）",
       "followers": 196,
-      "following": 241,
-      "likes": 1455,
+      "following": 242,
+      "likes": 1463,
       "bio": "我很拿手3D  想把SJB大关了 已经有好几个成员了",
       "avatar": "https://avatar.moonshot.cn/avatar/cq73c1pp2k122r0cag4g/1797683645656696.jpg",
       "url": "",
@@ -4346,7 +4346,7 @@
       "name": "自然醒",
       "followers": 110,
       "following": 70,
-      "likes": 3299,
+      "likes": 3325,
       "bio": "cn阿瑾  看清",
       "avatar": "https://avatar.moonshot.cn/avatar/crcs1gmgi3pps78ke4j0/1797088673797318.jpg",
       "url": "",
@@ -4581,6 +4581,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cu54q161bb2irho3hji0/1793208084958472.png",
       "url": "",
       "userId": "cu54q161bb2irho3hji0"
+    },
+    {
+      "name": "#OvO谱长玖",
+      "followers": 104,
+      "following": 152,
+      "likes": 1046,
+      "bio": "你很萌呀^ ̳> ·̫ < ̳^",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctjtp0e6s4t0t79qa7ug/1789050669757810.png",
+      "url": "",
+      "userId": "ctjtp0e6s4t0t79qa7ug"
     },
     {
       "name": "自然醒",
@@ -5946,7 +5956,7 @@
       "name": "渔村的黄白🐈",
       "followers": 65,
       "following": 134,
-      "likes": 179,
+      "likes": 180,
       "bio": "三年级，女，抽象，可以投稿，原创的东西🈲盗",
       "avatar": "https://avatar.moonshot.cn/avatar/cq3b6qb3aesuhoai6vhg/1720935628.jpeg",
       "url": "",
@@ -7901,6 +7911,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cue5791rqpm4bk7k84a0/1781017644167049.png",
       "url": "",
       "userId": "cue5791rqpm4bk7k84a0"
+    },
+    {
+      "name": "星空依蓝",
+      "followers": 32,
+      "following": 42,
+      "likes": 94,
+      "bio": "无",
+      "avatar": "https://avatar.moonshot.cn/avatar/da45p9ud44jevdo3bpng/1790425738033298.png",
+      "url": "",
+      "userId": "da45p9ud44jevdo3bpng"
     },
     {
       "name": "大彭的AI生活",
@@ -12366,7 +12386,7 @@
       "name": "杉林",
       "followers": 4,
       "following": 0,
-      "likes": 40,
+      "likes": 43,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/cr7saf6cp7f6q3kdvh00/1794504488209254.png",
       "url": "",
