@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T01:06",
+  "updated_at": "2026-12-20T01:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -1496,7 +1496,7 @@
       "name": "诗.",
       "followers": 295,
       "following": 252,
-      "likes": 7514,
+      "likes": 7515,
       "bio": "真心错付.",
       "avatar": "https://avatar.moonshot.cn/avatar/cp265cqlnl930nmv4ekg/1794580528653444.jpg",
       "url": "",
@@ -1566,7 +1566,7 @@
       "name": "sky月凌.心理委员",
       "followers": 284,
       "following": 203,
-      "likes": 5065,
+      "likes": 5075,
       "bio": "闺:湛无不盛 可忍.无静 宝:小睿stt 师:lost 妹:可悲 小米粒",
       "avatar": "https://avatar.moonshot.cn/avatar/cnugii4udu61k2dufeng/1794715265780217.png",
       "url": "",
@@ -2226,7 +2226,7 @@
       "name": "睿屿",
       "followers": 218,
       "following": 7,
-      "likes": 1504,
+      "likes": 1503,
       "bio": "介绍一下自己？",
       "avatar": "https://avatar.moonshot.cn/avatar/coi9pu1kqq4hau1b11j0/1769906896293400.png",
       "url": "",
@@ -2263,6 +2263,16 @@
       "userId": "d7d4i5cchmtl9ajf9glg"
     },
     {
+      "name": "社交小太阳",
+      "followers": 214,
+      "following": 213,
+      "likes": 2061,
+      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
+      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1797347520842011.jpg",
+      "url": "",
+      "userId": "cm71fiqlnl9906nmf7rg"
+    },
+    {
       "name": "白^汐铃🐾",
       "followers": 213,
       "following": 110,
@@ -2291,16 +2301,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
       "url": "",
       "userId": "d52ganf01qmag35949a0"
-    },
-    {
-      "name": "社交小太阳",
-      "followers": 213,
-      "following": 213,
-      "likes": 2060,
-      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
-      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1797347520842011.jpg",
-      "url": "",
-      "userId": "cm71fiqlnl9906nmf7rg"
     },
     {
       "name": "Fiona࿔（࿓QF工作室࿓）(互关）",
@@ -3706,7 +3706,7 @@
       "name": "周李enduo…限流…",
       "followers": 136,
       "following": 28,
-      "likes": 1761,
+      "likes": 1765,
       "bio": "(≧∇≦)/ 初一…女…写文…画画…班长…流筠成员",
       "avatar": "https://avatar.moonshot.cn/avatar/cn531t83r07ardicda8g/1782168986735325.png",
       "url": "",
@@ -4523,6 +4523,16 @@
       "userId": "da1u98sn907dekqjqsmg"
     },
     {
+      "name": "翅膀",
+      "followers": 106,
+      "following": 138,
+      "likes": 469,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/cobjjapkqq4ttrinagbg/1779972896712219.jpg",
+      "url": "",
+      "userId": "cobjjapkqq4ttrinagbg"
+    },
+    {
       "name": "我是帽子",
       "followers": 105,
       "following": 133,
@@ -4531,16 +4541,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cvf243de9orhc2pga1s0/1774796503768207.png",
       "url": "",
       "userId": "cvf243de9orhc2pga1s0"
-    },
-    {
-      "name": "翅膀",
-      "followers": 105,
-      "following": 138,
-      "likes": 469,
-      "bio": "",
-      "avatar": "https://avatar.moonshot.cn/avatar/cobjjapkqq4ttrinagbg/1779972896712219.jpg",
-      "url": "",
-      "userId": "cobjjapkqq4ttrinagbg"
     },
     {
       "name": "璃汐",
@@ -4944,9 +4944,9 @@
     },
     {
       "name": "第七片海",
-      "followers": 90,
+      "followers": 91,
       "following": 18,
-      "likes": 3637,
+      "likes": 3638,
       "bio": "October passed me by.",
       "avatar": "https://avatar.moonshot.cn/avatar/cov2mfqtnn0qt32e1ra0/1784537186464048.png",
       "url": "",
@@ -7026,7 +7026,7 @@
       "name": "茉莉（？）奶白",
       "followers": 44,
       "following": 50,
-      "likes": 242,
+      "likes": 247,
       "bio": "诶嘿嘿嘿嘿🤓",
       "avatar": "https://avatar.moonshot.cn/avatar/coii41pkqq4hau42rej0/1791123324503249.jpg",
       "url": "",
@@ -7106,7 +7106,7 @@
       "name": "Kimi 创意造物",
       "followers": 43,
       "following": 0,
-      "likes": 136,
+      "likes": 137,
       "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
       "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
       "url": "",
@@ -8793,6 +8793,16 @@
       "userId": "d8eodfdm2cii30ca81k0"
     },
     {
+      "name": "Kimi Agent 实验室",
+      "followers": 22,
+      "following": 0,
+      "likes": 69,
+      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6peg"
+    },
+    {
       "name": "NK05J10",
       "followers": 21,
       "following": 38,
@@ -8851,16 +8861,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/outdoor_head.png",
       "url": "",
       "userId": "cpbih8tvbf6tp4h8r5dg"
-    },
-    {
-      "name": "Kimi Agent 实验室",
-      "followers": 21,
-      "following": 0,
-      "likes": 69,
-      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6peg"
     },
     {
       "name": "秋水柔情",
