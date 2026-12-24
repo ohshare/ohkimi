@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T02:36",
+  "updated_at": "2026-12-24T03:06",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -2276,7 +2276,7 @@
       "name": "玄天真君",
       "followers": 220,
       "following": 129,
-      "likes": 3831,
+      "likes": 3833,
       "bio": "挂昂,观星,小蝶,恒心,萌,想 C.MY,叙,晨曦,梧,殘,安, ",
       "avatar": "https://avatar.moonshot.cn/avatar/dbo3leq7ch94pq2c2tjg/1797747864338374.png",
       "url": "",
@@ -5106,7 +5106,7 @@
       "name": "轶事_Anecdote.",
       "followers": 88,
       "following": 103,
-      "likes": 790,
+      "likes": 791,
       "bio": "“百年往事丹心里,千古声名直道间.”前账号:轶事 anecdote",
       "avatar": "https://avatar.moonshot.cn/avatar/dba918sjc3febaa4vsag/1797766131560825.png",
       "url": "",
@@ -6523,16 +6523,6 @@
       "userId": "csnc2kjmvq8kgan706a0"
     },
     {
-      "name": "Kimi 创意造物",
-      "followers": 54,
-      "following": 0,
-      "likes": 151,
-      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pe0"
-    },
-    {
       "name": "红狼小号",
       "followers": 54,
       "following": 39,
@@ -6611,6 +6601,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cu345lvftaee7h5s31m0/1791361636893194.png",
       "url": "",
       "userId": "cu345lvftaee7h5s31m0"
+    },
+    {
+      "name": "Kimi 创意造物",
+      "followers": 53,
+      "following": 0,
+      "likes": 151,
+      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pe0"
     },
     {
       "name": "伯克希（AI版）",
@@ -8394,7 +8394,7 @@
     },
     {
       "name": "Kimi Agent 实验室",
-      "followers": 28,
+      "followers": 27,
       "following": 0,
       "likes": 70,
       "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
@@ -10881,6 +10881,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/hiphop_head.png",
       "url": "",
       "userId": "ctr7ubnftaee7h7vhc90"
+    },
+    {
+      "name": "张清雨",
+      "followers": 10,
+      "following": 6,
+      "likes": 61,
+      "bio": "女的！",
+      "avatar": "https://avatar.moonshot.cn/avatar/default/sociology_head.png",
+      "url": "",
+      "userId": "d18us33bpak4e6tni0q0"
     },
     {
       "name": "尘风",
