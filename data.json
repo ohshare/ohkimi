@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T07:10",
+  "updated_at": "2026-12-25T07:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -316,7 +316,7 @@
       "name": "AIbase",
       "followers": 826,
       "following": 0,
-      "likes": 4429,
+      "likes": 4430,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/cv79ldrua3d149eilpqg/1742287525619219.png",
       "url": "",
@@ -333,6 +333,16 @@
       "userId": "cs77apcrmee052vf70ag"
     },
     {
+      "name": "小坤坤",
+      "followers": 812,
+      "following": 63,
+      "likes": 9717,
+      "bio": "小坤坤加油（CC工作室）",
+      "avatar": "https://avatar.moonshot.cn/avatar/cumqqjf6o68jmta4njj0/1789339319001214.gif",
+      "url": "",
+      "userId": "cumqqjf6o68jmta4njj0"
+    },
+    {
       "name": "Glint Studios",
       "followers": 810,
       "following": 196,
@@ -341,16 +351,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d8e4278pe77ro3c0t790/1794114121330757.png",
       "url": "",
       "userId": "d8e4278pe77ro3c0t790"
-    },
-    {
-      "name": "小坤坤",
-      "followers": 810,
-      "following": 63,
-      "likes": 9715,
-      "bio": "小坤坤加油（CC工作室）",
-      "avatar": "https://avatar.moonshot.cn/avatar/cumqqjf6o68jmta4njj0/1789339319001214.gif",
-      "url": "",
-      "userId": "cumqqjf6o68jmta4njj0"
     },
     {
       "name": "孤独患者",
@@ -363,6 +363,16 @@
       "userId": "cuhjool3v89kjhg5lbu0"
     },
     {
+      "name": "一水 五迷🥕",
+      "followers": 773,
+      "following": 773,
+      "likes": 13064,
+      "bio": "男，担五月天，团偏阿信，依靠：腓腓，妹妹：大运",
+      "avatar": "https://avatar.moonshot.cn/avatar/cumvkscriicdpfi6hdv0/1797156317078235.png",
+      "url": "",
+      "userId": "cumvkscriicdpfi6hdv0"
+    },
+    {
       "name": "大厂茶水间",
       "followers": 772,
       "following": 0,
@@ -371,16 +381,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cumv4g1b9p5bs896ess0/1740659619792328.png",
       "url": "",
       "userId": "cumv4g1b9p5bs896ess0"
-    },
-    {
-      "name": "一水 五迷🥕",
-      "followers": 772,
-      "following": 773,
-      "likes": 13063,
-      "bio": "男，担五月天，团偏阿信，依靠：腓腓，妹妹：大运",
-      "avatar": "https://avatar.moonshot.cn/avatar/cumvkscriicdpfi6hdv0/1797156317078235.png",
-      "url": "",
-      "userId": "cumvkscriicdpfi6hdv0"
     },
     {
       "name": "[LV7]砂狼白子",
@@ -514,9 +514,9 @@
     },
     {
       "name": "六六大顺❄️",
-      "followers": 647,
-      "following": 747,
-      "likes": 7129,
+      "followers": 648,
+      "following": 748,
+      "likes": 7132,
       "bio": "全网唯一大运，雌雄同体，一徒八宠，师父白夜、夜行观星",
       "avatar": "https://avatar.moonshot.cn/avatar/cuna5btkfv3u188o0kmg/1798019257426330.png",
       "url": "",
@@ -604,7 +604,7 @@
     },
     {
       "name": "松间照",
-      "followers": 603,
+      "followers": 604,
       "following": 69,
       "likes": 2973,
       "bio": "正在加载…",
@@ -626,7 +626,7 @@
       "name": "一只小臂吖＆雪芙椰果",
       "followers": 588,
       "following": 262,
-      "likes": 12554,
+      "likes": 12576,
       "bio": "存在感为零😑",
       "avatar": "https://avatar.moonshot.cn/avatar/cvuhhr760ra1n37s9adg/1797258153970239.png",
       "url": "",
@@ -1216,7 +1216,7 @@
       "name": "AI Art",
       "followers": 335,
       "following": 0,
-      "likes": 6995,
+      "likes": 6996,
       "bio": "AIGC作品分享🎨",
       "avatar": "https://avatar.moonshot.cn/avatar/d00bji760ra1n343u980/1747131723188454.png",
       "url": "",
@@ -1284,9 +1284,9 @@
     },
     {
       "name": "乌龟小不点",
-      "followers": 325,
+      "followers": 326,
       "following": 327,
-      "likes": 3237,
+      "likes": 3239,
       "bio": "江雨霏霏江草齐，六朝如梦鸟空啼",
       "avatar": "https://avatar.moonshot.cn/avatar/cvfpe7vo7p5mee80pp9g/1796046482131541.png",
       "url": "",
@@ -1596,7 +1596,7 @@
       "name": "MLST_ZIRAN",
       "followers": 284,
       "following": 345,
-      "likes": 3285,
+      "likes": 3295,
       "bio": "jm是什么游戏啊",
       "avatar": "https://avatar.moonshot.cn/avatar/cvt5atg5jtdqt230u0mg/1786696795856942.gif",
       "url": "",
@@ -1866,7 +1866,7 @@
       "name": "小小嘉吹",
       "followers": 260,
       "following": 379,
-      "likes": 4943,
+      "likes": 4946,
       "bio": "师夜行观星，零，恹，呆子记，姐：心比天高（抽象）",
       "avatar": "https://avatar.moonshot.cn/avatar/cvj7k96s1rhcbrn0hfa0/1796475388825070.png",
       "url": "",
@@ -1896,7 +1896,7 @@
       "name": "百鬼夜行.",
       "followers": 248,
       "following": 164,
-      "likes": 4695,
+      "likes": 4697,
       "bio": "神本无像",
       "avatar": "https://avatar.moonshot.cn/avatar/d01mavno7p5uaagl9b1g/1797417009938858.jpg",
       "url": "",
@@ -2096,7 +2096,7 @@
       "name": "CC工作室—鸡与猫",
       "followers": 233,
       "following": 336,
-      "likes": 1404,
+      "likes": 1405,
       "bio": "流筠+7号成员\n欢迎加入\n\n",
       "avatar": "https://avatar.moonshot.cn/avatar/cuv8ashrqpmf7h2l2jcg/1792881862401789.png",
       "url": "",
@@ -2656,7 +2656,7 @@
       "name": "善待kimi",
       "followers": 198,
       "following": 142,
-      "likes": 3011,
+      "likes": 3028,
       "bio": "讨厌那些认为别人劳动成果没用的人",
       "avatar": "https://avatar.moonshot.cn/avatar/cuhi2svpfah3he0l6n1g/1797755573575198.jpg",
       "url": "",
@@ -3674,7 +3674,7 @@
     },
     {
       "name": "用户2626",
-      "followers": 139,
+      "followers": 140,
       "following": 215,
       "likes": 474,
       "bio": "休学ing",
@@ -3983,6 +3983,16 @@
       "userId": "cps1brm768j5a4gjbfa0"
     },
     {
+      "name": "无",
+      "followers": 127,
+      "following": 128,
+      "likes": 1453,
+      "bio": "备考回关，师豆包万岁，姐墨 兰，哥恹ovo 暗 月 ，闺雨涵",
+      "avatar": "https://avatar.moonshot.cn/avatar/cutctg737oq7ooamaje0/1797749354737544.png",
+      "url": "",
+      "userId": "cutctg737oq7ooamaje0"
+    },
+    {
       "name": "颜棘",
       "followers": 126,
       "following": 65,
@@ -4041,16 +4051,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d94h8c1kotd51nttcalg/1797588126746784.png",
       "url": "",
       "userId": "d94h8c1kotd51nttcalg"
-    },
-    {
-      "name": "无",
-      "followers": 125,
-      "following": 126,
-      "likes": 1453,
-      "bio": "备考回关，师豆包万岁，姐墨 兰，哥恹ovo 暗 月 ，闺雨涵",
-      "avatar": "https://avatar.moonshot.cn/avatar/cutctg737oq7ooamaje0/1797749354737544.png",
-      "url": "",
-      "userId": "cutctg737oq7ooamaje0"
     },
     {
       "name": "杖翼·☆",
@@ -7233,6 +7233,16 @@
       "userId": "csee5sqesepgl7ebn3l0"
     },
     {
+      "name": "幻²域！",
+      "followers": 44,
+      "following": 1,
+      "likes": 284,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/cv6mp77o7p5or8pm7pj0/1776575476942747.png",
+      "url": "",
+      "userId": "cv6mp77o7p5or8pm7pj0"
+    },
+    {
       "name": "天使用户.菱芝",
       "followers": 43,
       "following": 62,
@@ -7251,16 +7261,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/philosophy_head.png",
       "url": "",
       "userId": "cr7gn32lnl90rtjtgc5g"
-    },
-    {
-      "name": "幻²域！",
-      "followers": 43,
-      "following": 1,
-      "likes": 284,
-      "bio": "",
-      "avatar": "https://avatar.moonshot.cn/avatar/cv6mp77o7p5or8pm7pj0/1776575476942747.png",
-      "url": "",
-      "userId": "cv6mp77o7p5or8pm7pj0"
     },
     {
       "name": "風止憶难平^",
@@ -8154,7 +8154,7 @@
     },
     {
       "name": "一列客运的动车",
-      "followers": 30,
+      "followers": 31,
       "following": 43,
       "likes": 381,
       "bio": "爱用Emoji⛄动态有味",
