@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:19",
+  "updated_at": "2026-12-26T00:51",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -156,7 +156,7 @@
       "name": "𝕾𝖊𝖗𝖊𝖎𝖓",
       "followers": 1206,
       "following": 1102,
-      "likes": 15508,
+      "likes": 15510,
       "bio": "𝓓𝓪𝓷𝓼 𝓵'𝓲𝓶𝓶𝓮𝓷𝓼𝓲𝓽é 𝓭𝓮 𝓵'𝓮𝓼𝓹𝓪𝓬𝓮 𝓮𝓽 𝓵'𝓲𝓷𝓯𝓲𝓷𝓲𝓽é 𝓭𝓾 𝓽𝓮𝓶𝓹𝓼, 𝓬'𝓮𝓼𝓽 𝓾𝓷 𝓲𝓶𝓶𝓮𝓷𝓼𝓮 𝓱𝓸𝓷𝓷𝓮𝓾𝓻 𝓭𝓮 𝓹𝓪𝓻𝓽𝓪𝓰𝓮𝓻 𝓵𝓪 𝓶ê𝓶𝓮 𝓹𝓵𝓪𝓷è𝓽𝓮 𝓮𝓽 𝓵𝓮 𝓶ê𝓶𝓮 𝓶𝓸𝓶𝓮𝓷𝓽 𝓪𝓿𝓮𝓬 𝓽𝓸𝓲.",
       "avatar": "https://avatar.moonshot.cn/avatar/crjp89r5cfuju57h8r2g/1785230642487449.png",
       "url": "",
@@ -216,9 +216,9 @@
       "name": "银色子弹-Silver",
       "followers": 1053,
       "following": 220,
-      "likes": 6149,
+      "likes": 6165,
       "bio": "当前主要项目kimi-game-rank和tvbox前端影视中心，Kimi免费画师",
-      "avatar": "https://avatar.moonshot.cn/avatar/cqgrjao04rj5plplu68g/1798209081778476.png",
+      "avatar": "https://avatar.moonshot.cn/avatar/cqgrjao04rj5plplu68g/1798244625720645.png",
       "url": "",
       "userId": "cqgrjao04rj5plplu68g"
     },
@@ -246,7 +246,7 @@
       "name": "天琦的文艺复兴",
       "followers": 955,
       "following": 834,
-      "likes": 12119,
+      "likes": 12125,
       "bio": "混科拟和素拟，全天常在线，速更新",
       "avatar": "https://avatar.moonshot.cn/avatar/cr9gdkebi7sbge4fgnug/1759121518703896.png",
       "url": "",
@@ -676,7 +676,7 @@
       "name": "好饿的毛毛虫",
       "followers": 540,
       "following": 610,
-      "likes": 3133,
+      "likes": 3134,
       "bio": "阅读爱好者 关我必回 原用户8930 坤坤，流筠工作室←副助理",
       "avatar": "https://avatar.moonshot.cn/avatar/crinhs2lnl98f4fgs4ug/1786577957432052.gif",
       "url": "",
@@ -1093,6 +1093,16 @@
       "userId": "daoif5j3kdlurem3o0vg"
     },
     {
+      "name": "星汐（薪夕）",
+      "followers": 371,
+      "following": 491,
+      "likes": 1608,
+      "bio": "淡网，王国战争离子马和被作者削弱的超级建筑流创始人",
+      "avatar": "https://avatar.moonshot.cn/avatar/cr3jmpcudu6e4dpgdg6g/1789195088378216.png",
+      "url": "",
+      "userId": "cr3jmpcudu6e4dpgdg6g"
+    },
+    {
       "name": "恨.",
       "followers": 370,
       "following": 254,
@@ -1101,16 +1111,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cue4gqen3mkbpcgag3u0/1785773067731076.png",
       "url": "",
       "userId": "cue4gqen3mkbpcgag3u0"
-    },
-    {
-      "name": "星汐（薪夕）",
-      "followers": 370,
-      "following": 491,
-      "likes": 1608,
-      "bio": "淡网，王国战争离子马和被作者削弱的超级建筑流创始人",
-      "avatar": "https://avatar.moonshot.cn/avatar/cr3jmpcudu6e4dpgdg6g/1789195088378216.png",
-      "url": "",
-      "userId": "cr3jmpcudu6e4dpgdg6g"
     },
     {
       "name": "登月者0315 ꧁ 子墨 ꧂",
@@ -1276,7 +1276,7 @@
       "name": "疏影",
       "followers": 330,
       "following": 28,
-      "likes": 5241,
+      "likes": 5246,
       "bio": "不求年年繁华，只求年年有你            恋：阿哲",
       "avatar": "https://avatar.moonshot.cn/avatar/crgrk04imlnf3ie1mhgg/1798139087422042.png",
       "url": "",
@@ -1596,7 +1596,7 @@
       "name": "大型讨伐85367728",
       "followers": 285,
       "following": 92,
-      "likes": 2028,
+      "likes": 2029,
       "bio": "做出人人都可以游玩并且从中获取乐趣的游戏吧！（75作品）",
       "avatar": "https://avatar.moonshot.cn/avatar/cr46hhmbi7s3kc1e1cs0/1767685101591378.png",
       "url": "",
@@ -3525,7 +3525,7 @@
     {
       "name": "🅥🌈DUO✦🐥抑郁",
       "followers": 146,
-      "following": 176,
+      "following": 177,
       "likes": 743,
       "bio": "CC工作室和小鸡工作室成员（师：『ch_凛尘.』）",
       "avatar": "https://avatar.moonshot.cn/avatar/crtrks2j2gp7itsa7m40/1797745629909819.png",
@@ -4436,7 +4436,7 @@
       "name": "自然醒",
       "followers": 110,
       "following": 70,
-      "likes": 3443,
+      "likes": 3444,
       "bio": "戀",
       "avatar": "https://avatar.moonshot.cn/avatar/crcs1gmgi3pps78ke4j0/1798124278124661.jpg",
       "url": "",
