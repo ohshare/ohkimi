@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:04",
+  "updated_at": "2026-12-30T16:36",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -224,9 +224,9 @@
     },
     {
       "name": "吴小白",
-      "followers": 1018,
-      "following": 2079,
-      "likes": 5414,
+      "followers": 1021,
+      "following": 2086,
+      "likes": 5419,
       "bio": "师：六六大顺 ",
       "avatar": "https://avatar.moonshot.cn/avatar/db276so7dlc3615sqei0/1794816263027924.png",
       "url": "",
@@ -505,8 +505,8 @@
     {
       "name": "𝕗𝕦rry玖玖",
       "followers": 675,
-      "following": 1126,
-      "likes": 12443,
+      "following": 1127,
+      "likes": 12488,
       "bio": "优雅永不过时",
       "avatar": "https://avatar.moonshot.cn/avatar/da5tcskjc3faiu7oi25g/1798374638498922.png",
       "url": "",
@@ -823,16 +823,6 @@
       "userId": "d025v00c86sfc5uu1950"
     },
     {
-      "name": "我不是止，真的",
-      "followers": 464,
-      "following": 535,
-      "likes": 21905,
-      "bio": "止叔叔100岁了",
-      "avatar": "https://avatar.moonshot.cn/avatar/dads54iej2dg968mhct0/1797061157639348.png",
-      "url": "",
-      "userId": "dads54iej2dg968mhct0"
-    },
-    {
       "name": "被123",
       "followers": 464,
       "following": 494,
@@ -841,6 +831,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cthbsqmahlmcrcou74ng/1797944315346216.png",
       "url": "",
       "userId": "cthbsqmahlmcrcou74ng"
+    },
+    {
+      "name": "我不是止，真的",
+      "followers": 463,
+      "following": 535,
+      "likes": 21953,
+      "bio": "止叔叔100岁了",
+      "avatar": "https://avatar.moonshot.cn/avatar/dads54iej2dg968mhct0/1797061157639348.png",
+      "url": "",
+      "userId": "dads54iej2dg968mhct0"
     },
     {
       "name": "眼尾釘✟",
@@ -1174,9 +1174,9 @@
     },
     {
       "name": ".",
-      "followers": 354,
+      "followers": 355,
       "following": 22,
-      "likes": 2237,
+      "likes": 2238,
       "bio": "诶诶寒假见，掰掰",
       "avatar": "https://avatar.moonshot.cn/avatar/dasvmm33kdlureknepg0/1790573632345200.png",
       "url": "",
@@ -1356,7 +1356,7 @@
       "name": "小怪兽",
       "followers": 323,
       "following": 338,
-      "likes": 7808,
+      "likes": 7813,
       "bio": "喜欢这样的世界。\n但世界，不喜欢我。",
       "avatar": "https://avatar.moonshot.cn/avatar/da7e9gvaa0v16mk7e0gg/1797685601991500.gif",
       "url": "",
@@ -1616,7 +1616,7 @@
       "name": "sky月凌.心理委员",
       "followers": 286,
       "following": 207,
-      "likes": 5250,
+      "likes": 5258,
       "bio": "闺:湛无不盛 可忍.无静 宝:小睿stt 师:lost 妹:可悲 小米粒",
       "avatar": "https://avatar.moonshot.cn/avatar/cnugii4udu61k2dufeng/1798196012906608.png",
       "url": "",
@@ -1956,11 +1956,21 @@
       "name": "Jane",
       "followers": 246,
       "following": 246,
-      "likes": 1401,
+      "likes": 1404,
       "bio": "互关+互赞（没回 =不在线）",
       "avatar": "https://avatar.moonshot.cn/avatar/cnn8sj1rdijailkcu2ug/1779184594036236.jpg",
       "url": "",
       "userId": "cnn8sj1rdijailkcu2ug"
+    },
+    {
+      "name": "社交小太阳",
+      "followers": 246,
+      "following": 248,
+      "likes": 2419,
+      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
+      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1798212444779359.jpg",
+      "url": "",
+      "userId": "cm71fiqlnl9906nmf7rg"
     },
     {
       "name": "～",
@@ -1971,16 +1981,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d5r09fes1rh4a6kvstbg/1786957642758591.png",
       "url": "",
       "userId": "d5r09fes1rh4a6kvstbg"
-    },
-    {
-      "name": "社交小太阳",
-      "followers": 245,
-      "following": 248,
-      "likes": 2411,
-      "bio": "以学会友，热情似光，高朋满座，不亦乐乎！",
-      "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1798212444779359.jpg",
-      "url": "",
-      "userId": "cm71fiqlnl9906nmf7rg"
     },
     {
       "name": "Seven office 3D",
@@ -2174,9 +2174,9 @@
     },
     {
       "name": "玄天真君（小猫）",
-      "followers": 231,
-      "following": 138,
-      "likes": 4465,
+      "followers": 230,
+      "following": 139,
+      "likes": 4505,
       "bio": "昂,观星,小蝶,萌,想,C.MY,叙,晨曦,梧,殘,安,大运,钰 恋:小琪",
       "avatar": "https://avatar.moonshot.cn/avatar/dbo3leq7ch94pq2c2tjg/1798554257365795.png",
       "url": "",
@@ -2185,8 +2185,8 @@
     {
       "name": "登月者",
       "followers": 230,
-      "following": 294,
-      "likes": 921,
+      "following": 295,
+      "likes": 922,
       "bio": "“看来，你是时候应该无了。”",
       "avatar": "https://avatar.moonshot.cn/avatar/d9tg20e97i0q9a9n5310/1790912151092002.png",
       "url": "",
@@ -3003,6 +3003,16 @@
       "userId": "cuqkgc6f2kqeoc565po0"
     },
     {
+      "name": "月",
+      "followers": 178,
+      "following": 313,
+      "likes": 484,
+      "bio": "哥:玄天 挂:雪芙椰奶 师:恒心 夜行观星 妹:无 互关",
+      "avatar": "https://avatar.moonshot.cn/avatar/dbvetq3of8jqes0hp9d0/1798090007766221.png",
+      "url": "",
+      "userId": "dbvetq3of8jqes0hp9d0"
+    },
+    {
       "name": "书蠹头",
       "followers": 177,
       "following": 0,
@@ -3011,16 +3021,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cupvkkv6o68jmtddch4g/1739848337010209.jpg",
       "url": "",
       "userId": "cupvkkv6o68jmtddch4g"
-    },
-    {
-      "name": "月",
-      "followers": 177,
-      "following": 313,
-      "likes": 484,
-      "bio": "哥:玄天 挂:雪芙椰奶 师:恒心 夜行观星 妹:无 互关",
-      "avatar": "https://avatar.moonshot.cn/avatar/dbvetq3of8jqes0hp9d0/1798090007766221.png",
-      "url": "",
-      "userId": "dbvetq3of8jqes0hp9d0"
     },
     {
       "name": "偏执.",
@@ -3756,7 +3756,7 @@
       "name": "¥/¥：）s y aja g d y",
       "followers": 139,
       "following": 39,
-      "likes": 868,
+      "likes": 867,
       "bio": "（：？",
       "avatar": "https://avatar.moonshot.cn/avatar/d9tsqarkc07tp914l1q0/1788072435751239.jpg",
       "url": "",
@@ -4073,6 +4073,16 @@
       "userId": "cps1brm768j5a4gjbfa0"
     },
     {
+      "name": "小西瓜",
+      "followers": 127,
+      "following": 143,
+      "likes": 726,
+      "bio": "我是小西瓜，混天豹工作室主理人🅥",
+      "avatar": "https://avatar.moonshot.cn/avatar/daui73o7dlc3612a02a0/1797931505952849.png",
+      "url": "",
+      "userId": "daui73o7dlc3612a02a0"
+    },
+    {
       "name": "颜棘",
       "followers": 126,
       "following": 65,
@@ -4081,16 +4091,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cr6ulvalnl90rtmd0a70/1776950298477548.png",
       "url": "",
       "userId": "cr6ulvalnl90rtmd0a70"
-    },
-    {
-      "name": "小西瓜",
-      "followers": 126,
-      "following": 143,
-      "likes": 725,
-      "bio": "我是小西瓜，混天豹工作室主理人🅥",
-      "avatar": "https://avatar.moonshot.cn/avatar/daui73o7dlc3612a02a0/1797931505952849.png",
-      "url": "",
-      "userId": "daui73o7dlc3612a02a0"
     },
     {
       "name": "赵思妍",
@@ -4883,11 +4883,11 @@
       "userId": "d7qp5m136ak4r8923200"
     },
     {
-      "name": "轶事_Anecdote.",
+      "name": "轶事_Anecdote.(回)",
       "followers": 100,
-      "following": 102,
-      "likes": 988,
-      "bio": "“百年往事丹心里,千古声名直道间.”前账号:轶事 anecdote",
+      "following": 103,
+      "likes": 990,
+      "bio": "前账号:轶事 anecdote，必回关",
       "avatar": "https://avatar.moonshot.cn/avatar/dba918sjc3febaa4vsag/1798289114269099.png",
       "url": "",
       "userId": "dba918sjc3febaa4vsag"
@@ -4951,6 +4951,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d4bvlfi783mkn8s27dqg/1795854615552865.png",
       "url": "",
       "userId": "d4bvlfi783mkn8s27dqg"
+    },
+    {
+      "name": "霏.♬",
+      "followers": 98,
+      "following": 118,
+      "likes": 253,
+      "bio": "我女的(狮子座) 可回关  已严肃成为六年级学姐😛   ",
+      "avatar": "https://avatar.moonshot.cn/avatar/da80e15o082onk0hon90/1789195320269737.png",
+      "url": "",
+      "userId": "da80e15o082onk0hon90"
     },
     {
       "name": "Tailwind鱼",
@@ -5031,16 +5041,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cs59mop1jfd4flq7rhhg/1773147963708729.png",
       "url": "",
       "userId": "cs59mop1jfd4flq7rhhg"
-    },
-    {
-      "name": "霏.♬",
-      "followers": 95,
-      "following": 118,
-      "likes": 245,
-      "bio": "我女的(狮子座) 可回关  已严肃成为六年级学姐😛   ",
-      "avatar": "https://avatar.moonshot.cn/avatar/da80e15o082onk0hon90/1789195320269737.png",
-      "url": "",
-      "userId": "da80e15o082onk0hon90"
     },
     {
       "name": "Wayne🤡",
@@ -5533,6 +5533,16 @@
       "userId": "d7dokgkchmtl9agcs6a0"
     },
     {
+      "name": "人间不值得停留…",
+      "followers": 79,
+      "following": 79,
+      "likes": 1804,
+      "bio": "半生风雨裹愁来，笑面逢人强自开",
+      "avatar": "https://avatar.moonshot.cn/avatar/dbur6033kdlo6dlshqn0/1798358908001383.png",
+      "url": "",
+      "userId": "dbur6033kdlo6dlshqn0"
+    },
+    {
       "name": "阿渊待笔归",
       "followers": 78,
       "following": 19,
@@ -5551,16 +5561,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/default/music_head.png",
       "url": "",
       "userId": "d8m0r7kdeijirk5k4d5g"
-    },
-    {
-      "name": "人间不值得停留…",
-      "followers": 78,
-      "following": 79,
-      "likes": 1804,
-      "bio": "半生风雨裹愁来，笑面逢人强自开",
-      "avatar": "https://avatar.moonshot.cn/avatar/dbur6033kdlo6dlshqn0/1798358908001383.png",
-      "url": "",
-      "userId": "dbur6033kdlo6dlshqn0"
     },
     {
       "name": "凌羽Liny",
@@ -5926,7 +5926,7 @@
       "name": "小白",
       "followers": 69,
       "following": 64,
-      "likes": 643,
+      "likes": 676,
       "bio": "原账号:@小白",
       "avatar": "https://avatar.moonshot.cn/avatar/dbvgmmgv025f4aunvc1g/1796219188768166.png",
       "url": "",
@@ -6223,6 +6223,16 @@
       "userId": "cqqqos2lnl96448c68ug"
     },
     {
+      "name": "Kimi 创意造物",
+      "followers": 63,
+      "following": 0,
+      "likes": 161,
+      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pe0"
+    },
+    {
       "name": "汐汐 ",
       "followers": 62,
       "following": 78,
@@ -6331,16 +6341,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/csrus87c1ectd30v40o0/1787453390595927.gif",
       "url": "",
       "userId": "csrus87c1ectd30v40o0"
-    },
-    {
-      "name": "Kimi 创意造物",
-      "followers": 61,
-      "following": 0,
-      "likes": 161,
-      "bio": "从一句话到可玩原型：用 Kimi 做网页、小游戏、3D 模型和海报，把灵感变成作品。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/6ee034dec5098d487236be29467172fe70d1b4fcf96368f16c4d75c0205c8af4?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pe0"
     },
     {
       "name": "联",
@@ -7513,16 +7513,6 @@
       "userId": "d32f77de9ormqmpv9dl0"
     },
     {
-      "name": "哈基米（忧郁版）",
-      "followers": 41,
-      "following": 32,
-      "likes": 366,
-      "bio": "求粉丝，传播儒家思想中",
-      "avatar": "https://avatar.moonshot.cn/avatar/da7delv01qm9tt275u9g/1798204650263162.png",
-      "url": "",
-      "userId": "da7delv01qm9tt275u9g"
-    },
-    {
       "name": "搏搏",
       "followers": 41,
       "following": 53,
@@ -7531,6 +7521,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cof3o0hkqq4ttrmnbdag",
       "url": "",
       "userId": "cof3o0hkqq4ttrmnbdd0"
+    },
+    {
+      "name": "哈基米（忧郁版）",
+      "followers": 40,
+      "following": 32,
+      "likes": 369,
+      "bio": "求粉丝，传播儒家思想中",
+      "avatar": "https://avatar.moonshot.cn/avatar/da7delv01qm9tt275u9g/1798204650263162.png",
+      "url": "",
+      "userId": "da7delv01qm9tt275u9g"
     },
     {
       "name": "用户6151",
@@ -7843,6 +7843,16 @@
       "userId": "cpj527dvbf6tp4mac9k0"
     },
     {
+      "name": "Kimi Agent 实验室",
+      "followers": 37,
+      "following": 0,
+      "likes": 76,
+      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6peg"
+    },
+    {
       "name": "臭多米",
       "followers": 36,
       "following": 1,
@@ -7906,21 +7916,11 @@
       "name": "绯世",
       "followers": 36,
       "following": 33,
-      "likes": 458,
+      "likes": 461,
       "bio": "原名无惨，现在用的是我oc的名字。我oc是鬼。",
       "avatar": "https://avatar.moonshot.cn/avatar/dboq6b6rtqp6dl0o72p0/1798376872861171.png",
       "url": "",
       "userId": "dboq6b6rtqp6dl0o72p0"
-    },
-    {
-      "name": "Kimi Agent 实验室",
-      "followers": 36,
-      "following": 0,
-      "likes": 76,
-      "bio": "Kimi Code、API 与 Agent 最佳实践。写代码、调工具、搭自动化工作流，边聊边做！",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/26d060ecf158a61fc5b7bdc4aaf89c0e562c5ffaeaef6eb85abc3ad23351d6b5?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6peg"
     },
     {
       "name": "结城理孝女",
@@ -8233,6 +8233,16 @@
       "userId": "cue5791rqpm4bk7k84a0"
     },
     {
+      "name": "Kimi 办公搭子",
+      "followers": 32,
+      "following": 0,
+      "likes": 149,
+      "bio": "文档、表格、PPT、深度研究实操分享。整理资料、写报告、做演示，让 Kimi 帮你分担日常工作。",
+      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/4a087fb688b13a1885798eb6c71904c77c8d82d7262412d80bbcfb6cf2ef5622?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
+      "url": "",
+      "userId": "dch3okr1eicc73ad6pdg"
+    },
+    {
       "name": "大彭的AI生活",
       "followers": 31,
       "following": 35,
@@ -8371,16 +8381,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d6tt41pn4ejnd8s4tidg/1797744244834842.jpg",
       "url": "",
       "userId": "d6tt41pn4ejnd8s4tidg"
-    },
-    {
-      "name": "Kimi 办公搭子",
-      "followers": 30,
-      "following": 0,
-      "likes": 149,
-      "bio": "文档、表格、PPT、深度研究实操分享。整理资料、写报告、做演示，让 Kimi 帮你分担日常工作。",
-      "avatar": "https://kimi-file.moonshot.cn/kimi-fs/files/blob/community/4a087fb688b13a1885798eb6c71904c77c8d82d7262412d80bbcfb6cf2ef5622?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1",
-      "url": "",
-      "userId": "dch3okr1eicc73ad6pdg"
     },
     {
       "name": "ch阿月",
@@ -8563,7 +8563,7 @@
       "userId": "d5c6akoc86sb71udn8p0"
     },
     {
-      "name": "Android Studio_ⓥ正版",
+      "name": "AndroidStudio自动化",
       "followers": 28,
       "following": 15,
       "likes": 59,
@@ -8636,7 +8636,7 @@
       "name": "在下小梁(wargame)",
       "followers": 27,
       "following": 21,
-      "likes": 181,
+      "likes": 183,
       "bio": "QQ号:3555846242",
       "avatar": "https://avatar.moonshot.cn/avatar/daj76hvtuanmgr2fk8u0/1797766756188567.png",
       "url": "",
@@ -9776,7 +9776,7 @@
       "name": "肯肯肯肯肯✐✏︎",
       "followers": 17,
       "following": 18,
-      "likes": 45,
+      "likes": 46,
       "bio": "我是小肯呀✏︎✐✏︎",
       "avatar": "https://avatar.moonshot.cn/avatar/dc616d1a9tphtttd1kpg/1796199337004762.png",
       "url": "",
