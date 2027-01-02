@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T14:21",
+  "updated_at": "2027-01-02T14:44",
   "source": "Kimi 社区（发现）",
   "bloggers": [
     {
@@ -56,7 +56,7 @@
       "name": "许秋",
       "followers": 2106,
       "following": 2473,
-      "likes": 24294,
+      "likes": 24295,
       "bio": "六年级小学生喜欢做HTML网页，关我必回，交友杂更",
       "avatar": "https://avatar.moonshot.cn/avatar/ctrsrcvftaee7h6c0k50/1793971620342189.png",
       "url": "",
@@ -126,7 +126,7 @@
       "name": "Apple苹果君",
       "followers": 1331,
       "following": 584,
-      "likes": 13663,
+      "likes": 13668,
       "bio": "🤓🤓🤓",
       "avatar": "https://avatar.moonshot.cn/avatar/ct2ipcegi3pm1q6202h0/1797427882491162.png",
       "url": "",
@@ -624,9 +624,9 @@
     },
     {
       "name": "【无边游】工作室",
-      "followers": 603,
+      "followers": 604,
       "following": 2,
-      "likes": 2648,
+      "likes": 2651,
       "bio": "刚来kimi社区二个月，工作室会长，定期发送AI程序，游戏等",
       "avatar": "https://avatar.moonshot.cn/avatar/ctml58aj4egjch5st9n0/1783213247101508.png",
       "url": "",
@@ -636,7 +636,7 @@
       "name": "一无所有",
       "followers": 594,
       "following": 673,
-      "likes": 2735,
+      "likes": 2752,
       "bio": "主管！主管！主管！主管！主管！",
       "avatar": "https://avatar.moonshot.cn/avatar/csqvfiugi3ptm6sdr3sg/1798796521744926.png",
       "url": "",
@@ -744,9 +744,9 @@
     },
     {
       "name": "被123",
-      "followers": 512,
+      "followers": 513,
       "following": 585,
-      "likes": 2918,
+      "likes": 2921,
       "bio": "决心改名，用户七二三零真的不好听，喜欢作品请关注我✔",
       "avatar": "https://avatar.moonshot.cn/avatar/cthbsqmahlmcrcou74ng/1797944315346216.png",
       "url": "",
@@ -776,7 +776,7 @@
       "name": "哲哲工作室 6580",
       "followers": 494,
       "following": 559,
-      "likes": 5321,
+      "likes": 5323,
       "bio": "65656565656565656565656565656565656565656565656565656565656565656565656565656565",
       "avatar": "https://avatar.moonshot.cn/avatar/ctnosr9g6i8sfunkhvk0/1798793249381234.png",
       "url": "",
@@ -1093,6 +1093,16 @@
       "userId": "cqkdikalnl9dn5unhio0"
     },
     {
+      "name": "智慧的俄罗斯",
+      "followers": 380,
+      "following": 642,
+      "likes": 1725,
+      "bio": "𝐻𝑒𝓁𝓁𝑜 𝒲𝑜𝓇𝓁𝒹🇷🇺",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctds9iuakqcp3gvlna4g/1798632930532383.jpg",
+      "url": "",
+      "userId": "ctds9iuakqcp3gvlna4g"
+    },
+    {
       "name": "Everett",
       "followers": 379,
       "following": 67,
@@ -1111,16 +1121,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cusq2p7ahd86nrrnej80/1785129767676320.jpg",
       "url": "",
       "userId": "cusq2p7ahd86nrrnej80"
-    },
-    {
-      "name": "智慧的俄罗斯",
-      "followers": 379,
-      "following": 642,
-      "likes": 1724,
-      "bio": "𝐻𝑒𝓁𝓁𝑜 𝒲𝑜𝓇𝓁𝒹🇷🇺",
-      "avatar": "https://avatar.moonshot.cn/avatar/ctds9iuakqcp3gvlna4g/1798632930532383.jpg",
-      "url": "",
-      "userId": "ctds9iuakqcp3gvlna4g"
     },
     {
       "name": "星汐（薪夕）",
@@ -1184,9 +1184,9 @@
     },
     {
       "name": "夜行观星",
-      "followers": 357,
+      "followers": 358,
       "following": 151,
-      "likes": 16102,
+      "likes": 16126,
       "bio": "退一步海阔天空，进一步我让你无地自容（Sterben will ich!）",
       "avatar": "https://avatar.moonshot.cn/avatar/csvdl76gi3ptm6s1p4lg/1798777678689726.png",
       "url": "",
@@ -1296,7 +1296,7 @@
       "name": "QBZ_QAD      QF工作室",
       "followers": 338,
       "following": 335,
-      "likes": 3359,
+      "likes": 3360,
       "bio": "互关互赞 可以叫我QAD  布吉岛小萌新 我很菜的可以来虐我",
       "avatar": "https://avatar.moonshot.cn/avatar/ctaj1u10522kvb5m0ang/1794200481547719.png",
       "url": "",
@@ -1453,6 +1453,16 @@
       "userId": "d9ilhabmrb73tdaqh13g"
     },
     {
+      "name": "豆包万岁",
+      "followers": 315,
+      "following": 10,
+      "likes": 2955,
+      "bio": "一个努力的创作者  徒:哈基盾，无 收徒中",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctqas2ol3dc7n791s800/1796391535893153.png",
+      "url": "",
+      "userId": "ctqas2ol3dc7n791s800"
+    },
+    {
       "name": "沧海一声笑",
       "followers": 314,
       "following": 286,
@@ -1461,16 +1471,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cu9ec081gem7dlukor20/1774934557226262.png",
       "url": "",
       "userId": "cu9ec081gem7dlukor20"
-    },
-    {
-      "name": "豆包万岁",
-      "followers": 314,
-      "following": 10,
-      "likes": 2953,
-      "bio": "一个努力的创作者  徒:哈基盾，无 收徒中",
-      "avatar": "https://avatar.moonshot.cn/avatar/ctqas2ol3dc7n791s800/1796391535893153.png",
-      "url": "",
-      "userId": "ctqas2ol3dc7n791s800"
     },
     {
       "name": "玄天真君",
@@ -1666,7 +1666,7 @@
       "name": "一粒小豌豆",
       "followers": 288,
       "following": 273,
-      "likes": 2039,
+      "likes": 2040,
       "bio": "歪比巴卜？（互关）",
       "avatar": "https://avatar.moonshot.cn/avatar/ct5hhsp0522qbrjlrqv0/1794398312949365.png",
       "url": "",
@@ -1963,16 +1963,6 @@
       "userId": "cqid5q71ed34dh4fdn30"
     },
     {
-      "name": "绿野迷蝶",
-      "followers": 249,
-      "following": 249,
-      "likes": 2172,
-      "bio": "清眸流转透空灵，迷蝶栖颜落画屏。",
-      "avatar": "https://avatar.moonshot.cn/avatar/ctk155fpfah08k16nn0g/1792912830618866.png",
-      "url": "",
-      "userId": "ctk155fpfah08k16nn0g"
-    },
-    {
       "name": "登⭐者-starclimber",
       "followers": 249,
       "following": 251,
@@ -1991,6 +1981,16 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cm71fiqlnl9906nmf7rg/1798212444779359.jpg",
       "url": "",
       "userId": "cm71fiqlnl9906nmf7rg"
+    },
+    {
+      "name": "绿野迷蝶",
+      "followers": 248,
+      "following": 249,
+      "likes": 2172,
+      "bio": "清眸流转透空灵，迷蝶栖颜落画屏。",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctk155fpfah08k16nn0g/1792912830618866.png",
+      "url": "",
+      "userId": "ctk155fpfah08k16nn0g"
     },
     {
       "name": "Jane",
@@ -2226,7 +2226,7 @@
       "name": "78工作室",
       "followers": 232,
       "following": 331,
-      "likes": 861,
+      "likes": 863,
       "bio": "91",
       "avatar": "https://avatar.moonshot.cn/avatar/ctogja4bcdrvslskeohg/1735461288.jpeg",
       "url": "",
@@ -2367,8 +2367,8 @@
       "followers": 220,
       "following": 116,
       "likes": 3673,
-      "bio": "恭喜某一位工作室被封号",
-      "avatar": "https://avatar.moonshot.cn/avatar/ctebqr8nsmmslf7ejkdg/1798365137968798.png",
+      "bio": "我不明白為何大家都在討論項羽被困垓下，80萬對60萬，優勢在我",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctebqr8nsmmslf7ejkdg/1798897632345465.png",
       "url": "",
       "userId": "ctebqr8nsmmslf7ejkdg"
     },
@@ -2376,8 +2376,8 @@
       "name": "^半生.雪_❄️⊹",
       "followers": 219,
       "following": 252,
-      "likes": 6650,
-      "bio": "永挂 菲家 师傅@卷毛禹酱 靠山：白水鑒心",
+      "likes": 6659,
+      "bio": "永挂师傅@卷毛禹酱 夜行观星 靠山：白水鑒心",
       "avatar": "https://avatar.moonshot.cn/avatar/ctds0d10522kvb19qncg/1798088983808470.jpg",
       "url": "",
       "userId": "ctds0d10522kvb19qncg"
@@ -2406,7 +2406,7 @@
       "name": "［Lv1］Kivi白",
       "followers": 217,
       "following": 183,
-      "likes": 1782,
+      "likes": 1783,
       "bio": "爱丽丝工作室——Kivi白，升到二百粉2级。快给关注吧😭",
       "avatar": "https://avatar.moonshot.cn/avatar/ctmm4h052cens0o9em4g/1774611506042481.png",
       "url": "",
@@ -2434,9 +2434,9 @@
     },
     {
       "name": "张丽丽",
-      "followers": 215,
+      "followers": 216,
       "following": 3,
-      "likes": 1102,
+      "likes": 1106,
       "bio": "我是人机(假的)某B ID:顾达顾，原神:bili-gubagu。",
       "avatar": "https://avatar.moonshot.cn/avatar/ctr6b73duqb3es43tqvg/1787908477077396.png",
       "url": "",
@@ -3356,7 +3356,7 @@
       "name": "用户8216",
       "followers": 157,
       "following": 10,
-      "likes": 809,
+      "likes": 810,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/default/inventor_head.png",
       "url": "",
@@ -3726,7 +3726,7 @@
       "name": "陶瓷宝座上的王",
       "followers": 142,
       "following": 8,
-      "likes": 1113,
+      "likes": 1114,
       "bio": "一切物质皆在循环中寻求永恒",
       "avatar": "https://avatar.moonshot.cn/avatar/ctof4d1g6i8sfun2o370/1786956844853995.gif",
       "url": "",
@@ -4096,7 +4096,7 @@
       "name": "SagittA-空",
       "followers": 128,
       "following": 160,
-      "likes": 297,
+      "likes": 299,
       "bio": "至若春和景明 怀万般欢喜 寻山海前程 载志向云汀",
       "avatar": "https://avatar.moonshot.cn/avatar/ct5jde6akqcp6ikb4tt0/1772455713372119.png",
       "url": "",
@@ -5783,6 +5783,16 @@
       "userId": "cs74io6m1f09b4i8rdkg"
     },
     {
+      "name": "小萧工作室",
+      "followers": 74,
+      "following": 12,
+      "likes": 310,
+      "bio": "我是续晟唐的同桌，因此名称和小续工作室有点像",
+      "avatar": "https://avatar.moonshot.cn/avatar/ctj6ri2qvgqa9en16i00/1768302083080170.png",
+      "url": "",
+      "userId": "ctj6ri2qvgqa9en16i00"
+    },
+    {
       "name": "WOW",
       "followers": 73,
       "following": 25,
@@ -5811,16 +5821,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/cujhaud3v89qtnr8pe7g/1765636241693129.png",
       "url": "",
       "userId": "cujhaud3v89qtnr8pe7g"
-    },
-    {
-      "name": "小萧工作室",
-      "followers": 73,
-      "following": 12,
-      "likes": 309,
-      "bio": "我是续晟唐的同桌，因此名称和小续工作室有点像",
-      "avatar": "https://avatar.moonshot.cn/avatar/ctj6ri2qvgqa9en16i00/1768302083080170.png",
-      "url": "",
-      "userId": "ctj6ri2qvgqa9en16i00"
     },
     {
       "name": "热爱理科的mummy",
@@ -6384,9 +6384,9 @@
     },
     {
       "name": "大狗叫",
-      "followers": 61,
-      "following": 26,
-      "likes": 253,
+      "followers": 62,
+      "following": 27,
+      "likes": 256,
       "bio": "香脆可口的Kimi！",
       "avatar": "https://avatar.moonshot.cn/avatar/csrus87c1ectd30v40o0/1787453390595927.gif",
       "url": "",
@@ -7106,7 +7106,7 @@
       "name": "「清政工作室」",
       "followers": 49,
       "following": 60,
-      "likes": 70,
+      "likes": 71,
       "bio": "\"命里有时终须有 ，命里无时莫强求 。\"《虚无》系列主编 ",
       "avatar": "https://avatar.moonshot.cn/avatar/cte1d4jf4kmlkao2r1ug/1796392555811413.png",
       "url": "",
@@ -7456,7 +7456,7 @@
       "name": "花卷HJ",
       "followers": 44,
       "following": 41,
-      "likes": 225,
+      "likes": 226,
       "bio": "",
       "avatar": "https://avatar.moonshot.cn/avatar/css9q6jmvq8kgakke1cg/1787057156433286.jpg",
       "url": "",
@@ -8763,6 +8763,16 @@
       "userId": "d2tbt8anae7d0cfpmoo0"
     },
     {
+      "name": "盗笔终焉天官戏神",
+      "followers": 27,
+      "following": 9,
+      "likes": 778,
+      "bio": "",
+      "avatar": "https://avatar.moonshot.cn/avatar/csp0uhe0atp8f7pcq4cg/1779802099720068.png",
+      "url": "",
+      "userId": "csp0uhe0atp8f7pcq4cg"
+    },
+    {
       "name": "用户8819",
       "followers": 26,
       "following": 32,
@@ -8821,16 +8831,6 @@
       "avatar": "https://avatar.moonshot.cn/avatar/d9hem55qip61ts38raug/1788510378414496.png",
       "url": "",
       "userId": "d9hem55qip61ts38raug"
-    },
-    {
-      "name": "盗笔终焉天官戏神",
-      "followers": 26,
-      "following": 9,
-      "likes": 772,
-      "bio": "",
-      "avatar": "https://avatar.moonshot.cn/avatar/csp0uhe0atp8f7pcq4cg/1779802099720068.png",
-      "url": "",
-      "userId": "csp0uhe0atp8f7pcq4cg"
     },
     {
       "name": "懂点物理学",
@@ -9565,7 +9565,7 @@
     {
       "name": "白歌",
       "followers": 20,
-      "following": 25,
+      "following": 26,
       "likes": 105,
       "bio": "大家好。希望。有很多人能做朋友。",
       "avatar": "https://avatar.moonshot.cn/avatar/ctcltop0522kvb194fvg/1797243672737909.png",
